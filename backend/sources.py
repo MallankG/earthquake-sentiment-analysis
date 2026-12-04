@@ -30,7 +30,8 @@ QUERIES = ('earthquake', 'earthquake "Manhattan Beach"', 'earthquake "Los Angele
            'earthquake "El Segundo"', 'earthquake "South Bay"', 'earthquake LAX', 'aftershock "Los Angeles"',
            'aftershock "Manhattan Beach"', 'aftershock', 'ShakeAlert', '"felt that" earthquake',
            'sismo "Los Ángeles"', 'temblor "Los Ángeles"', 'terremoto "Los Ángeles"', 'sismo California')
-PACE = {"api.x.com": 4, "api.gdeltproject.org": 6, "news.google.com": 2}
+PACE = {"api.x.com": 4, "api.gdeltproject.org": 10, "news.google.com": 2}
+RETRY_FLOOR = {"api.gdeltproject.org": 30}  # GDELT sends no Retry-After and keeps refusing short retries
 BLUESKY_THREADS = 100  # reply threads expanded per call (per hour slice when resuming)
 NEXT_REQUEST = {}
 PACE_LOCK = Lock()
@@ -115,7 +116,7 @@ def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=N
                     raise
             else:
                 hint = 0
-            wait = max(hint, 2 ** (attempt + 1)) + random.uniform(0, 0.5)
+            wait = max(hint, 2 ** (attempt + 1), RETRY_FLOOR.get(target.hostname, 0) * 2 ** attempt) + random.uniform(0, 0.5)
             print(f"{target.hostname}: retry {attempt + 1}/3 in at least {wait:.1f}s", file=sys.stderr, flush=True)
             with PACE_LOCK:
                 NEXT_REQUEST[target.hostname] = max(NEXT_REQUEST.get(target.hostname, 0),
