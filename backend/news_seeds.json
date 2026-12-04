@@ -1,0 +1,21 @@
+[
+  {
+    "publisher": "Associated Press",
+    "title": "A magnitude 5 earthquake hits California, USGS says; no immediate reports of injuries",
+    "timestamp": "2026-11-28T18:07:25Z",
+    "url": "https://apnews.com/article/460c69c2bd9ad3c3dc5a6de449a80d25"
+  },
+  {
+    "publisher": "CBS Los Angeles",
+    "title": "Los Angeles hit by 5.0 magnitude earthquake, tremors felt across Southern California",
+    "timestamp": "2026-11-29T04:24:00Z",
+    "timestamp_basis": "publisher_updated",
+    "url": "https://www.cbsnews.com/losangeles/news/4-7-earthquake-manhattan-beach/"
+  },
+  {
+    "publisher": "El País",
+    "title": "Un sismo de magnitud 5 sacude Los Ángeles",
+    "timestamp": "2026-11-29T03:45:43Z",
+    "url": "https://elpais.com/us/2026-11-29/un-sismo-de-magnitud-5-sacude-los-angeles.html"
+  }
+]
