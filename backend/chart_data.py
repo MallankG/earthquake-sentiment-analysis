@@ -11,6 +11,8 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 MAINSHOCK = datetime.fromisoformat("2026-11-28T09:30:29-08:00")
 SOCIAL = {"bluesky", "mastodon", "nextdoor", "x", "youtube"}
 LABELS = {"positive", "neutral", "negative"}
+POSTS = {"post", "quote", "video"}  # original posts, quote posts and YouTube uploads
+RESPONSES = {"reply", "comment"}
 
 
 def read_rows(path):
@@ -28,8 +30,8 @@ SCORED_SOURCES = {"bluesky", "mastodon", "nextdoor", "x"}  # YouTube stays out u
 
 
 def eligible(record):
-    """Retained replies and comments in a language the model supports."""
-    return (record["source"] in SCORED_SOURCES and record["record_type"] in ("reply", "comment")
+    """Retained posts, replies and comments in a language the model supports."""
+    return (record["source"] in SCORED_SOURCES and record["record_type"] in POSTS | RESPONSES
             and record["quality"]["decision"] == "retain" and record.get("text", "").strip()
             and record.get("language") in MODEL_LANGUAGES and not record.get("duplicate_of"))
 
@@ -94,11 +96,12 @@ def summarize(records, manifest, labels, method="Reviewed labels"):
             continue
         if record["quality"].get("reason") == "storm_only":
             continue
-        if record["record_type"] in ("reply", "comment"):
+        kind = "reply" if record["record_type"] in RESPONSES else "post" if record["record_type"] in POSTS else None
+        if kind:
             decision = record["quality"]["decision"]
             sources[source, decision] += 1
             if decision != "exclude":
-                daily[day, source] += 1
+                daily[day, source, kind] += 1
                 if abs((stamp - MAINSHOCK).total_seconds()) <= 12 * 3600:
                     hourly[stamp.replace(minute=0, second=0, microsecond=0).isoformat()] += 1
             label = labels.get(key)
@@ -107,14 +110,15 @@ def summarize(records, manifest, labels, method="Reviewed labels"):
                 by_day[day, label] += 1
                 scored[source] += 1
     candidates = Counter()
-    for (_, source), count in daily.items():
+    for (_, source, _), count in daily.items():
         candidates[source] += count
     return {
         "window": {k: manifest[k] for k in ("start_inclusive", "end_exclusive")},
         "generated_at": manifest.get("created_at_utc"),
         "coverage": [{"source": name, "status": item["status"]}
                      for name, item in manifest["sources"].items()],
-        "daily": [{"day": day, "source": src, "responses": n} for (day, src), n in sorted(daily.items())],
+        "daily": [{"day": day, "source": src, "kind": kind, "responses": n}
+                  for (day, src, kind), n in sorted(daily.items())],
         "hourly": [{"hour": hour, "responses": n} for hour, n in sorted(hourly.items())],
         "review": [{"source": src, "decision": decision, "responses": n}
                    for (src, decision), n in sorted(sources.items())],

@@ -104,9 +104,12 @@ if data.get("generated_at"):
     st.caption(f"Refreshed {pacific(data['generated_at']).strftime('%b %d, %Y · %H:%M %Z')}. "
                "Reload the page after a collection run to see new data.")
 with st.container(key="report_metrics"):
-    candidates, scored, events = st.columns(3)
-    candidates.metric("Candidates", sum(r["responses"] for r in data["daily"]), help="Replies and comments to review.")
-    scored.metric("Scored", sum(r["responses"] for r in data["sentiment"]), help="Responses with a sentiment label.")
+    posts, replies, scored, events = st.columns(4)
+    posts.metric("Posts", sum(r["responses"] for r in data["daily"] if r.get("kind", "reply") == "post"),
+                 help="Original posts, quote posts and YouTube videos, excluding duplicates and off-topic items.")
+    replies.metric("Replies", sum(r["responses"] for r in data["daily"] if r.get("kind", "reply") == "reply"),
+                   help="Replies and comments, excluding duplicates and off-topic items.")
+    scored.metric("Scored", sum(r["responses"] for r in data["sentiment"]), help="Posts and replies with a sentiment label.")
     events.metric("USGS events", len(data["events"]))
 
 activity, sentiment, earthquake = st.tabs(["Responses", "Sentiment", "USGS events"])
@@ -116,10 +119,10 @@ with activity:
     selected = st.selectbox("Platform for daily counts and review", [None, *source_ids],
                             format_func=lambda value: platform(value) if value else "All platforms", width=360)
 
-    st.subheader("Daily responses")
+    st.subheader("Daily posts and replies")
     daily = series(r for r in data["daily"] if selected is None or r["source"] == selected)
-    bars(daily, day_axis(), alt.Y("responses:Q", title="Replies and comments", axis=alt.Axis(tickMinStep=1)),
-         [alt.Tooltip("day:N", title="Pacific date"), "platform:N", "responses:Q"],
+    bars(daily, day_axis(), alt.Y("responses:Q", title="Posts and replies", axis=alt.Axis(tickMinStep=1)),
+         [alt.Tooltip("day:N", title="Pacific date"), "platform:N", alt.Tooltip("kind:N", title="Type"), "responses:Q"],
          alt.Color("platform:N", title="Platform"), height=255, size=17)
     st.caption("Counts include candidates awaiting relevance review.")
 
@@ -130,7 +133,7 @@ with activity:
         clock = alt.X("hour:T", title="Pacific time", scale=alt.Scale(type="utc"),
                       axis=alt.Axis(format="%b %d %H:%M", tickCount=5, labelOverlap="greedy"))
         activity_bars = alt.Chart(alt.Data(values=hourly)).mark_bar(color=BLUE, size=14).encode(
-            x=clock, y=alt.Y("responses:Q", title="Replies and comments", axis=alt.Axis(tickMinStep=1)),
+            x=clock, y=alt.Y("responses:Q", title="Posts and replies", axis=alt.Axis(tickMinStep=1)),
             tooltip=[alt.Tooltip("pacific_hour:N", title="Pacific hour"), "responses:Q"],
         )
         mainshock = {"hour": "2026-11-28T09:30:29Z", "event": "Mainshock · Nov 28, 09:30 PST"}
@@ -144,7 +147,7 @@ with activity:
 
     st.subheader("Relevance review")
     review = series(r for r in data["review"] if selected is None or r["source"] == selected)
-    bars(review, alt.X("responses:Q", title="Replies and comments"), alt.Y("platform:N", title=None),
+    bars(review, alt.X("responses:Q", title="Posts and replies"), alt.Y("platform:N", title=None),
          ["platform:N", "decision:N", "responses:Q"],
          alt.Color("decision:N", title="Review status", scale=alt.Scale(
              domain=["retain", "review", "exclude"], range=["#14756b", "#b47521", "#687584"])),
@@ -157,9 +160,9 @@ with sentiment:
     if data["sentiment"]:
         method = data.get("sentiment_method", "Reviewed labels")
         count = sum(r["responses"] for r in data["sentiment"])
-        st.caption(f"{method} · {count} scored responses")
+        st.caption(f"{method} · {count:,} scored posts and replies")
         if method.startswith("Model"):
-            st.caption("Automated scores for retained replies in English, Spanish and six other supported "
+            st.caption("Automated scores for retained posts and replies in English, Spanish and six other supported "
                        "languages. Check them against hand-labelled samples before drawing conclusions.")
         display = st.segmented_control("Display sentiment as", ["Counts", "Percent"], default="Counts") or "Counts"
         percent = display == "Percent"

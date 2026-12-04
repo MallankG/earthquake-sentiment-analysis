@@ -58,7 +58,7 @@ Counts are from the run finished December 4, 2026, covering November 28, 2026 9:
 | Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Waiting for API approval |
 | **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **63,408** | **30,513** | |
 
-The 2,134 replies in the dashboard's sentiment charts are the Bluesky, Mastodon and X replies in supported languages that passed the relevance checks. YouTube comments are collected but not scored.
+The dashboard counts 25,468 posts and 30,017 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. Its sentiment charts score 14,799 of them: the Bluesky, Mastodon and X posts and replies in supported languages that passed the relevance checks. YouTube posts and comments are counted but not scored.
 
 ## Access and cost
 

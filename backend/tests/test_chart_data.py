@@ -13,10 +13,12 @@ class ChartDataTests(unittest.TestCase):
         skipped = [{**row, "record_id": "zh", "language": "zh"}, {**row, "record_id": "none", "language": None},
                    {**row, "record_id": "rev", "quality": {"decision": "review"}},
                    {**row, "record_id": "yt", "source": "youtube"},
-                   {**row, "record_id": "post", "record_type": "post"},
+                   {**row, "record_id": "news", "source": "gdelt", "record_type": "article"},
                    {**row, "record_id": "dup", "duplicate_of": "a"}]
-        self.assertEqual(score([row, *skipped], model), {"a": {"label": "negative", "confidence": 0.9123}})
-        model.assert_called_once_with(["Me asustó."])
+        post = {**row, "record_id": "post", "record_type": "post", "text": "Temblor fuerte."}
+        self.assertEqual(score([row, post, *skipped], model), {"a": {"label": "negative", "confidence": 0.9123},
+                                                              "post": {"label": "negative", "confidence": 0.9123}})
+        model.assert_called_once_with(["Me asustó.", "Temblor fuerte."])
 
     def test_felt_zip_rows_export_without_entering_event_list(self):
         felt = {"source": "usgs", "record_type": "felt_report_zip", "record_id": "usgs:dyfi-zip:90266",
@@ -37,8 +39,10 @@ class ChartDataTests(unittest.TestCase):
         excluded = {**row, "record_id": "excluded", "quality": {"decision": "exclude"}}
         manifest = {"start_inclusive": "2026-11-28T17:00:00Z", "end_exclusive": "2026-11-30T01:00:00Z",
                     "sources": {"bluesky": {"status": "limited", "notes": ["private note"]}}}
-        data = summarize([row, row, excluded], manifest,
+        post = {**row, "record_id": "private-root", "record_type": "post"}
+        data = summarize([row, row, excluded, post], manifest,
                          {"private-post-id": "negative", "excluded": "positive"})
-        self.assertEqual(data["daily"], [{"day": "2026-11-28", "source": "bluesky", "responses": 1}])
+        self.assertEqual(data["daily"], [{"day": "2026-11-28", "source": "bluesky", "kind": "post", "responses": 1},
+                                         {"day": "2026-11-28", "source": "bluesky", "kind": "reply", "responses": 1}])
         self.assertEqual(data["sentiment"], [{"label": "negative", "responses": 1}])
         self.assertNotIn("private", json.dumps(data))
