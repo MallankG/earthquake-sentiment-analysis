@@ -40,7 +40,7 @@ Each configured source gets its own folder, even when it returns zero records. U
 | YouTube | A Google Cloud API key and the video IDs. The collector can run within the standard daily quota. [YouTube quotas](https://developers.google.com/youtube/data/determine_quota_cost) |
 | Mastodon | Public access depends on the server. Supply the server addresses for the ones you want to include. [Mastodon public timelines](https://docs.joinmastodon.org/methods/timelines/) |
 | Reddit | Approved noncommercial academic access is free through Reddit for Researchers in BigQuery. Apply under your institution. This project does not connect to that program yet. [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) |
-| X | Optional and paid per use. The suggested cap is $100. The collector can resume after a top-up. [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| X | Optional and paid per use. The suggested cap is $99.95. The collector can resume after a top-up. [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
 | Firecrawl | Optional for publisher pages, with a free limited plan. The collector does not use it. [Firecrawl pricing](https://www.firecrawl.dev/pricing) |
 
 Copy `.env.example` to `.env` if you need optional credentials, or edit the existing local `.env`. Keep keys out of Git. The [collector guide](backend/README.md) shows which part of the code handles each source.
@@ -61,4 +61,9 @@ Copy `.env.example` to `.env` if you need optional credentials, or edit the exis
 
 The [Streamlit guide](frontend/README.md) shows how to open the dashboard locally, publish it and refresh the charts after a collection. The dashboard uses the attached Casey et al. paper as a reference for collection and chart ideas and displays this project's Los Angeles event data.
 
-For more detail, see the [collector guide](backend/README.md) and the [source and cost guide](docs/DATA_SOURCES_AND_COSTS.md).
+The dashboard has eight views with data in each. Filter by platform or magnitude, switch sentiment between counts and percentages, and check the cutoff and scored sample size before presenting.
+
+- [Collector commands and troubleshooting](backend/README.md)
+- [Sources, access, and costs](docs/DATA_SOURCES_AND_COSTS.md)
+- [Output files and fields](docs/DATA_CONTRACT.md)
+- [Comparison with Casey et al.](docs/DATA_SOURCES_AND_COSTS.md#comparison-with-casey-et-al)

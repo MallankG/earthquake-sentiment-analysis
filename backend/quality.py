@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 QUAKE = re.compile(r"\b(earthquakes?|quakes?|aftershocks?|tremors?|terremotos?|sismos?|temblor(?:es)?|réplicas?|shakealert|felt (?:it|the shaking)|did you feel it)\b", re.I)
 PLACE = re.compile(r"\b(los [aá]ngeles|manhattan beach|hermosa beach|redondo beach|south bay|southern california|socal|lax|torrance|el segundo|la county)\b", re.I)
 WEATHER = re.compile(r"\b(storms?|rain|flood(?:s|ing|ed)?|atmospheric river|mudslides?|tormentas?|lluvia|inundaci[oó]n|inundaciones)\b", re.I)
+FELT = re.compile(r"\b(felt that|ground shook|did anyone else feel)\b", re.I)
 CLAIM = re.compile(r"\b(damage(?:d)?|collapse(?:d)?|cracks?|broken glass|injur(?:y|ies|ed)|deaths?|fatalit(?:y|ies)|tsunami|outages?|evacuat\w*|daños?|heridos?|muertos?)\b", re.I)
 TEXT_URL = re.compile(r"https?://\S+", re.I)
 
@@ -56,6 +57,8 @@ def classify(record):
         decision, reason = "retain", "curated_event_article"
     elif direct_link or (earthquake and location):
         decision, reason = "retain", "event_link" if direct_link else "quake_and_location"
+    elif FELT.search(text):
+        reason = "felt_report_requires_review"
     elif not earthquake and not record["context"]:
         decision, reason = "exclude", "no_quake_evidence"
     elif record["context"]:

@@ -1,133 +1,32 @@
-# Canonical Data Contract
+# Data files and fields
 
-The first collector release writes UTF-8 JSONL with schema version `0.1`. See the [collector guide](../backend/README.md) for the operational contract. The tables below describe the planned Parquet analytical layers.
+The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and schema version `0.1`. Each run has a fixed start and cutoff.
 
-## 1. Storage layers
-
-| Layer | Purpose | Format | Mutability |
-| --- | --- | --- | --- |
-| `raw` | Exact approved API responses and request manifests | Compressed JSONL plus manifests | Immutable |
-| `normalized` | Cross-platform records in the canonical schema | Parquet | Rebuildable |
-| `analysis` | Labels, model outputs, joins, aggregates | Parquet | Versioned/rebuildable |
-| `public` | De-identified aggregates and permitted examples | Parquet/CSV/PNG/PDF/Markdown | Versioned release |
-
-Raw platform data and secrets must never be placed in Google Drive public/shared-by-link folders.
-
-## 2. Core content record
-
-| Field | Type | Rule |
-| --- | --- | --- |
-| `record_id` | string | Internal deterministic ID: source plus native ID |
-| `source` | enum | `x`, `bluesky`, `reddit`, `youtube`, `mastodon`, `news`, `official` |
-| `native_id` | string | Platform ID retained only where terms permit |
-| `record_type` | enum | post, comment, reply, quote, repost, video, article, official_event |
-| `parent_record_id` | nullable string | Crosswalked parent when available |
-| `root_record_id` | nullable string | Conversation/thread root when available |
-| `author_hash` | nullable string | HMAC of source and author ID using project salt |
-| `created_at_utc` | timestamp | Required UTC event time |
-| `created_at_original` | nullable string | Original timestamp/offset for audit |
-| `collected_at_utc` | timestamp | Required snapshot time |
-| `text_raw` | nullable string | Restricted exact platform text |
-| `text_normalized` | nullable string | Unicode-normalized; URLs/usernames represented consistently |
-| `language_source` | nullable string | Platform language value |
-| `language_model` | nullable string | Detected BCP-47-like label plus confidence |
-| `permalink` | nullable string | Stored only where permitted |
-| `query_ids` | list<string> | Every query family that matched |
-| `is_deleted` | boolean | Updated by compliance/deletion workflow |
-| `schema_version` | string | Required |
-
-## 3. Relevance and exclusion fields
-
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `relevance_label` | enum | relevant, irrelevant, ambiguous |
-| `relevance_probability` | float | Calibrated probability when model-derived |
-| `relevance_reason_codes` | list<enum> | earthquake_term, felt_report, event_link, location_match, authority_source, image_evidence, other |
-| `storm_label` | enum | no_storm, mixed, storm_only, uncertain |
-| `exclusion_reason` | nullable enum | storm_only, out_of_time, out_of_region, duplicate, inaccessible, policy, low_relevance, other |
-| `filter_version` | string | Query/filter/model bundle version |
-
-Filtering is non-destructive. Excluded records remain represented in restricted attrition tables so results can be audited without treating them as analysis observations.
-
-## 4. Reactions snapshot
-
-One row per `record_id`, reaction type, and observation time:
-
-| Field | Type |
+| File | What it contains |
 | --- | --- |
-| `record_id` | string |
-| `reaction_type` | enum: like, repost, quote, reply, comment, upvote_score, view, other |
-| `reaction_count` | non-negative integer |
-| `observed_at_utc` | timestamp |
-| `source_field` | string |
+| `data/runs/<run>/records.jsonl` | Validated records across enabled sources, with relevance decisions and duplicate references where found |
+| `data/runs/<run>/responses.jsonl` | Text replies and comments retained or awaiting relevance review |
+| `data/runs/<run>/audit.jsonl` | Deterministic, stratified sample for human relevance review |
+| `data/runs/<run>/manifest.json` | Window, unique record and candidate totals, source status, counts and notes |
+| `data/runs/<run>/sources/<source>/` | That source's records, responses and manifest |
+| `data/x-spend.sqlite` | Local X spending reservations, saved pages and resume checkpoint |
+| `frontend/chart_data.json` | Dashboard snapshot with counts, source status, sentiment aggregates and official USGS event coordinates |
 
-Never compare raw reaction counts across platforms without platform normalization and age-at-observation controls.
+## Record fields
 
-## 5. Media record
+| Fields | Meaning |
+| --- | --- |
+| `schema_version`, `event_id`, `source`, `native_id`, `record_id` | Record provenance. The record ID combines the source and its original ID. The event ID identifies the study. |
+| `record_type`, `parent_record_id`, `context` | Content type, known parent, and available thread context |
+| `created_at_utc`, `timestamp_basis`, `collected_at_utc` | Timestamp used for the window, what it means, and when it was collected. For example, GDELT's timestamp is its indexing time. |
+| `text`, `url`, `queries` | Cleaned text, source link where available, and matching queries or seed references |
+| `reactions`, `media`, `metadata` | Source-specific reaction counts, attachment references, and other optional details |
+| `quality`, `duplicate_of` | Relevance decision and reason, claim-review flag, and reference to a detected exact-text duplicate if present |
 
-| Field | Type | Rule |
-| --- | --- | --- |
-| `media_id` | string | Source-scoped ID |
-| `record_id` | string | Parent content record |
-| `media_type` | enum | image, video, gif, audio, link_preview |
-| `source_url` | nullable string | Only if permitted |
-| `local_restricted_path` | nullable string | Never in public output |
-| `alt_text` | nullable string | Preserve when supplied |
-| `width`, `height`, `duration_ms` | nullable integer | Native metadata |
-| `sha256`, `phash` | nullable string | Exact and perceptual duplicate checks |
-| `ocr_text` | nullable string | Optional restricted derivative |
-| `media_model_version` | nullable string | Required for derived features |
-| `license_or_policy_note` | nullable string | Access/retention basis |
+Storm-only matches are discarded. Other ambiguous messages can remain in the response queue. Search overlap is deduplicated by source record ID. The combined file also flags longer exact-text duplicates. Engagement counts are platform-specific snapshots and do not measure sentiment.
 
-## 6. Model output
+## Review and charts
 
-Keep probabilities, not just hard labels.
+In an audit copy, set `human_relevance` to `relevant`, `irrelevant`, or `storm_only`. Keep evidence links for claims reviewed. For the dashboard's reviewed sentiment input, add `human_sentiment` as `positive`, `neutral`, or `negative` for relevant records. The optional VADER path instead produces preliminary English sentiment counts.
 
-- `sentiment_negative`, `sentiment_neutral`, `sentiment_positive`
-- `emotion_fear`, `emotion_anxiety`, `emotion_anger`, `emotion_sadness`, `emotion_joy`, `emotion_relief`, `emotion_surprise`, `emotion_other`
-- `information_type`: felt_report, damage_report, need_request, official_alert, news, rumor, correction, preparedness, humor, other
-- `model_name`, `model_version`, `inference_at_utc`, `input_text_hash`
-
-Labels that are not supported by the selected model remain null; do not fabricate probability distributions.
-
-## 7. Location record
-
-| Field | Type | Rule |
-| --- | --- | --- |
-| `record_id` | string | Parent record |
-| `geometry_restricted` | nullable geometry | Exact source geometry, restricted |
-| `analysis_geography_id` | nullable string | ZCTA/tract/county join key |
-| `location_method` | enum | exact_geotag, place_polygon, explicit_text, source_location, none |
-| `location_confidence` | enum | high, medium, low, none |
-| `location_uncertainty_km` | nullable float | Estimated uncertainty |
-
-Do not infer a person's home location from profile biographies. Place polygons may be aggregated, but their centroids are not exact user locations.
-
-## 8. Hazard and vulnerability dimensions
-
-- `earthquake_event`: USGS ID, magnitude/version, origin time, geometry, depth, review status.
-- `hazard_by_geography`: event ID, geography ID, PGA, PGV, MMI, source product/version.
-- `dyfi_by_geography`: event ID, geography ID, intensity, response count, source update time.
-- `svi_by_geography`: SVI year, geography type, overall rank, theme ranks, selected indicators, comparison universe.
-- `verified_impact`: source agency, time, geography, impact type, severity, source URL, verification status.
-
-Use ZCTA rather than postal ZIP boundary terminology where the CDC dataset is ZCTA-based. Never compare SVI percentiles from different vintages as if they are a time series.
-
-## 9. Quality checks
-
-- Required IDs and timestamps are non-null and unique at their declared grain.
-- `created_at_utc` is within the requested window, with documented late/edited exceptions.
-- All probabilities are finite and in `[0, 1]`; each supported distribution sums to 1 within tolerance.
-- Reaction counts are non-negative and snapshots do not move backward unless the source allows count revisions; revisions are flagged, not overwritten.
-- Parent/root references either resolve or carry an external/missing reason.
-- Exact duplicates share a cluster ID; deduplication never deletes raw rows.
-- Every exclusion has a reason and filter version.
-- Every aggregate records input dataset version, query coverage, and suppression rule.
-- Public tables suppress cells with fewer than 10 distinct authors unless the data owner approves another threshold.
-
-## 10. File and partition conventions
-
-- Partition normalized content by `source` and UTC date.
-- Use lowercase snake_case names and ISO 8601 UTC timestamps.
-- Keep source-native payload fields in raw JSON; do not widen the canonical table for every source-only attribute.
-- Every dataset directory includes `_manifest.json`, schema version, row count, time bounds, checksums, and build commit.
+Keep source records, labels, credentials, and media local. The dashboard uses aggregate counts and official earthquake locations. It does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.

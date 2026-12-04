@@ -5,6 +5,8 @@
 | `collect.py` | UTC window, source selection, unified export and coverage |
 | `sources.py` | One named function per source. See the map below. |
 | `quality.py` | Record validation, storm filtering, deduplication and audit scoring |
+| `x_checkpoint.py` | Resumable full-archive X collection and progress reporting |
+| `chart_data.py` | Aggregate snapshot for Streamlit, with optional VADER sentiment |
 | `media.py` | Downloads of individually approved direct media files |
 | `tests/` | Offline regression tests |
 
@@ -33,7 +35,9 @@ Requests are paced per host, including four seconds between X requests and six b
 
 ## X pilot
 
-Add an X Bearer Token to your local `.env` and set `X_SPEND_CAP_USD=100` for the proposed $100 budget. In the X Developer Console, manually fund the project, disable auto-recharge and set the same spending limit. Preserve the local ledger in `data/x-spend.sqlite` and use the console limit to cover multiple checkouts or shared account use.
+Add an X Bearer Token to your local `.env` and set `X_SPEND_CAP_USD=99.95` for a $99.95 budget. In the X Developer Console, manually fund the project, disable auto-recharge and set a matching spending limit if available. Preserve the local ledger in `data/x-spend.sqlite` and use the console limit to cover multiple checkouts or shared account use.
+
+The default `hybrid` search looks for earthquake phrases paired with local place names or X location tags and also searches for the exact USGS event link. Set `X_SEARCH_SCOPE=geographic` for a comparison closer to the paper that pulls locally tagged posts without requiring earthquake keywords. That mode can spend money on unrelated posts, so count matches before collecting. The checkpoint holds the query fixed. An existing run keeps its saved query if no scope is explicitly set. [X search operators](https://docs.x.com/x-api/posts/search/integrate/operators#location-operators)
 
 ```sh
 python3 -m backend.collect --x-count
@@ -48,7 +52,7 @@ The post collector uses full-archive search with one-hour windows, starting from
 
 After a top-up, update `X_SPEND_CAP_USD` in `.env` to your new **total** limit and raise the limit in the X console. Run the same `--x-only` command again, leaving off `--start` and `--end`. The original cutoff stays fixed, and the output includes all saved X posts for that window. Keep `data/x-spend.sqlite` and the same query and media settings. If X rejects a saved token, the collector keeps its checkpoint and reports the failure for review.
 
-The count call is metered. At [$0.005 per post read](https://docs.x.com/x-api/getting-started/pricing), $100 is a theoretical 20,000 posts before counts or other costs. Search covers accessible posts that match the query, and the default query omits reposts. The count command uses recent counts for windows within seven days and archive counts for older windows.
+The count call is metered. At [$0.005 per post read](https://docs.x.com/x-api/getting-started/pricing), $99.95 buys up to 19,990 post reads before counts, retries, or other costs. Search covers accessible posts that match the query and excludes reposts. The count command uses recent counts for windows within seven days and archive counts for older windows.
 
 X records include media attachment IDs. Expand URLs only after confirming the maximum extra billable cost per 100-post page and setting `X_MEDIA_PAGE_RESERVE_MILLIDOLLARS` accordingly. A zero value keeps expansions off.
 
@@ -63,7 +67,7 @@ The enabled sources run in parallel with the same cutoff. Each source writes `re
 - `audit.jsonl` contains a deterministic, stratified review sample. Label `human_relevance` as `relevant`, `irrelevant`, or `storm_only`. Run `python3 -m backend.collect --evaluate path/to/labeled.jsonl` for weighted precision, recall and storm contamination. The study targets at least 95% relevance precision on human-labeled data.
 - `manifest.json` records retrieval counts, filtering counts, failures and the data cutoff. A partial source can still contribute usable records. A failed request gives no evidence of zero activity.
 
-Storm-only matches are discarded before export. The collection report keeps a count of discarded matches, and the review sample can still flag any storm-only false positives the filter missed.
+Storm-only matches are discarded before export. The collection report keeps a count of discarded matches, and the review sample can still flag any storm-only false positives the filter missed. See the [data files and fields](../docs/DATA_CONTRACT.md) for the actual export format.
 
 Use retained records as candidates and inspect the review queue for implicit felt reports. For impact claims, record the source and review verdict after checking official bulletins or independent reporting. The dashboard supports human-reviewed labels and an optional VADER English baseline. USGS events provide a separate context view. RoBERTa and geographic sentiment joins are outside the current dashboard.
 

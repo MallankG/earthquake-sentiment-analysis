@@ -17,6 +17,35 @@ def response(ids, stamp=START, token=None):
 
 
 class XCheckpointTests(unittest.TestCase):
+    def test_decimal_budget_and_query_scopes(self):
+        self.assertEqual(sources.x_budget_millidollars("99.95"), 99_950)
+        for invalid in ("0", "99.951", "451", "NaN"):
+            with self.assertRaises(ValueError):
+                sources.x_budget_millidollars(invalid)
+        with patch.dict(os.environ, {}, clear=True):
+            hybrid = sources.x_query()
+        with patch.dict(os.environ, {"X_SEARCH_SCOPE": "geographic"}):
+            geographic = sources.x_query()
+        self.assertIn("bounding_box:", hybrid)
+        self.assertIn("ci41581136", hybrid)
+        self.assertLessEqual(len(hybrid), 512)
+        self.assertIn("bounding_box:", geographic)
+        self.assertNotIn("earthquake", geographic)
+
+    def test_geography_only_candidates_without_earthquake_evidence_are_not_saved(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.dict(os.environ, {"X_BEARER_TOKEN": "test", "X_SEARCH_SCOPE": "geographic",
+                                     "X_SPEND_CAP_USD": "99.95", "X_MEDIA_PAGE_RESERVE_MILLIDOLLARS": "0"}), \
+             patch.object(sources, "fetch") as fetch:
+            ledger = Path(tmp) / "ledger.sqlite"
+            page = response([1, 2, 3])
+            page["data"][1]["text"] = "Lunch in Manhattan Beach"
+            page["data"][2]["text"] = "Did anyone else feel that?"
+            fetch.return_value = page
+            rows = list(x_checkpoint.collect(START, NEXT, 1, [], ledger))
+        self.assertEqual([r["native_id"] for r in rows], ["1", "3"])
+        self.assertEqual(fetch.call_args.args[1]["query"], sources.X_QUERIES["geographic"])
+
     def test_top_up_resumes_middle_of_oldest_hour_and_exports_all_saved_posts(self):
         with tempfile.TemporaryDirectory() as tmp, \
              patch.dict(os.environ, {"X_SPEND_CAP_USD": "1", "X_BEARER_TOKEN": "test",

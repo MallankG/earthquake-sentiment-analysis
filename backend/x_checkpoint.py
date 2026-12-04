@@ -23,6 +23,7 @@ def progress(ledger):
 
 def report(state):
     return {k: v for k, v in state.items() if k not in ("next_token", "settings")} | {
+        "search_query": state["settings"][0],
         "current_hour_has_more_pages": bool(state["next_token"]),
         "complete": state["covered_until_utc"] == state["end_utc"],
     }
@@ -36,8 +37,10 @@ def collect(start, end, cap, notes, ledger: Path):
             notes.append("X is already running in this checkout")
             return
         with closing(sqlite3.connect(ledger)) as db:
-            settings = [sources.X_QUERY, int(os.getenv("X_MEDIA_PAGE_RESERVE_MILLIDOLLARS", "0"))]
-            state = progress(ledger) or {"start_utc": start, "end_utc": end, "covered_until_utc": start,
+            saved = progress(ledger)
+            query = saved["settings"][0] if saved and "X_SEARCH_SCOPE" not in os.environ else sources.x_query()
+            settings = [query, int(os.getenv("X_MEDIA_PAGE_RESERVE_MILLIDOLLARS", "0"))]
+            state = saved or {"start_utc": start, "end_utc": end, "covered_until_utc": start,
                                          "next_token": None, "last_saved_post_utc": None,
                                          "pages_saved": 0, "settings": settings}
             if state["start_utc"] != start or state["settings"] != settings or (
@@ -60,12 +63,14 @@ def collect(start, end, cap, notes, ledger: Path):
 
                     def save_page(page, cursor, reservation, cost):
                         nonlocal state, remaining
-                        retained = [r for r in page if quality.classify(r)["reason"] != "storm_only"]
+                        decisions = [quality.classify(r) for r in page]
+                        retained = [r for r, q in zip(page, decisions) if q["decision"] != "exclude"]
                         latest = max((r["created_at_utc"] for r in retained), default=None)
                         updated = {**state, "next_token": cursor, "pages_saved": state["pages_saved"] + 1,
                                    "covered_until_utc": left if cursor else right,
                                    "storm_only_discarded": state.get("storm_only_discarded", 0)
-                                   + len(page) - len(retained),
+                                   + sum(q["reason"] == "storm_only" for q in decisions),
+                                   "excluded_posts": state.get("excluded_posts", 0) + len(page) - len(retained),
                                    "last_saved_post_utc": max(filter(None, (latest, state["last_saved_post_utc"])),
                                                               default=None)}
                         with db:
@@ -77,7 +82,7 @@ def collect(start, end, cap, notes, ledger: Path):
                         remaining -= 1
 
                     list(sources.x_posts(left, right, remaining, notes, ledger, archive=True,
-                                         token=state["next_token"], save_page=save_page))
+                                         token=state["next_token"], save_page=save_page, query=query))
                     if state["covered_until_utc"] == left:
                         break
                 if remaining == 0 and state["covered_until_utc"] < end:

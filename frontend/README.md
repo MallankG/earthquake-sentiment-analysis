@@ -20,7 +20,7 @@ The dashboard has eight chart views when the selected snapshot has data for them
 
 The coverage table and scored sample size accompany the charts. The map shows cataloged earthquakes. Response locations, ShakeMap and vulnerability correlations require additional data and are outside this dashboard.
 
-Use the platform selector to filter daily response counts and relevance review. Switch sentiment between counts and percentages, and use the magnitude filter to narrow both the earthquake map and timeline.
+Use the platform selector to filter daily response counts and relevance review. The hourly chart covers all included platforms and marks the 9:30 AM PST mainshock with a dashed line. Switch sentiment between counts and percentages. Percentages use the scored total for the corresponding day or overall chart. The magnitude filter updates both the map and timeline.
 
 To refresh, run `python3 -m backend.chart_data data/runs/<run>`. Add `--labels path/to/reviewed.jsonl` to include entries with `record_id`, `human_relevance: "relevant"` and `human_sentiment` of `positive`, `neutral` or `negative`. The published snapshot contains aggregates and public USGS event information. Keep individual labels and responses local.
 
@@ -36,3 +36,7 @@ VADER scores English replies and comments from eligible sources that passed the 
 To host on [Streamlit Community Cloud](https://share.streamlit.io/), connect GitHub and choose `MallankG/earthquake-sentiment-analysis`, branch `main`, and main file `frontend/streamlit_app.py`. The repository is private, so the app defaults to private sharing.
 
 After testing a refresh locally, push the dashboard update and its aggregate `frontend/chart_data.json` to the deployment branch. Check the hosted app's displayed cutoff and scored sample size before presenting.
+
+For this private repository, authorize private-repo access in Streamlit's **Settings → Linked accounts → Source control**. Use the interactive picker to confirm Streamlit can see the repo, branch, and app file. [Streamlit GitHub setup](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account)
+
+See the [paper comparison](../docs/DATA_SOURCES_AND_COSTS.md#comparison-with-casey-et-al) for the charts we adapted and the input data those charts use.

@@ -11,6 +11,7 @@ import sys
 import time
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
 from email.utils import parsedate_to_datetime
 from threading import Lock
 from urllib.error import HTTPError, URLError
@@ -431,7 +432,34 @@ def mastodon(start, end, cap, notes):
                 notes.append(f"Mastodon {base}/{tag}: page cap reached")
 
 
-X_QUERY = '(earthquake OR quake OR aftershock OR sismo OR terremoto OR ShakeAlert) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "South Bay" OR LAX OR SoCal) -is:retweet'
+X_LEGACY_QUERY = '(earthquake OR quake OR aftershock OR sismo OR terremoto OR ShakeAlert) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "South Bay" OR LAX OR SoCal) -is:retweet'
+X_TOPIC = '(earthquake OR quake OR aftershock OR tremor OR sismo OR temblor OR terremoto OR ShakeAlert OR "felt that" OR "ground shook" OR "did you feel it")'
+X_PLACES = '("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "Redondo Beach" OR "El Segundo" OR "South Bay" OR Torrance OR LAX OR SoCal OR "Southern California")'
+X_REGION = '(place:"Los Angeles" OR bounding_box:[-118.60 33.73 -118.20 34.08])'
+X_QUERIES = {
+    "hybrid": f'(({X_TOPIC} ({X_PLACES} OR {X_REGION})) OR url:"earthquake.usgs.gov/earthquakes/eventpage/ci41581136") -is:retweet',
+    "geographic": f"{X_REGION} -is:retweet",
+    "legacy": X_LEGACY_QUERY,
+}
+
+
+def x_query():
+    try:
+        return X_QUERIES[os.getenv("X_SEARCH_SCOPE", "hybrid")]
+    except KeyError as exc:
+        raise ValueError("X_SEARCH_SCOPE must be hybrid, geographic, or legacy") from exc
+
+
+def x_budget_millidollars(value):
+    try:
+        amount = Decimal(value)
+        if amount.is_finite() and 0 < amount <= 450:
+            cents = amount * 100
+            if cents == cents.to_integral_value():
+                return int(cents) * 10
+    except InvalidOperation:
+        pass
+    raise ValueError("X_SPEND_CAP_USD must be a positive dollar amount up to 450 with no fractions of a cent")
 
 
 class XBudgetReached(Exception):
@@ -439,15 +467,14 @@ class XBudgetReached(Exception):
 
 
 def x_posts(start, end, cap, notes, ledger, archive=False, counts=False, *,
-            token=None, save_page=None, page_size=100):
+            token=None, save_page=None, page_size=100, query=None):
     """Optional paid X search with a shared spending ledger."""
     # Reserve the worst-case cost before each request, including failures.
-    budget = int(os.getenv("X_SPEND_CAP_USD", "100")) * 1000
-    if not 0 < budget <= 450_000:
-        raise ValueError("X_SPEND_CAP_USD must be an integer from 1 to 450")
+    budget = x_budget_millidollars(os.getenv("X_SPEND_CAP_USD", "99.95"))
     endpoint = ("counts/" if counts else "search/") + ("all" if archive else "recent")
     headers = {"Authorization": "Bearer " + os.environ["X_BEARER_TOKEN"]}
-    params = dict(query=X_QUERY, start_time=start, end_time=end)
+    query = query or x_query()
+    params = dict(query=query, start_time=start, end_time=end)
     media_cost = int(os.getenv("X_MEDIA_PAGE_RESERVE_MILLIDOLLARS", "0"))
     if not counts:
         params.update({"max_results": page_size, "sort_order": "recency",
@@ -490,7 +517,7 @@ def x_posts(start, end, cap, notes, ledger, archive=False, counts=False, *,
             notes.append("X returned a repeated cursor")
             return
         if counts:
-            notes.append({"query": X_QUERY, "reported_count": sum(x["tweet_count"] for x in payload.get("data", []))})
+            notes.append({"query": query, "reported_count": sum(x["tweet_count"] for x in payload.get("data", []))})
         else:
             expanded = {a["media_key"]: {
                 "media_key": a["media_key"], "type": "image" if a["type"] == "photo" else a["type"],
@@ -504,7 +531,7 @@ def x_posts(start, end, cap, notes, ledger, archive=False, counts=False, *,
                 kind = {"replied_to": "reply", "quoted": "quote", "retweeted": "repost"}.get(ref.get("type"), "post")
                 page.append(row("x", item["id"], item["created_at"], item["text"],
                           "https://x.com/i/web/status/" + item["id"], kind=kind,
-                          parent=ref.get("id"), query=X_QUERY, reactions=item.get("public_metrics"),
+                          parent=ref.get("id"), query=query, reactions=item.get("public_metrics"),
                           media=[expanded.get(k, {"media_key": k, "type": "unknown"})
                                  for k in item.get("attachments", {}).get("media_keys", [])],
                           metadata={"language": item.get("lang")}))
