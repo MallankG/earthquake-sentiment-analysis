@@ -144,6 +144,16 @@ class CollectionTests(unittest.TestCase):
             records = list(sources.youtube(START, END, 1, []))
         self.assertEqual([r["native_id"] for r in records], ["la"])
 
+    def test_reddit_search_keeps_threads_in_window(self):
+        def post(key, stamp):
+            return {"data": {"id": key, "created_utc": collect.date(stamp).timestamp()}}
+        listing = {"data": {"children": [post("in", "2026-11-28T18:00:00Z"), post("old", "2026-11-20T00:00:00Z")]}}
+        with patch.object(sources, "REDDIT_SUBREDDITS", ("LosAngeles", "SouthBayLA")), \
+             patch.object(sources, "fetch", return_value=listing) as request:
+            self.assertEqual(sources.reddit_threads(START, END, {}, []), ["in"])
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(request.call_args.args[1]["restrict_sr"], 1)
+
     def test_google_news_reads_each_day(self):
         feed = sources.ET.fromstring(
             "<rss><channel><item><title>Earthquake hits Manhattan Beach - KTLA</title>"

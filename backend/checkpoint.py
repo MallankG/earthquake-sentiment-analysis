@@ -25,7 +25,7 @@ def progress(path, name):
         return json.loads(saved[0]) if saved else None
 
 
-def collect(name, adapter, hours, start, end, cap, notes, path):
+def collect(name, adapter, hours, start, end, cap, notes, path, settings=None):
     with path.with_name(f"{path.stem}-{name}.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -37,9 +37,14 @@ def collect(name, adapter, hours, start, end, cap, notes, path):
                 db.execute("CREATE TABLE IF NOT EXISTS progress (source TEXT PRIMARY KEY, state TEXT)")
                 db.execute("CREATE TABLE IF NOT EXISTS saved (record_id TEXT PRIMARY KEY, source TEXT, payload TEXT)")
             state = progress(path, name) or {"start_utc": start, "covered_until_utc": start,
-                                              "last_post_utc": None, "slices": 0, "gaps": []}
+                                              "last_post_utc": None, "slices": 0, "gaps": [], "settings": settings}
             if state["start_utc"] != start:
                 raise ValueError(f"{name} checkpoint starts at {state['start_utc']}; delete it to change the start")
+            if state.get("settings") != settings:
+                # Searches changed: walk the window again with the new ones. Saved records are kept and deduplicated.
+                state = {**state, "covered_until_utc": start, "gaps": [], "settings": settings,
+                         "restarts": state.get("restarts", 0) + 1}
+                notes.append(f"{name}: search settings changed, collecting the whole window again")
             settled = sources.iso((parse(sources.now()) - SETTLE).isoformat())
             error = None
             try:
@@ -65,7 +70,7 @@ def collect(name, adapter, hours, start, end, cap, notes, path):
                 error = exc
             if state["gaps"]:
                 notes.append(f"{name}: {len(state['gaps'])} time slices hit a cap; see checkpoint gaps")
-            notes.append({"checkpoint": {k: v for k, v in state.items() if k != "gaps"}
+            notes.append({"checkpoint": {k: v for k, v in state.items() if k not in ("gaps", "settings")}
                           | {"capped_slices": state["gaps"][-20:]}})
             yield from (json.loads(p) for (p,) in db.execute("SELECT payload FROM saved WHERE source=?", (name,)))
             if error:

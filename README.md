@@ -26,7 +26,9 @@ data/runs/la-quake-…/
     bluesky/            records, responses and a report for Bluesky
     usgs/               records and a report for the earthquake catalog
     gdelt/              records and a report for news search
+    google_news/        records and a report for Google News headlines
     news_seed/          records and a report for selected news articles
+    youtube/, rss/, mastodon/, x/ …  one folder per other source that ran
 ```
 
 Each configured source gets its own folder, even when it returns zero records. Use the combined `responses.jsonl` for the review queue. The news and USGS records help verify claims and explain the event timeline.
@@ -35,12 +37,12 @@ Each configured source gets its own folder, even when it returns zero records. U
 
 | Source | What you need |
 | --- | --- |
-| Bluesky | Public reads are free and rate-limited. An app password is optional. [Bluesky limits](https://bsky.network/docs/rate-limits/) |
+| Bluesky | Free and rate-limited. Add `BLUESKY_IDENTIFIER` and an app password (Bluesky Settings → Privacy and security → App passwords) to get complete search results. [Bluesky limits](https://bsky.network/docs/rate-limits/) |
 | USGS and news | USGS, GDELT, Google News RSS search and the included news index need no key or paid plan. `.env.example` lists LA Times, KTLA, ABC7, LAist and CBS LA feeds, which only hold each outlet's newest items. Publisher feeds can be added if available. [USGS data](https://earthquake.usgs.gov/data/software/) · [GDELT API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) |
 | YouTube | A Google Cloud API key. The collector searches for quake videos that mention LA places and reads their comments, within `YOUTUBE_QUOTA_UNITS` (default 8,000 of the free 10,000 daily units). Extra video IDs are optional. [YouTube quotas](https://developers.google.com/youtube/data/determine_quota_cost) |
-| Mastodon | Public access depends on the server. Supply the server addresses for the ones you want to include. [Mastodon public timelines](https://docs.joinmastodon.org/methods/timelines/) |
+| Mastodon | Free. `.env.example` lists five servers that allow public hashtag reads without a login. [Mastodon public timelines](https://docs.joinmastodon.org/methods/timelines/) |
 | Nextdoor | Free, but the Search API is a beta that needs approval. Set `NEXTDOOR_ACCESS_TOKEN` once approved. It only returns posts from the last 7 days, so collect before December 5, 2026. [Nextdoor Search API](https://developer.nextdoor.com/docs/overview-copy-1) |
-| Reddit | Approved noncommercial academic access is free through Reddit for Researchers in BigQuery. Apply under your institution. This project does not connect to that program yet. [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) |
+| Reddit | Free for approved noncommercial use, but every new API user needs Reddit's approval first. Once approved, add the client ID, secret and user agent to `.env`. [Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) · [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) |
 | X | Optional and paid per use. The suggested cap is $99.95. The collector can resume after a top-up. [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
 | Firecrawl | Optional fallback news search with a free limited plan. It runs only when GDELT fails or returns nothing, and spends at most `FIRECRAWL_MAX_CREDITS` (default 20) per run. [Firecrawl pricing](https://www.firecrawl.dev/pricing) |
 

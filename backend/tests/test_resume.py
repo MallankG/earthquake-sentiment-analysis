@@ -55,6 +55,26 @@ class ResumeTests(unittest.TestCase):
                                     Path(tmp) / "checkpoints.sqlite"))
         self.assertEqual(len(notes[-1]["checkpoint"]["capped_slices"]), 2)
 
+    def test_changed_searches_walk_the_window_again_and_keep_saved_records(self):
+        calls = []
+
+        def adapter(start, end, cap, notes):
+            calls.append(start)
+            yield sources.row("bluesky", f"{len(calls)}", start, "Earthquake in Los Angeles")
+
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(sources, "now", return_value="2026-11-29T00:00:00Z"):
+            store = Path(tmp) / "checkpoints.sqlite"
+            end = "2026-11-28T19:00:00Z"
+            list(checkpoint.collect("bluesky", adapter, 1, START, end, 1, [], store, ["q1"]))
+            list(checkpoint.collect("bluesky", adapter, 1, START, end, 1, [], store, ["q1"]))
+            self.assertEqual(len(calls), 2)  # same searches: nothing to redo
+            notes = []
+            records = list(checkpoint.collect("bluesky", adapter, 1, START, end, 1, notes, store, ["q1", "q2"]))
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(records), 4)
+        self.assertIn("search settings changed", notes[0])
+
     def test_language_codes(self):
         self.assertEqual([quality.language_code(t) for t in ("en-US", "ES", "und", "qme", None, "zh_Hant")],
                          ["en", "es", None, None, None, "zh"])

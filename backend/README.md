@@ -15,17 +15,18 @@
 
 Run from the repository root. The default starts November 28, 2026 at 9 AM PST and fixes the cutoff at invocation. Repeat `--source`, for example `--source bluesky --source usgs`, to pick free sources. Use `--end` with an ISO UTC date to reproduce a window.
 
-Use `.env.example` as the template for a local `.env`. YouTube needs an API key and reviewed video IDs. Mastodon instances and publisher RSS feeds are comma-separated HTTPS URLs. Bluesky credentials are optional. The root README explains access and costs.
+Use `.env.example` as the template for a local `.env`. YouTube needs an API key; video IDs are optional extras. Mastodon instances and publisher RSS feeds are comma-separated HTTPS URLs, and `.env.example` lists working ones. Reddit needs approved API credentials. Bluesky credentials are optional. The root README explains access and costs.
 
 | Source | Function in [sources.py](sources.py) | What it collects |
 | --- | --- | --- |
-| Bluesky | `bluesky` | Posts and replies from matching discussions |
+| Bluesky | `bluesky` | Posts from 23 English and Spanish searches, including a bare "earthquake" search, and replies from matching discussions |
 | YouTube | `youtube` | Searches for quake videos naming LA places, then video details, comments and replies, within a quota cap |
-| Mastodon | `mastodon` | Public hashtag posts |
+| Mastodon | `mastodon` | Public posts under nine quake and LA hashtags on each configured server |
+| Reddit | `reddit`, `reddit_threads` | Quake threads found by searching 15 LA-area subreddits, plus any configured thread IDs, with their comments |
 | Nextdoor | `nextdoor` | Public "anyone" posts and comments within 15 miles of the epicenter |
 | X | `x_posts` | Matching posts or result counts within the spending cap |
 | USGS | `usgs`, `dyfi_zips` | Official earthquake times, magnitudes, hazard references and “Did You Feel It?” intensity and report counts per ZIP code |
-| GDELT / Google News / feeds / selected stories | `gdelt`, `google_news`, `rss`, `news_seeds` | News headlines and links. Google News is searched one day at a time in English and Spanish because each search returns at most 100 headlines. |
+| GDELT / Google News / feeds / selected stories | `gdelt`, `google_news`, `rss`, `news_seeds` | News headlines and links. GDELT uses one broad query over quake terms and eight LA place names. Google News runs 15 English and 4 Spanish searches one day at a time, because each search returns at most 100 headlines. |
 | Firecrawl (fallback) | `firecrawl_news` | News search used only when GDELT fails or is empty, within a per-run credit cap. Force it with `--source firecrawl`. |
 
 ## Overnight collection and resuming
@@ -34,7 +35,9 @@ Run `python3 -m backend.collect --max-pages 30` for the free and configured sour
 
 Bluesky, GDELT and X walk forward from the oldest hour after the earthquake window start. After each finished slice (one hour for Bluesky and X, six hours for GDELT) they save the slice's posts and the time covered, together. A later run starts from that saved time and extends to the new cutoff. Every run directory still contains everything collected so far, so the newest run is a complete snapshot. Each source manifest reports `last_post_utc`, the newest post saved. The checkpoint note also reports `covered_until_utc`. The newest ten minutes are fetched again next time, because platforms can index posts a few minutes late. Slices that hit a page cap are listed as gaps in the manifest. Raise `--max-pages` if that happens.
 
-The other sources (USGS, news, YouTube, Mastodon, Nextdoor) are small or have no time search, so they are read again in full on every run. Bluesky and GDELT progress lives in `data/checkpoints.sqlite`, and X progress lives in `data/x-spend.sqlite`. Delete a checkpoint only to start that source over.
+Each checkpoint also stores the searches it used. If the search list changes (for example new Bluesky queries), the next run walks the whole window again with the new searches. Records already saved are kept and deduplicated, and the manifest notes the restart.
+
+The other sources (USGS, news, YouTube, Mastodon, Reddit, Nextdoor) are small or have no time search, so they are read again in full on every run. Bluesky and GDELT progress lives in `data/checkpoints.sqlite`, and X progress lives in `data/x-spend.sqlite`. Delete a checkpoint only to start that source over.
 
 If X is configured and funded, run `python3 -m backend.collect --include-x --max-pages 300` for a combined snapshot or use `--x-only` for X alone. Only one X collection should run at a time. Check `manifest.json` and `python3 -m backend.collect --x-status` before scoring. Each rerun continues from the saved hour and extends the cutoff to now. The one exception is a run stopped partway through the final, shortened hour. The collector then asks you to finish that hour with the printed `--end` first.
 
@@ -84,10 +87,10 @@ Every record has `language`, an ISO 639 code, and `language_basis`. The basis is
 
 ## Public-response sources and analysis order
 
-- Bluesky expands relevant search results with replies through the public thread API, up to three levels and 100 threads per hour of collection (`BLUESKY_THREADS` in `sources.py`). Actual coverage and request limits are recorded in the manifest.
-- Potential Reddit communities include r/LosAngeles, r/SouthBayLA and r/burbank. Access for this study requires the Reddit for Researchers program. The legacy developer API adapter is outside the collection runner.
-- YouTube searches seven English and Spanish queries for videos published in the window. It keeps videos whose title or description names the quake and an LA place, plus any IDs in `YOUTUBE_VIDEO_IDS`, up to `YOUTUBE_MAX_VIDEOS`. It then reads their comments and replies. Search costs 100 quota units per page, and other reads cost 1. It stops cleanly at `YOUTUBE_QUOTA_UNITS`. Videos with comments turned off are skipped.
-- Mastodon is an optional sample of public hashtag discussions from configured instances. X is an optional additional comparison when enabled.
+- Bluesky runs 23 searches per hour of the window (`QUERIES` in `sources.py`). They cover place names, aftershocks, ShakeAlert, "felt that", Spanish terms and a bare "earthquake" search that catches posts with no place name. The relevance rules then sort those posts into retain, review or exclude. Replies from relevant results are expanded through the thread API, up to six levels and 100 threads per hour (`BLUESKY_THREADS`). Actual coverage and request limits are recorded in the manifest. An app password avoids the public API's refusals on later result pages.
+- Reddit searches r/LosAngeles, r/AskLosAngeles, r/SouthBayLA, r/Earthquakes, r/socal, r/California, r/longbeach, r/Torrance, r/ManhattanBeach, r/burbank, r/Pasadena, r/orangecounty, r/SantaMonica, r/Glendale and r/Inglewood for quake terms. It keeps threads posted in the window and reads up to 500 comments, 10 levels deep, from each of up to `REDDIT_MAX_THREADS` (150) threads. Reddit has required approval for all new API access since late 2025 ([Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy)), so this source stays off until approved credentials are in `.env`. [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) is the academic alternative.
+- YouTube searches 13 English and Spanish queries, three pages of 50 each, for videos published in the window. It keeps videos whose title or description names the quake and an LA place, plus any IDs in `YOUTUBE_VIDEO_IDS`, up to `YOUTUBE_MAX_VIDEOS` (200). It then reads their comments and replies. Search costs 100 quota units per page, and other reads cost 1. It stops cleanly at `YOUTUBE_QUOTA_UNITS`. Videos with comments turned off are skipped.
+- Mastodon reads the public #earthquake, #quake, #aftershock, #sismo, #temblor, #terremoto, #shakealert, #laquake and #losangeles timelines on mastodon.social, mas.to, sfba.social, mastodon.online and journa.host. These servers allow hashtag reads without a login. The same post seen on several servers is stored once. X is an optional additional comparison when enabled.
 
 Collect and validate first. Deduplicate and screen for earthquake relevance, then resolve ambiguous context and label a sample by source and language. Benchmark sentiment on the labeled sample before scoring accepted comments. Add reviewed first-person original posts as a separate group. Use news and USGS for event context and claim corroboration, and keep likes and repost counts as engagement measures. Aggregate accepted results by source and time with sample sizes and coverage limits.
 

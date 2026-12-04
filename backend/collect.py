@@ -18,8 +18,12 @@ FREE = {"usgs": sources.usgs, "bluesky": sources.bluesky, "gdelt": sources.gdelt
         "news_seed": sources.news_seeds, "google_news": sources.google_news}
 OPTIONAL = {"rss": ("NEWS_FEEDS", sources.rss), "youtube": ("YOUTUBE_API_KEY", sources.youtube),
             "mastodon": ("MASTODON_INSTANCES", sources.mastodon),
-            "nextdoor": ("NEXTDOOR_ACCESS_TOKEN", sources.nextdoor)}
-RESUMABLE = {"bluesky": 1, "gdelt": 6}  # hours per saved slice for sources that search by time
+            "nextdoor": ("NEXTDOOR_ACCESS_TOKEN", sources.nextdoor),
+            "reddit": ("REDDIT_CLIENT_ID", sources.reddit)}
+# Sources that search by time: (hours per saved slice, search settings). Changing the settings makes the
+# next run walk the whole window again with the new searches.
+RESUMABLE = {"bluesky": (1, lambda: [list(sources.QUERIES), sources.BLUESKY_THREADS]),
+             "gdelt": (6, lambda: sources.GDELT_QUERY)}
 CHECKPOINTS = ROOT / "data" / "checkpoints.sqlite"
 FALLBACKS = {"firecrawl": ("FIRECRAWL_API_KEY", sources.firecrawl_news, "gdelt")}  # name: (setting, adapter, replaces)
 
@@ -99,10 +103,10 @@ def run(args, start, end, directory):
     selected = {**FREE, **{k: fn for k, (setting, fn) in OPTIONAL.items() if sources.configured(setting)}}
     if args.source and set(args.source) & set(FALLBACKS):  # asked for by name: run it directly
         selected.update({k: FALLBACKS[k][1] for k in args.source if k in FALLBACKS})
-    for name, hours in RESUMABLE.items():
+    for name, (hours, settings) in RESUMABLE.items():
         if name in selected:
-            def resumable(start, end, cap, notes, name=name, hours=hours, adapter=selected[name]):
-                return checkpoint.collect(name, adapter, hours, start, end, cap, notes, CHECKPOINTS)
+            def resumable(start, end, cap, notes, name=name, hours=hours, settings=settings(), adapter=selected[name]):
+                return checkpoint.collect(name, adapter, hours, start, end, cap, notes, CHECKPOINTS, settings)
             selected[name] = resumable
     if args.source:
         selected = {k: selected[k] for k in args.source}

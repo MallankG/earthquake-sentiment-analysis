@@ -23,8 +23,14 @@ from . import quality
 
 UTC = timezone.utc
 EVENT = "ci41581136"
-QUERIES = ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
-           'aftershock "South Bay"', 'sismo "Los Ángeles"', 'ShakeAlert "Los Angeles"')
+# Bluesky search takes one phrase set per query, so place names are separate queries. The bare
+# "earthquake" query catches posts with no place name; relevance rules sort them afterwards.
+QUERIES = ('earthquake', 'earthquake "Manhattan Beach"', 'earthquake "Los Angeles"', 'earthquake LA',
+           'quake "Los Angeles"', 'quake LA', 'earthquake SoCal', 'earthquake "Southern California"',
+           'earthquake Torrance', 'earthquake "Redondo Beach"', 'earthquake "Hermosa Beach"',
+           'earthquake "El Segundo"', 'earthquake "South Bay"', 'earthquake LAX', 'aftershock "Los Angeles"',
+           'aftershock "Manhattan Beach"', 'aftershock', 'ShakeAlert', '"felt that" earthquake',
+           'sismo "Los Ángeles"', 'temblor "Los Ángeles"', 'terremoto "Los Ángeles"', 'sismo California')
 PACE = {"api.x.com": 4, "api.gdeltproject.org": 6, "news.google.com": 2}
 BLUESKY_THREADS = 100  # reply threads expanded per call (per hour slice when resuming)
 NEXT_REQUEST = {}
@@ -196,7 +202,7 @@ def bluesky(start, end, cap, notes):
                     expanded.add(uri)
                     try:
                         thread = fetch(host + "/xrpc/app.bsky.feed.getPostThread",
-                                       {"uri": uri, "depth": 3, "parentHeight": 0}, headers)["thread"]
+                                       {"uri": uri, "depth": 6, "parentHeight": 0}, headers)["thread"]
                     except HTTPError as exc:
                         if exc.code == 429:
                             raise
@@ -236,9 +242,14 @@ GDELT_LANGUAGES = {"English": "en", "Spanish": "es", "French": "fr", "German": "
                    "Arabic": "ar", "Vietnamese": "vi", "Tagalog": "tl", "Hindi": "hi"}
 
 
+GDELT_QUERY = ('(earthquake OR quake OR aftershock OR sismo OR terremoto OR temblor OR ShakeAlert) '
+               '("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "Redondo Beach" OR "El Segundo" '
+               'OR Torrance OR "South Bay" OR "Southern California")')
+
+
 def gdelt(start, end, cap, notes):
     """GDELT news headlines and links for event context."""
-    query = '(earthquake OR aftershock OR sismo OR terremoto) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach")'
+    query = GDELT_QUERY
     first, last = (datetime.fromisoformat(t.replace("Z", "+00:00")) for t in (start, end))
     for offset in range(min(cap, (last-first).days + 1)):
         left = first + timedelta(days=offset)
@@ -363,10 +374,16 @@ def firecrawl_news(start, end, cap, notes):
     notes.append({"firecrawl_credits_used": spent})
 
 
+# Each search returns at most 100 headlines a day, so narrower queries recover more of the busiest days.
 GOOGLE_NEWS = (("en-US", "US", "US:en", ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
-                                         'aftershock "Los Angeles"', 'earthquake Torrance OR "Redondo Beach" OR '
-                                         '"Hermosa Beach" OR "El Segundo"', 'ShakeAlert earthquake California')),
-               ("es-419", "US", "US:es-419", ('sismo "Los Ángeles"', 'terremoto "Los Ángeles"')))
+                                         'quake "Los Angeles"', 'aftershock "Los Angeles"',
+                                         'aftershock "Manhattan Beach"', 'earthquake Torrance',
+                                         'earthquake "Redondo Beach"', 'earthquake "Hermosa Beach"',
+                                         'earthquake "El Segundo"', 'earthquake LAX', 'earthquake "South Bay"',
+                                         'earthquake "Southern California"', 'earthquake damage "Los Angeles"',
+                                         'ShakeAlert earthquake California', 'earthquake "Long Beach"')),
+               ("es-419", "US", "US:es-419", ('sismo "Los Ángeles"', 'terremoto "Los Ángeles"',
+                                              'temblor "Los Ángeles"', 'sismo California')))
 
 
 def google_news(start, end, cap, notes):
@@ -426,19 +443,42 @@ def news_seeds(start, end, cap, notes):
     notes.append("Curated seed, limited to manually sourced event articles")
 
 
+REDDIT_SUBREDDITS = ("LosAngeles", "AskLosAngeles", "SouthBayLA", "Earthquakes", "socal", "California",
+                     "longbeach", "Torrance", "ManhattanBeach", "burbank", "Pasadena", "orangecounty",
+                     "SantaMonica", "Glendale", "Inglewood")
+REDDIT_TERMS = "earthquake OR quake OR aftershock OR temblor OR sismo"
+
+
+def reddit_threads(start, end, headers, notes):
+    """Find quake threads posted in the window across LA subreddits."""
+    first, last = (datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp() for t in (start, end))
+    found = []
+    for sub in REDDIT_SUBREDDITS:
+        listing = fetch(f"https://oauth.reddit.com/r/{sub}/search", {
+            "q": REDDIT_TERMS, "restrict_sr": 1, "sort": "new", "t": "month", "limit": 100, "raw_json": 1,
+        }, headers)
+        children = listing["data"]["children"]
+        if len(children) == 100:
+            notes.append(f"Reddit r/{sub}: 100-result search cap")
+        found += [c["data"]["id"] for c in children if first <= c["data"]["created_utc"] < last]
+    return list(dict.fromkeys(found))
+
+
 def reddit(start, end, cap, notes):
-    """Reddit posts and public comments from configured earthquake threads."""
+    """Reddit posts and public comments from configured threads and quake threads found by search."""
     creds = f'{os.environ["REDDIT_CLIENT_ID"]}:{os.environ["REDDIT_CLIENT_SECRET"]}'
     headers = {"User-Agent": os.environ["REDDIT_USER_AGENT"]}
     token = fetch("https://www.reddit.com/api/v1/access_token", headers={
         **headers, "Authorization": "Basic " + base64.b64encode(creds.encode()).decode(),
     }, form={"grant_type": "client_credentials"})["access_token"]
     headers["Authorization"] = "Bearer " + token
-    for thread in configured("REDDIT_THREAD_IDS")[:cap]:
+    threads = list(dict.fromkeys(configured("REDDIT_THREAD_IDS") + reddit_threads(start, end, headers, notes)))
+    notes.append({"reddit_threads": len(threads)})
+    for thread in threads[:int(os.getenv("REDDIT_MAX_THREADS", "150"))]:
         if not re.fullmatch(r"[a-z0-9]+", thread):
             raise ValueError("invalid Reddit thread ID")
         listings = fetch(f"https://oauth.reddit.com/comments/{thread}",
-                         {"limit": 100, "depth": 4, "sort": "old", "raw_json": 1}, headers)
+                         {"limit": 500, "depth": 10, "sort": "old", "raw_json": 1}, headers)
         post = listings[0]["data"]["children"][0]["data"]
         title = post["title"]
         yield row("reddit", post["name"], post["created_utc"], title + " " + post.get("selftext", ""),
@@ -462,7 +502,10 @@ def reddit(start, end, cap, notes):
 
 YOUTUBE_QUERIES = ("Los Angeles earthquake", "Manhattan Beach earthquake", "LA earthquake aftershock",
                    "Southern California earthquake", "earthquake South Bay Torrance Redondo",
-                   "terremoto Los Ángeles", "sismo Los Ángeles")
+                   "LA earthquake today", "earthquake Hermosa Beach El Segundo", "LAX earthquake",
+                   "earthquake damage Los Angeles", "ShakeAlert earthquake", "terremoto Los Ángeles",
+                   "sismo Los Ángeles", "temblor Los Ángeles hoy")
+YOUTUBE_SEARCH_PAGES = 3  # 50 results a page, 100 quota units a page
 
 
 class YouTubeQuotaReached(Exception):
@@ -497,7 +540,8 @@ def youtube_videos(start, end, cap, notes):
     for query in YOUTUBE_QUERIES:
         params = {"part": "snippet", "q": query, "type": "video", "publishedAfter": start,
                   "publishedBefore": end, "maxResults": 50, "order": "relevance", "key": key}
-        for page in pages(lambda p: read("search", p, 100), params, 2, notes, f"YouTube search {query}",
+        for page in pages(lambda p: read("search", p, 100), params, YOUTUBE_SEARCH_PAGES, notes,
+                          f"YouTube search {query}",
                           "pageToken", "nextPageToken", continue_on_error=True):
             for item in page.get("items", []):
                 info = item["snippet"]
@@ -505,7 +549,7 @@ def youtube_videos(start, end, cap, notes):
                 # Search matches many unrelated quakes: keep videos that name the quake and an LA place.
                 if quality.QUAKE.search(text) and quality.PLACE.search(text):
                     chosen.append(item["id"]["videoId"])
-    chosen = list(dict.fromkeys(chosen))[:int(os.getenv("YOUTUBE_MAX_VIDEOS", "80"))]
+    chosen = list(dict.fromkeys(chosen))[:int(os.getenv("YOUTUBE_MAX_VIDEOS", "200"))]
     notes.append({"youtube_videos": len(chosen)})
     for video in chosen:
         videos = read("videos", {"part": "snippet", "id": video, "key": key}).get("items", [])
@@ -557,10 +601,14 @@ def youtube_videos(start, end, cap, notes):
                                   reactions={"likes": reply["likeCount"]})
 
 
+MASTODON_TAGS = ("earthquake", "quake", "aftershock", "sismo", "temblor", "terremoto", "shakealert",
+                 "laquake", "losangeles")
+
+
 def mastodon(start, end, cap, notes):
     """Public earthquake hashtag posts from configured Mastodon servers."""
     for base in configured("MASTODON_INSTANCES"):
-        for tag in ("earthquake", "sismo", "aftershock"):
+        for tag in MASTODON_TAGS:
             params = {"limit": 40}
             for _ in range(cap):
                 batch = fetch(base.rstrip("/") + f"/api/v1/timelines/tag/{tag}", params)
