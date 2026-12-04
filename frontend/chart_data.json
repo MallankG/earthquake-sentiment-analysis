@@ -1,9 +1,9 @@
 {
   "window": {
     "start_inclusive": "2026-11-28T17:00:00Z",
-    "end_exclusive": "2026-12-04T07:32:05Z"
+    "end_exclusive": "2026-12-04T21:41:33.266956Z"
   },
-  "generated_at": "2026-12-04T20:58:03.022752Z",
+  "generated_at": "2026-12-04T21:45:53.052118Z",
   "coverage": [
     {
       "source": "bluesky",
@@ -547,6 +547,92 @@
       "day": "2026-12-03",
       "label": "positive",
       "responses": 7
+    }
+  ],
+  "news_sentiment": [
+    {
+      "label": "negative",
+      "responses": 1016
+    },
+    {
+      "label": "neutral",
+      "responses": 327
+    },
+    {
+      "label": "positive",
+      "responses": 7
+    }
+  ],
+  "news_sentiment_daily": [
+    {
+      "day": "2026-11-28",
+      "label": "negative",
+      "responses": 486
+    },
+    {
+      "day": "2026-11-28",
+      "label": "neutral",
+      "responses": 133
+    },
+    {
+      "day": "2026-11-29",
+      "label": "negative",
+      "responses": 245
+    },
+    {
+      "day": "2026-11-29",
+      "label": "neutral",
+      "responses": 81
+    },
+    {
+      "day": "2026-11-29",
+      "label": "positive",
+      "responses": 6
+    },
+    {
+      "day": "2026-11-30",
+      "label": "negative",
+      "responses": 114
+    },
+    {
+      "day": "2026-11-30",
+      "label": "neutral",
+      "responses": 34
+    },
+    {
+      "day": "2026-11-30",
+      "label": "positive",
+      "responses": 1
+    },
+    {
+      "day": "2026-12-01",
+      "label": "negative",
+      "responses": 36
+    },
+    {
+      "day": "2026-12-01",
+      "label": "neutral",
+      "responses": 22
+    },
+    {
+      "day": "2026-12-02",
+      "label": "negative",
+      "responses": 17
+    },
+    {
+      "day": "2026-12-02",
+      "label": "neutral",
+      "responses": 6
+    },
+    {
+      "day": "2026-12-03",
+      "label": "negative",
+      "responses": 118
+    },
+    {
+      "day": "2026-12-03",
+      "label": "neutral",
+      "responses": 51
     }
   ],
   "sentiment_method": "Model: cardiffnlp/twitter-xlm-roberta-base-sentiment",
@@ -4422,5 +4508,53 @@
       "longitude": null,
       "latitude": null
     }
-  ]
+  ],
+  "baseline": {
+    "window": {
+      "start_inclusive": "2026-11-27T17:00:00Z",
+      "end_exclusive": "2026-11-28T17:00:00Z"
+    },
+    "counts": [
+      {
+        "group": "news",
+        "records": 474
+      },
+      {
+        "group": "social",
+        "records": 2982
+      }
+    ],
+    "sentiment": [
+      {
+        "group": "news",
+        "label": "negative",
+        "responses": 135
+      },
+      {
+        "group": "news",
+        "label": "neutral",
+        "responses": 265
+      },
+      {
+        "group": "news",
+        "label": "positive",
+        "responses": 51
+      },
+      {
+        "group": "social",
+        "label": "negative",
+        "responses": 516
+      },
+      {
+        "group": "social",
+        "label": "neutral",
+        "responses": 1975
+      },
+      {
+        "group": "social",
+        "label": "positive",
+        "responses": 353
+      }
+    ]
+  }
 }
