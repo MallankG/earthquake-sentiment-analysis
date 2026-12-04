@@ -9,7 +9,7 @@ The implemented collector is free-first. The current X pilot defaults to $50. Th
 | P0 | USGS | Mainshock, aftershocks, ShakeMap, DYFI, PGA/PGV/MMI products | Public authoritative APIs/products | $0 |
 | P0 | X | Posts, replies, quotes, repost references, metrics, media metadata/URLs | Official API only; recent search is seven days, then full archive | Up to $450 planned; $500 absolute |
 | P0 | Bluesky | Posts, replies, repost/like counts, embeds | Public API/search or Jetstream as permitted; no claim of global completeness | $0 |
-| P1 | Reddit | Submissions, comments, scores, subreddit and timestamps | OAuth and approved non-commercial research use; deletion compliance required | Usually $0 within approved limits |
+| P1 | Reddit | Submissions, comments, scores, subreddit and timestamps | [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) via BigQuery. The project has no integration yet. | Free for approved noncommercial academic research |
 | P1 | YouTube | Video/channel metadata, comments, reply threads, metrics | Official Data API quota and storage/derived-metric policy review | $0 at default quota |
 | P1 | GDELT | News article metadata, outlet, language, time, URL, themes/tone where available | News discovery; article text collection must respect publisher terms | $0 |
 | P2 | Mastodon | Public statuses, hashtag timelines, replies and visible metrics from selected instances | Federated and instance-dependent; not a complete global archive | $0 |
@@ -100,7 +100,7 @@ If the full eligible corpus is under 90,000 posts, collect it. If it is larger, 
 - Store media identifiers, type, source URL, alt text, dimensions, and perceptual hash when permitted.
 - Download media only when platform terms, copyright, and research approval permit it. Default to metadata/URL storage.
 - Never perform face recognition, identity inference, or home-location inference.
-- OCR and image classification are optional Phase 4 enrichments and must retain confidence and model version.
+- If adding OCR or image labels, retain the confidence and model version.
 
 ## 6. News collection
 
@@ -125,7 +125,7 @@ Each run manifest must contain:
 - Name the USC account and data owner for every platform application.
 - Confirm whether the study has IRB exemption/not-human-subjects determination.
 - Decide whether Meta and TikTok approval work is worth the schedule delay.
-- Provide X, Reddit, YouTube, Google Drive, and optional platform credentials through environment variables, never committed files.
+- Keep X, YouTube, Google Drive, and optional platform credentials local. Apply for Reddit research access separately.
 - Approve the Google Drive restricted/public folder permissions.
 
 ## 9. Additional sources

@@ -14,6 +14,8 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
+from . import quality
+
 UTC = timezone.utc
 EVENT = "ci41581136"
 QUERIES = ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
@@ -86,8 +88,10 @@ def pages(call, params, cap, notes, label, token="cursor", response_token=None, 
 
 
 def bluesky(start, end, cap, notes):
+    """Bluesky public posts and replies from matching conversation threads."""
     host = "https://api.bsky.app"
     headers = {}
+    expanded = set()
     for query in QUERIES:
         params = dict(q=query, since=start, until=end, sort="latest", limit=100)
         def call(p):
@@ -107,26 +111,56 @@ def bluesky(start, end, cap, notes):
                 return fetch(host + "/xrpc/app.bsky.feed.searchPosts", p, headers)
         for page in pages(call, params, cap, notes, f"Bluesky {query}", continue_on_error=True):
             for post in page["posts"]:
-                record = post["record"]
-                uri = post["uri"]
-                did, _, key = uri.removeprefix("at://").split("/", 2)
-                embed = post.get("embed", {})
-                media = [{"type": "image", "url": im.get("fullsize"), "alt": im.get("alt")}
-                         for im in embed.get("images", embed.get("media", {}).get("images", []))]
-                view = embed.get("media", embed)
-                if view.get("playlist"):
-                    media.append({"type": "video", "url": view["playlist"],
-                                  "preview_url": view.get("thumbnail"), "alt": view.get("alt")})
-                reply = record.get("reply", {}).get("parent", {}).get("uri")
-                kind = "reply" if reply else "quote" if "record" in embed else "post"
-                yield row("bluesky", uri, record["createdAt"], record["text"],
-                          f"https://bsky.app/profile/{did}/post/{key}", kind=kind,
-                          parent=reply, media=media, query=query,
-                          reactions={k: post[k] for k in ("likeCount", "repostCount", "replyCount", "quoteCount")
-                                     if k in post}, metadata={"languages": record.get("langs", [])})
+                record = bluesky_record(post, query)
+                yield record
+                if (post.get("replyCount", 0) and record["record_type"] != "reply"
+                        and quality.classify(record)["decision"] == "retain"):
+                    uri = post["uri"]
+                    if uri in expanded:
+                        continue
+                    if len(expanded) >= min(cap, 20):
+                        if "Bluesky thread cap reached" not in notes:
+                            notes.append("Bluesky thread cap reached")
+                        continue
+                    expanded.add(uri)
+                    try:
+                        thread = fetch(host + "/xrpc/app.bsky.feed.getPostThread",
+                                       {"uri": uri, "depth": 3, "parentHeight": 0}, headers)["thread"]
+                    except HTTPError as exc:
+                        if exc.code == 429:
+                            raise
+                        notes.append(f"Bluesky thread {uri}: HTTP {exc.code}")
+                        continue
+                    stack = list(thread.get("replies", []))
+                    while stack:
+                        node = stack.pop()
+                        if "post" in node:
+                            yield bluesky_record(node["post"], f"thread:{uri}", record["text"])
+                            stack.extend(node.get("replies", []))
+
+
+def bluesky_record(post, query, context=""):
+    record = post["record"]
+    uri = post["uri"]
+    did, _, key = uri.removeprefix("at://").split("/", 2)
+    embed = post.get("embed", {})
+    view = embed.get("media", embed)
+    media = [{"type": "image", "url": im.get("fullsize"), "alt": im.get("alt")}
+             for im in view.get("images", [])]
+    if view.get("playlist"):
+        media.append({"type": "video", "url": view["playlist"],
+                      "preview_url": view.get("thumbnail"), "alt": view.get("alt")})
+    reply = record.get("reply", {}).get("parent", {}).get("uri")
+    kind = "reply" if reply else "quote" if "record" in embed else "post"
+    return row("bluesky", uri, record["createdAt"], record["text"],
+               f"https://bsky.app/profile/{did}/post/{key}", kind=kind,
+               parent=reply, context=context, media=media, query=query,
+               reactions={k: post[k] for k in ("likeCount", "repostCount", "replyCount", "quoteCount")
+                          if k in post}, metadata={"languages": record.get("langs", [])})
 
 
 def gdelt(start, end, cap, notes):
+    """GDELT news headlines and links for event context."""
     query = '(earthquake OR aftershock OR sismo OR terremoto) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach")'
     first, last = (datetime.fromisoformat(t.replace("Z", "+00:00")) for t in (start, end))
     for offset in range(min(cap, (last-first).days + 1)):
@@ -155,6 +189,7 @@ def gdelt(start, end, cap, notes):
 
 
 def usgs(start, end, cap, notes):
+    """USGS earthquake catalogue and official hazard-product references."""
     endpoint = "https://earthquake.usgs.gov/fdsnws/event/1/query"
     detail = fetch(endpoint, {"format": "geojson", "eventid": EVENT})
     nearby = fetch(endpoint, {"format": "geojson", "latitude": 33.85, "longitude": -118.48,
@@ -182,6 +217,7 @@ def configured(name):
 
 
 def rss(start, end, cap, notes):
+    """Headlines from configured publisher or agency feeds."""
     for url in configured("NEWS_FEEDS"):
         root = fetch(url, xml=True)
         for item in root.findall(".//item") + root.findall("{*}entry"):
@@ -197,6 +233,7 @@ def rss(start, end, cap, notes):
 
 
 def news_seeds(start, end, cap, notes):
+    """Hand-selected news stories bundled as a fallback index."""
     path = os.path.join(os.path.dirname(__file__), "news_seeds.json")
     with open(path, encoding="utf-8") as handle:
         for item in json.load(handle):
@@ -209,6 +246,7 @@ def news_seeds(start, end, cap, notes):
 
 
 def reddit(start, end, cap, notes):
+    """Reddit posts and public comments from configured earthquake threads."""
     creds = f'{os.environ["REDDIT_CLIENT_ID"]}:{os.environ["REDDIT_CLIENT_SECRET"]}'
     headers = {"User-Agent": os.environ["REDDIT_USER_AGENT"]}
     token = fetch("https://www.reddit.com/api/v1/access_token", headers={
@@ -242,6 +280,7 @@ def reddit(start, end, cap, notes):
 
 
 def youtube(start, end, cap, notes):
+    """YouTube video details, public comments and replies from selected videos."""
     for video in configured("YOUTUBE_VIDEO_IDS"):
         key = os.environ["YOUTUBE_API_KEY"]
         videos = fetch("https://www.googleapis.com/youtube/v3/videos",
@@ -252,22 +291,47 @@ def youtube(start, end, cap, notes):
             yield row("youtube", video, info["publishedAt"], info["title"], watch_url,
                       kind="video", query=video, media=[{"type": "video", "url": watch_url,
                           "preview_url": info.get("thumbnails", {}).get("high", {}).get("url")}])
+        if not videos:
+            notes.append(f"YouTube {video}: video metadata unavailable")
+            continue
+        title = videos[0]["snippet"]["title"]
         params = {"part": "snippet", "videoId": video, "textFormat": "plainText",
                   "maxResults": 100, "key": key}
         def call(p):
             return fetch("https://www.googleapis.com/youtube/v3/commentThreads", p)
+        expanded = 0
         for page in pages(call, params, cap, notes, f"YouTube {video}", "pageToken", "nextPageToken"):
             for thread in page.get("items", []):
                 top = thread["snippet"]["topLevelComment"]
                 item = top["snippet"]
                 yield row("youtube", top["id"], item["publishedAt"], item["textDisplay"],
                           f"https://www.youtube.com/watch?v={video}&lc={top['id']}",
-                          kind="comment", context="Reviewed Los Angeles earthquake video",
+                          kind="comment", context=title, parent=video,
                           query=video, reactions={"likes": item["likeCount"],
                                                   "replies": thread["snippet"]["totalReplyCount"]})
+                if not thread["snippet"]["totalReplyCount"]:
+                    continue
+                if expanded >= cap:
+                    if f"YouTube {video}: reply thread cap reached" not in notes:
+                        notes.append(f"YouTube {video}: reply thread cap reached")
+                    continue
+                expanded += 1
+                def replies(p):
+                    return fetch("https://www.googleapis.com/youtube/v3/comments", p)
+                reply_params = {k: v for k, v in params.items() if k != "videoId"}
+                reply_params["parentId"] = top["id"]
+                for batch in pages(replies, reply_params, cap, notes, f"YouTube {top['id']}",
+                                   "pageToken", "nextPageToken", continue_on_error=True):
+                    for comment in batch.get("items", []):
+                        reply = comment["snippet"]
+                        yield row("youtube", comment["id"], reply["publishedAt"], reply["textDisplay"],
+                                  f"https://www.youtube.com/watch?v={video}&lc={comment['id']}",
+                                  kind="reply", context=title, parent=top["id"], query=video,
+                                  reactions={"likes": reply["likeCount"]})
 
 
 def mastodon(start, end, cap, notes):
+    """Public earthquake hashtag posts from configured Mastodon servers."""
     for base in configured("MASTODON_INSTANCES"):
         for tag in ("earthquake", "sismo", "aftershock"):
             params = {"limit": 40}
@@ -291,6 +355,7 @@ def mastodon(start, end, cap, notes):
 
 
 def x_posts(start, end, cap, notes, ledger, archive=False, counts=False):
+    """Optional paid X search with a shared spending ledger."""
     # Reserve the worst-case cost before each request, including failures. No expansions.
     budget = int(os.getenv("X_SPEND_CAP_USD", "50")) * 1000
     if not 0 < budget <= 450_000:

@@ -5,9 +5,10 @@ import json
 import os
 import tempfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 
 from . import quality, sources
 
@@ -15,8 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 START = "2026-11-28T17:00:00Z"
 FREE = {"usgs": sources.usgs, "bluesky": sources.bluesky, "gdelt": sources.gdelt,
         "news_seed": sources.news_seeds}
-OPTIONAL = {"rss": ("NEWS_FEEDS", sources.rss), "reddit": ("REDDIT_THREAD_IDS", sources.reddit),
-            "youtube": ("YOUTUBE_VIDEO_IDS", sources.youtube),
+OPTIONAL = {"rss": ("NEWS_FEEDS", sources.rss), "youtube": ("YOUTUBE_VIDEO_IDS", sources.youtube),
             "mastodon": ("MASTODON_INSTANCES", sources.mastodon)}
 
 
@@ -28,6 +28,57 @@ def write_jsonl(path, records):
     with path.open("x", encoding="utf-8") as handle:
         for record in records:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def collect_source(name, collect, args, start, end):
+    """Validate one source in isolation so other collectors can run independently."""
+    records, notes, counts = {}, [], Counter()
+    status = "ok"
+    first, last = date(start), date(end)
+    try:
+        for record in collect(start, end, args.max_pages, notes):
+            counts["returned"] += 1
+            try:
+                quality.validate(record)
+                created = date(record["created_at_utc"])
+            except (ValueError, KeyError, TypeError):
+                counts["invalid_record"] += 1
+                continue
+            if not first <= created < last:
+                counts["outside_window"] += 1
+                continue
+            record["text"] = quality.normalize(record["text"], name == "mastodon")
+            key = record["record_id"]
+            query = record.pop("query")
+            if key in records:
+                counts["duplicate_id"] += 1
+                existing = records[key]
+                if query not in existing["queries"]:
+                    existing["queries"].append(query)
+                if record["context"] and not existing["context"]:
+                    existing["context"] = record["context"]
+                    existing["quality"] = quality.classify(existing)
+                continue
+            record["queries"] = [query]
+            record["quality"] = quality.classify(record)
+            records[key] = record
+        if counts["invalid_record"] or (notes and not args.x_count):
+            status = "limited"
+    except Exception as error:
+        # Exception messages may contain credentials in request URLs.
+        notes.append(type(error).__name__ + (f" {error.code}" if isinstance(error, HTTPError) else ""))
+        status = "partial" if records else "failed"
+    counts.update(record["quality"]["decision"] for record in records.values())
+    return list(records.values()), {"notes": notes, "counts": counts, "status": status}
+
+
+def responses(records):
+    return [r for r in records if r["record_type"] in ("reply", "comment")
+            and r["quality"]["decision"] != "exclude" and r["text"]]
+
+
+def write_manifest(path, manifest):
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def run(args, start, end, directory):
@@ -43,47 +94,39 @@ def run(args, start, end, directory):
         def collect_x(start, end, cap, notes):
             return sources.x_posts(start, end, cap, notes, ledger, archive, args.x_count)
         selected["x"] = collect_x
-    records, coverage = {}, {}
-    for name, collect in selected.items():
-        notes, tallies = [], Counter()
-        coverage[name] = {"notes": notes, "counts": tallies, "status": "ok"}
-        try:
-            for record in collect(start, end, args.max_pages, notes):
-                tallies["returned"] += 1
-                try:
-                    quality.validate(record)
-                except (ValueError, KeyError, TypeError):
-                    tallies["invalid_record"] += 1
-                    continue
-                if not date(start) <= date(record["created_at_utc"]) < date(end):
-                    tallies["outside_window"] += 1
-                    continue
-                record["text"] = quality.normalize(record["text"], name == "mastodon")
-                key = record["record_id"]
-                if key in records:
-                    tallies["duplicate_id"] += 1
-                    if record["query"] not in records[key]["queries"]:
-                        records[key]["queries"].append(record["query"])
-                    continue
-                record["queries"] = [record.pop("query")]
-                record["quality"] = quality.classify(record)
-                records[key] = record
-                tallies[record["quality"]["decision"]] += 1
-            if tallies["invalid_record"] or (notes and not args.x_count):
-                coverage[name]["status"] = "limited"
-        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
-            # URLs and exception messages can contain API keys.
-            notes.append(type(error).__name__ + (f" {error.code}" if isinstance(error, HTTPError) else ""))
-            coverage[name]["status"] = "partial" if tallies["returned"] else "failed"
-        print(f"{name}: {coverage[name]['status']} ({tallies['returned']} fetched)", flush=True)
-    ordered = sorted(records.values(), key=lambda r: (date(r["created_at_utc"]), r["record_id"]))
+    results, coverage = {}, {}
+    bounds = {"start_inclusive": start, "end_exclusive": end}
+    print("Collecting in parallel: " + ", ".join(selected), flush=True)
+    with ThreadPoolExecutor(max_workers=max(1, len(selected))) as pool:
+        pending = {pool.submit(collect_source, name, collect, args, start, end): name
+                   for name, collect in selected.items()}
+        for future in as_completed(pending):
+            name = pending[future]
+            records, report = future.result()
+            results[name] = records
+            coverage[name] = report
+            report["folder"] = f"sources/{name}"
+            folder = directory / report["folder"]
+            folder.mkdir(parents=True)
+            replies = responses(records)
+            write_jsonl(folder / "records.jsonl", records)
+            write_jsonl(folder / "responses.jsonl", replies)
+            write_manifest(folder / "manifest.json", {**bounds, "source": name, **report,
+                           "record_count": len(records), "response_candidates": len(replies)})
+            print(f"{name}: {report['status']} ({len(records)} saved, {len(replies)} responses) → {report['folder']}",
+                  flush=True)
+    ordered = sorted((r for name in selected for r in results[name]),
+                     key=lambda r: (date(r["created_at_utc"]), r["record_id"]))
     quality.tag_duplicates(ordered)
     write_jsonl(directory / "records.jsonl", ordered)
+    replies = responses(ordered)
+    write_jsonl(directory / "responses.jsonl", replies)
     write_jsonl(directory / "audit.jsonl", quality.audit_sample(ordered))
-    manifest = {"start_inclusive": start, "end_exclusive": end, "sources": coverage,
-                "record_count": len(ordered), "created_at_utc": sources.now(),
+    manifest = {**bounds, "sources": {name: coverage[name] for name in selected},
+                "record_count": len(ordered), "response_candidates": len(replies),
+                "created_at_utc": sources.now(),
                 "max_pages": args.max_pages, "x_count_only": args.x_count}
-    (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    write_manifest(directory / "manifest.json", manifest)
     return any(info["status"] in ("failed", "partial") for info in coverage.values())
 
 

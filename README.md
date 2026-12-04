@@ -4,37 +4,59 @@ This project collects and audits public reactions to the November 28, 2026 Los A
 
 ## Quick start
 
-From the repository root, with Python 3.10 or newer:
+Open a terminal in this project folder. With Python 3.10 or newer, run:
 
 ```sh
-python3 -m unittest discover -s backend/tests -v
 python3 -m backend.collect
 ```
 
-The default run attempts USGS, Bluesky and GDELT, with a curated news index as a fallback. Copy `.env.example` to a local `.env` for optional connectors. See the [collector guide](backend/README.md) for X, validation, and media.
+The default run starts Bluesky, USGS, GDELT and the curated news index at the same time. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
+
+## Where to find the data
+
+```text
+data/runs/la-quake-…/
+  responses.jsonl       replies and comments to review before sentiment scoring
+  records.jsonl         all sources together, one record per line
+  audit.jsonl           sample to label by hand
+  manifest.json         collection dates, counts and coverage gaps
+  sources/
+    bluesky/            records, responses and a report for Bluesky
+    usgs/               records and a report for the earthquake catalog
+    gdelt/              records and a report for news search
+    news_seed/          records and a report for selected news articles
+```
+
+Each configured source gets its own folder, even when it returns zero records. Use the combined `responses.jsonl` for the review queue. The news and USGS records help verify claims and explain the event timeline.
+
+## Access and cost
+
+| Source | What you need |
+| --- | --- |
+| Bluesky | Public reads are free and rate-limited. An app password is optional. [Bluesky limits](https://bsky.network/docs/rate-limits/) |
+| USGS and news | USGS, GDELT and the included news index need no key or paid plan. Publisher feeds can be added if available. [USGS data](https://earthquake.usgs.gov/data/software/) · [GDELT API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) |
+| YouTube | A Google Cloud API key and the video IDs. The collector can run within the standard daily quota. [YouTube quotas](https://developers.google.com/youtube/data/determine_quota_cost) |
+| Mastodon | Public access depends on the server. Supply the server addresses for the ones you want to include. [Mastodon public timelines](https://docs.joinmastodon.org/methods/timelines/) |
+| Reddit | Approved noncommercial academic access is free through Reddit for Researchers in BigQuery. Apply under your institution. This project does not connect to that program yet. [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) |
+| X | Optional and paid per use. This project’s pilot defaults to a $50 cap when explicitly enabled. [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| Firecrawl | Optional for publisher pages, with a free limited plan. The collector does not use it. [Firecrawl pricing](https://www.firecrawl.dev/pricing) |
+
+Copy `.env.example` to `.env` if you need optional credentials, or edit the existing local `.env`. Keep keys out of Git. The [collector guide](backend/README.md) shows which part of the code handles each source.
 
 ## Fixed scope
 
 - Event: USGS `ci41581136`, M5.0, 5 km southwest of Manhattan Beach, California.
 - Event origin: 2026-11-28 09:30:29 PST / 2026-11-28 17:30:29 UTC.
 - Collection start: 2026-11-28 09:00:00 PST / 2026-11-28 17:00:00 UTC.
-- Collection end: the UTC timestamp recorded at the end of each collection run. The final report must state its cutoff.
+- Collection end: the cutoff chosen before collection starts, recorded in the run report.
 - Topic: the mainshock, felt shaking, aftershocks, damage, alerts, response, recovery, and public reactions.
 - Explicit exclusion: storms, flooding, rain, and weather-only discussion. Mixed posts are retained only when they also contain direct earthquake evidence.
 - Data: public, policy-compliant content and engagement snapshots only. No private messages, bypassed access controls, or unofficial scraping that violates platform terms.
 
 "All posts" means all records returned by the approved source APIs that match the documented query, time window, pagination rules, and budget. It cannot mean every post on the internet.
 
-## Planning documents
+## View the charts
 
-- [Full project plan](docs/PROJECT_PLAN.md)
-- [Sources, queries, access, and costs](docs/DATA_SOURCES_AND_COSTS.md)
-- [Canonical data contract](docs/DATA_CONTRACT.md)
-- [Analysis, charts, and validation](docs/ANALYSIS_AND_VALIDATION.md)
-- [Agent handoff and execution queue](docs/AGENT_HANDOFF.md)
-- [Backend boundary](backend/README.md)
-- [Frontend boundary](frontend/README.md)
+The [Streamlit guide](frontend/README.md) shows how to open the dashboard locally, publish it and refresh the charts after a collection. The dashboard uses the attached Casey et al. paper as a reference for collection and chart ideas and displays this project's Los Angeles event data.
 
-## Current state
-
-The collection and relevance-audit pipeline is implemented. Sentiment modeling, spatial analysis, the frontend and Google Drive publication are downstream milestones. The planning documents describe the target research package.
+For more detail, see the [collector guide](backend/README.md) and the [source and cost guide](docs/DATA_SOURCES_AND_COSTS.md).

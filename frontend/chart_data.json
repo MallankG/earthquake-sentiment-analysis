@@ -1,0 +1,291 @@
+{
+  "window": {
+    "start_inclusive": "2026-11-28T17:00:00Z",
+    "end_exclusive": "2026-12-04T01:39:16.939507Z"
+  },
+  "coverage": [
+    {
+      "source": "bluesky",
+      "status": "limited"
+    },
+    {
+      "source": "usgs",
+      "status": "ok"
+    },
+    {
+      "source": "news_seed",
+      "status": "limited"
+    }
+  ],
+  "daily": [
+    {
+      "day": "2026-11-28",
+      "source": "bluesky",
+      "responses": 4
+    },
+    {
+      "day": "2026-12-01",
+      "source": "bluesky",
+      "responses": 2
+    },
+    {
+      "day": "2026-12-02",
+      "source": "bluesky",
+      "responses": 3
+    },
+    {
+      "day": "2026-12-03",
+      "source": "bluesky",
+      "responses": 33
+    }
+  ],
+  "hourly": [
+    {
+      "hour": "2026-11-28T09:00:00-08:00",
+      "responses": 1
+    },
+    {
+      "hour": "2026-11-28T15:00:00-08:00",
+      "responses": 1
+    },
+    {
+      "hour": "2026-11-28T17:00:00-08:00",
+      "responses": 1
+    },
+    {
+      "hour": "2026-11-28T20:00:00-08:00",
+      "responses": 1
+    }
+  ],
+  "review": [
+    {
+      "source": "bluesky",
+      "decision": "exclude",
+      "responses": 4
+    },
+    {
+      "source": "bluesky",
+      "decision": "retain",
+      "responses": 12
+    },
+    {
+      "source": "bluesky",
+      "decision": "review",
+      "responses": 30
+    }
+  ],
+  "sentiment": [],
+  "sentiment_daily": [],
+  "events": [
+    {
+      "time": "2026-11-28T09:30:29.730000-08:00",
+      "longitude": -118.45983,
+      "latitude": 33.85717,
+      "magnitude": 5.01,
+      "event": "mainshock"
+    },
+    {
+      "time": "2026-11-28T09:33:20.960000-08:00",
+      "longitude": -118.47583,
+      "latitude": 33.83967,
+      "magnitude": 2.62,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T09:35:25.250000-08:00",
+      "longitude": -118.47833,
+      "latitude": 33.8615,
+      "magnitude": 2.5,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T10:01:36.140000-08:00",
+      "longitude": -118.46283,
+      "latitude": 33.85317,
+      "magnitude": 3.68,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T10:29:30.120000-08:00",
+      "longitude": -118.4915,
+      "latitude": 33.8505,
+      "magnitude": 2.84,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T10:30:45.450000-08:00",
+      "longitude": -118.46117,
+      "latitude": 33.847,
+      "magnitude": 3.73,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T10:31:33.430000-08:00",
+      "longitude": -118.48483,
+      "latitude": 33.83533,
+      "magnitude": 2.64,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T10:32:29.830000-08:00",
+      "longitude": -118.47617,
+      "latitude": 33.84433,
+      "magnitude": 2.8,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T11:03:29.680000-08:00",
+      "longitude": -118.46967,
+      "latitude": 33.84883,
+      "magnitude": 3.78,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T11:27:26.480000-08:00",
+      "longitude": -118.47117,
+      "latitude": 33.8485,
+      "magnitude": 2.55,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T11:41:21.010000-08:00",
+      "longitude": -118.47033,
+      "latitude": 33.852,
+      "magnitude": 4.5,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T11:43:04.710000-08:00",
+      "longitude": -118.488,
+      "latitude": 33.849,
+      "magnitude": 3.2,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T11:43:15.840000-08:00",
+      "longitude": -118.50983,
+      "latitude": 33.8405,
+      "magnitude": 2.95,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T11:56:10.150000-08:00",
+      "longitude": -118.48167,
+      "latitude": 33.85583,
+      "magnitude": 2.57,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T12:06:40.910000-08:00",
+      "longitude": -118.4865,
+      "latitude": 33.84683,
+      "magnitude": 2.61,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T12:30:06.450000-08:00",
+      "longitude": -118.47667,
+      "latitude": 33.85183,
+      "magnitude": 2.5,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T13:16:29.510000-08:00",
+      "longitude": -118.451,
+      "latitude": 33.84883,
+      "magnitude": 2.74,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T14:08:11.390000-08:00",
+      "longitude": -118.47683,
+      "latitude": 33.851,
+      "magnitude": 4.02,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T14:27:56.150000-08:00",
+      "longitude": -118.4935,
+      "latitude": 33.856,
+      "magnitude": 3.92,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T15:15:58.170000-08:00",
+      "longitude": -118.47183,
+      "latitude": 33.846,
+      "magnitude": 2.62,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T15:29:42.590000-08:00",
+      "longitude": -118.46533,
+      "latitude": 33.84383,
+      "magnitude": 2.54,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T15:42:26.240000-08:00",
+      "longitude": -118.47283,
+      "latitude": 33.85433,
+      "magnitude": 3.5,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T16:31:32.180000-08:00",
+      "longitude": -118.45233,
+      "latitude": 33.8515,
+      "magnitude": 2.91,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T20:08:59.750000-08:00",
+      "longitude": -118.45117,
+      "latitude": 33.84833,
+      "magnitude": 3.95,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-28T21:07:20.650000-08:00",
+      "longitude": -118.465,
+      "latitude": 33.85183,
+      "magnitude": 3.01,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-29T00:42:39.230000-08:00",
+      "longitude": -118.45533,
+      "latitude": 33.85333,
+      "magnitude": 2.96,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-29T09:19:48.020000-08:00",
+      "longitude": -118.45767,
+      "latitude": 33.8455,
+      "magnitude": 2.8,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-11-29T16:47:32.410000-08:00",
+      "longitude": -118.48633,
+      "latitude": 33.84633,
+      "magnitude": 3.5,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-12-03T12:05:50.510000-08:00",
+      "longitude": -118.47667,
+      "latitude": 33.84967,
+      "magnitude": 4.01,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-12-03T12:24:28.170000-08:00",
+      "longitude": -118.48483,
+      "latitude": 33.859,
+      "magnitude": 2.56,
+      "event": "nearby_after_mainshock"
+    }
+  ]
+}
