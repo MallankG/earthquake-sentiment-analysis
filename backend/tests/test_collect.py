@@ -108,6 +108,7 @@ class CollectionTests(unittest.TestCase):
         def comment(key):
             return {"id": key, "snippet": {"publishedAt": START, "textDisplay": "I felt it", "likeCount": 1}}
         with patch.dict(os.environ, {"YOUTUBE_VIDEO_IDS": "test-video", "YOUTUBE_API_KEY": "fake"}), \
+             patch.object(sources, "YOUTUBE_QUERIES", ()), \
              patch.object(sources, "fetch", side_effect=[
                  {"items": [video]},
                  {"items": [{"snippet": {"topLevelComment": comment("top"), "totalReplyCount": 1}}]},
@@ -117,6 +118,43 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(records[-1]["context"], "LA earthquake report")
         self.assertEqual(records[-1]["record_type"], "reply")
         self.assertEqual(records[-1]["parent_record_id"], "youtube:top")
+
+    def test_youtube_search_keeps_local_quake_videos_within_quota(self):
+        def hit(key, title):
+            return {"id": {"videoId": key}, "snippet": {"title": title, "description": ""}}
+        search = {"items": [hit("la", "Earthquake shakes Los Angeles"), hit("jp", "Earthquake in Japan"),
+                            hit("cat", "Funny cats in Los Angeles")]}
+        def fetch(url, params, **kwargs):
+            if url.endswith("/search"):
+                return search
+            if url.endswith("/videos"):
+                return {"items": [{"snippet": {"publishedAt": START, "title": params["id"]}}]}
+            return {"items": []}
+        notes = []
+        with patch.dict(os.environ, {"YOUTUBE_API_KEY": "fake", "YOUTUBE_QUOTA_UNITS": "203"}, clear=True), \
+             patch.object(sources, "YOUTUBE_QUERIES", ("q1", "q2", "q3")), \
+             patch.object(sources, "fetch", side_effect=fetch) as request:
+            records = list(sources.youtube(START, END, 1, notes))
+        self.assertEqual([r["native_id"] for r in records], [])  # quota ran out before reading videos
+        self.assertEqual(request.call_count, 2)
+        self.assertIn("YouTube stopped at its 203-unit quota cap", notes)
+        with patch.dict(os.environ, {"YOUTUBE_API_KEY": "fake"}, clear=True), \
+             patch.object(sources, "YOUTUBE_QUERIES", ("q1",)), \
+             patch.object(sources, "fetch", side_effect=fetch):
+            records = list(sources.youtube(START, END, 1, []))
+        self.assertEqual([r["native_id"] for r in records], ["la"])
+
+    def test_google_news_reads_each_day(self):
+        feed = sources.ET.fromstring(
+            "<rss><channel><item><title>Earthquake hits Manhattan Beach - KTLA</title>"
+            "<link>https://news.google.com/rss/articles/a</link><pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>"
+            "<source url='https://ktla.com'>KTLA</source></item></channel></rss>")
+        with patch.object(sources, "fetch", return_value=feed) as request:
+            records = list(sources.google_news(START, "2026-11-29T05:00:00Z", 1, []))
+        queries = sum(len(q) for *_, q in sources.GOOGLE_NEWS)
+        self.assertEqual(request.call_count, 2 * queries)
+        self.assertIn("after:2026-11-28 before:2026-11-29", request.call_args_list[0].args[1]["q"])
+        self.assertEqual(records[0]["metadata"], {"publisher": "KTLA", "publisher_url": "https://ktla.com"})
 
     def test_x_reserves_across_runs_and_before_failure(self):
         with tempfile.TemporaryDirectory() as tmp, \

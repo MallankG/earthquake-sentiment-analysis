@@ -20,12 +20,12 @@ Use `.env.example` as the template for a local `.env`. YouTube needs an API key 
 | Source | Function in [sources.py](sources.py) | What it collects |
 | --- | --- | --- |
 | Bluesky | `bluesky` | Posts and replies from matching discussions |
-| YouTube | `youtube` | Video details, comments and replies |
+| YouTube | `youtube` | Searches for quake videos naming LA places, then video details, comments and replies, within a quota cap |
 | Mastodon | `mastodon` | Public hashtag posts |
 | Nextdoor | `nextdoor` | Public "anyone" posts and comments within 15 miles of the epicenter |
 | X | `x_posts` | Matching posts or result counts within the spending cap |
 | USGS | `usgs`, `dyfi_zips` | Official earthquake times, magnitudes, hazard references and “Did You Feel It?” intensity and report counts per ZIP code |
-| GDELT / feeds / selected stories | `gdelt`, `rss`, `news_seeds` | News headlines and links |
+| GDELT / Google News / feeds / selected stories | `gdelt`, `google_news`, `rss`, `news_seeds` | News headlines and links. Google News is searched one day at a time in English and Spanish because each search returns at most 100 headlines. |
 | Firecrawl (fallback) | `firecrawl_news` | News search used only when GDELT fails or is empty, within a per-run credit cap. Force it with `--source firecrawl`. |
 
 ## Overnight collection and resuming
@@ -86,7 +86,7 @@ Every record has `language`, an ISO 639 code, and `language_basis`. The basis is
 
 - Bluesky expands relevant search results with replies through the public thread API, up to three levels and 100 threads per hour of collection (`BLUESKY_THREADS` in `sources.py`). Actual coverage and request limits are recorded in the manifest.
 - Potential Reddit communities include r/LosAngeles, r/SouthBayLA and r/burbank. Access for this study requires the Reddit for Researchers program. The legacy developer API adapter is outside the collection runner.
-- YouTube collects comments and nested replies under selected local newsroom videos using the Data API. Replies are capped per video and per thread. The environment template includes NBC Los Angeles and CBS Los Angeles video IDs.
+- YouTube searches seven English and Spanish queries for videos published in the window. It keeps videos whose title or description names the quake and an LA place, plus any IDs in `YOUTUBE_VIDEO_IDS`, up to `YOUTUBE_MAX_VIDEOS`. It then reads their comments and replies. Search costs 100 quota units per page, and other reads cost 1. It stops cleanly at `YOUTUBE_QUOTA_UNITS`. Videos with comments turned off are skipped.
 - Mastodon is an optional sample of public hashtag discussions from configured instances. X is an optional additional comparison when enabled.
 
 Collect and validate first. Deduplicate and screen for earthquake relevance, then resolve ambiguous context and label a sample by source and language. Benchmark sentiment on the labeled sample before scoring accepted comments. Add reviewed first-person original posts as a separate group. Use news and USGS for event context and claim corroboration, and keep likes and repost counts as engagement measures. Aggregate accepted results by source and time with sample sizes and coverage limits.

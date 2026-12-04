@@ -14,7 +14,8 @@ SENTIMENT = ["negative", "neutral", "positive"]
 SENTIMENT_COLORS = ["#b34334", "#62717f", "#14756b"]
 BLUE = "#215a80"
 PLATFORMS = {"bluesky": "Bluesky", "youtube": "YouTube", "x": "X", "usgs": "USGS",
-             "gdelt": "GDELT", "news_seed": "Curated news", "rss": "News feeds", "mastodon": "Mastodon", "nextdoor": "Nextdoor"}
+             "gdelt": "GDELT", "news_seed": "Curated news", "rss": "News feeds", "mastodon": "Mastodon", "nextdoor": "Nextdoor",
+             "google_news": "Google News", "firecrawl": "Firecrawl news"}
 
 st.set_page_config(page_title="LA earthquake responses", layout="wide")
 st.html("""

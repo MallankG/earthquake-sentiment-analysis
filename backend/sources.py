@@ -25,7 +25,7 @@ UTC = timezone.utc
 EVENT = "ci41581136"
 QUERIES = ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
            'aftershock "South Bay"', 'sismo "Los Ángeles"', 'ShakeAlert "Los Angeles"')
-PACE = {"api.x.com": 4, "api.gdeltproject.org": 6}
+PACE = {"api.x.com": 4, "api.gdeltproject.org": 6, "news.google.com": 2}
 BLUESKY_THREADS = 100  # reply threads expanded per call (per hour slice when resuming)
 NEXT_REQUEST = {}
 PACE_LOCK = Lock()
@@ -363,6 +363,36 @@ def firecrawl_news(start, end, cap, notes):
     notes.append({"firecrawl_credits_used": spent})
 
 
+GOOGLE_NEWS = (("en-US", "US", "US:en", ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
+                                         'aftershock "Los Angeles"', 'earthquake Torrance OR "Redondo Beach" OR '
+                                         '"Hermosa Beach" OR "El Segundo"', 'ShakeAlert earthquake California')),
+               ("es-419", "US", "US:es-419", ('sismo "Los Ángeles"', 'terremoto "Los Ángeles"')))
+
+
+def google_news(start, end, cap, notes):
+    """Headlines from Google News RSS search, one day at a time because each search returns at most 100."""
+    first, last = (datetime.fromisoformat(t.replace("Z", "+00:00")).date() for t in (start, end))
+    day = first
+    while day <= last:
+        for hl, gl, ceid, queries in GOOGLE_NEWS:
+            for query in queries:
+                root = fetch("https://news.google.com/rss/search", {
+                    "q": f"{query} after:{day} before:{day + timedelta(days=1)}", "hl": hl, "gl": gl, "ceid": ceid,
+                }, xml=True)
+                items = root.findall(".//item")
+                if len(items) >= 100:
+                    notes.append(f"Google News {query} on {day}: 100-result cap")
+                for item in items:
+                    link, source, stamp = item.findtext("link"), item.find("source"), item.findtext("pubDate")
+                    if not link or not stamp or urlsplit(link).scheme != "https":
+                        continue
+                    yield row("google_news", hashlib.sha256(link.encode()).hexdigest(), stamp, item.findtext("title"),
+                              link, kind="article", query=query,
+                              metadata={"publisher": source.text if source is not None else None,
+                                        "publisher_url": source.get("url") if source is not None else None})
+        day += timedelta(days=1)
+
+
 def configured(name):
     return [entry.strip() for entry in os.getenv(name, "").split(",") if entry.strip()]
 
@@ -430,23 +460,54 @@ def reddit(start, end, cap, notes):
                 stack.extend(item["replies"]["data"]["children"])
 
 
+YOUTUBE_QUERIES = ("Los Angeles earthquake", "Manhattan Beach earthquake", "LA earthquake aftershock",
+                   "Southern California earthquake", "earthquake South Bay Torrance Redondo",
+                   "terremoto Los Ángeles", "sismo Los Ángeles")
+
+
+class YouTubeQuotaReached(Exception):
+    pass
+
+
 def youtube(start, end, cap, notes):
-    """YouTube video details, public comments and replies from selected videos."""
-    requests = 0
+    """YouTube comments and replies on configured videos and on quake videos found by search."""
+    try:
+        yield from youtube_videos(start, end, cap, notes)
+    except YouTubeQuotaReached:
+        notes.append(f"YouTube stopped at its {os.getenv('YOUTUBE_QUOTA_UNITS', '8000')}-unit quota cap")
 
-    def reserve():
-        nonlocal requests
-        if requests >= 500:
-            notes.append("YouTube stopped at the 500-request safety limit")
-            raise ValueError("YouTube request limit reached")
-        requests += 1
 
-    def read(resource, params):
-        reserve()
-        return fetch(f"https://www.googleapis.com/youtube/v3/{resource}", params, before_attempt=reserve)
+def youtube_videos(start, end, cap, notes):
+    budget = int(os.getenv("YOUTUBE_QUOTA_UNITS", "8000"))  # the free daily quota is 10,000 units
+    used = 0
 
-    for video in configured("YOUTUBE_VIDEO_IDS"):
-        key = os.environ["YOUTUBE_API_KEY"]
+    def reserve(units):
+        nonlocal used
+        if used + units > budget:
+            raise YouTubeQuotaReached
+        used += units
+
+    def read(resource, params, units=1):  # search costs 100 units, every other read 1
+        reserve(units)
+        return fetch(f"https://www.googleapis.com/youtube/v3/{resource}", params,
+                     before_attempt=lambda: reserve(units))
+
+    key = os.environ["YOUTUBE_API_KEY"]
+    chosen = configured("YOUTUBE_VIDEO_IDS")
+    for query in YOUTUBE_QUERIES:
+        params = {"part": "snippet", "q": query, "type": "video", "publishedAfter": start,
+                  "publishedBefore": end, "maxResults": 50, "order": "relevance", "key": key}
+        for page in pages(lambda p: read("search", p, 100), params, 2, notes, f"YouTube search {query}",
+                          "pageToken", "nextPageToken", continue_on_error=True):
+            for item in page.get("items", []):
+                info = item["snippet"]
+                text = f"{info.get('title', '')} {info.get('description', '')}"
+                # Search matches many unrelated quakes: keep videos that name the quake and an LA place.
+                if quality.QUAKE.search(text) and quality.PLACE.search(text):
+                    chosen.append(item["id"]["videoId"])
+    chosen = list(dict.fromkeys(chosen))[:int(os.getenv("YOUTUBE_MAX_VIDEOS", "80"))]
+    notes.append({"youtube_videos": len(chosen)})
+    for video in chosen:
         videos = read("videos", {"part": "snippet", "id": video, "key": key}).get("items", [])
         for result in videos:
             info = result["snippet"]
@@ -464,7 +525,9 @@ def youtube(start, end, cap, notes):
         def call(p):
             return read("commentThreads", p)
         expanded = 0
-        for page in pages(call, params, cap, notes, f"YouTube {video}", "pageToken", "nextPageToken"):
+        # continue_on_error: videos with comments turned off answer 403; skip them, not the whole source.
+        for page in pages(call, params, cap, notes, f"YouTube {video}", "pageToken", "nextPageToken",
+                          continue_on_error=True):
             for thread in page.get("items", []):
                 top = thread["snippet"]["topLevelComment"]
                 item = top["snippet"]

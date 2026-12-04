@@ -10,7 +10,7 @@ Open a terminal in this project folder. With Python 3.10 or newer, run:
 python3 -m backend.collect
 ```
 
-The default run starts Bluesky, USGS, GDELT and the curated news index at the same time. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
+The default run starts Bluesky, USGS, GDELT, Google News and the curated news index at the same time, plus YouTube, publisher feeds and other sources configured in `.env`. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
 
 Run the same command again whenever you want newer data. Bluesky, GDELT and X resume from the last hour they finished, and each new run folder contains everything collected so far. Install `backend/requirements.txt` once so every record gets a language code. See the [overnight collection notes](backend/README.md#overnight-collection) for the X checkpoint and how to check coverage.
 
@@ -36,8 +36,8 @@ Each configured source gets its own folder, even when it returns zero records. U
 | Source | What you need |
 | --- | --- |
 | Bluesky | Public reads are free and rate-limited. An app password is optional. [Bluesky limits](https://bsky.network/docs/rate-limits/) |
-| USGS and news | USGS, GDELT and the included news index need no key or paid plan. Publisher feeds can be added if available. [USGS data](https://earthquake.usgs.gov/data/software/) · [GDELT API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) |
-| YouTube | A Google Cloud API key and the video IDs. The collector can run within the standard daily quota. [YouTube quotas](https://developers.google.com/youtube/data/determine_quota_cost) |
+| USGS and news | USGS, GDELT, Google News RSS search and the included news index need no key or paid plan. `.env.example` lists LA Times, KTLA, ABC7, LAist and CBS LA feeds, which only hold each outlet's newest items. Publisher feeds can be added if available. [USGS data](https://earthquake.usgs.gov/data/software/) · [GDELT API](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) |
+| YouTube | A Google Cloud API key. The collector searches for quake videos that mention LA places and reads their comments, within `YOUTUBE_QUOTA_UNITS` (default 8,000 of the free 10,000 daily units). Extra video IDs are optional. [YouTube quotas](https://developers.google.com/youtube/data/determine_quota_cost) |
 | Mastodon | Public access depends on the server. Supply the server addresses for the ones you want to include. [Mastodon public timelines](https://docs.joinmastodon.org/methods/timelines/) |
 | Nextdoor | Free, but the Search API is a beta that needs approval. Set `NEXTDOOR_ACCESS_TOKEN` once approved. It only returns posts from the last 7 days, so collect before December 5, 2026. [Nextdoor Search API](https://developer.nextdoor.com/docs/overview-copy-1) |
 | Reddit | Approved noncommercial academic access is free through Reddit for Researchers in BigQuery. Apply under your institution. This project does not connect to that program yet. [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) |

@@ -15,8 +15,8 @@ from . import checkpoint, quality, sources, x_checkpoint
 ROOT = Path(__file__).resolve().parents[1]
 START = "2026-11-28T17:00:00Z"
 FREE = {"usgs": sources.usgs, "bluesky": sources.bluesky, "gdelt": sources.gdelt,
-        "news_seed": sources.news_seeds}
-OPTIONAL = {"rss": ("NEWS_FEEDS", sources.rss), "youtube": ("YOUTUBE_VIDEO_IDS", sources.youtube),
+        "news_seed": sources.news_seeds, "google_news": sources.google_news}
+OPTIONAL = {"rss": ("NEWS_FEEDS", sources.rss), "youtube": ("YOUTUBE_API_KEY", sources.youtube),
             "mastodon": ("MASTODON_INSTANCES", sources.mastodon),
             "nextdoor": ("NEXTDOOR_ACCESS_TOKEN", sources.nextdoor)}
 RESUMABLE = {"bluesky": 1, "gdelt": 6}  # hours per saved slice for sources that search by time
