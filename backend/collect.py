@@ -18,8 +18,7 @@ FREE = {"usgs": sources.usgs, "bluesky": sources.bluesky, "gdelt": sources.gdelt
         "news_seed": sources.news_seeds, "google_news": sources.google_news}
 OPTIONAL = {"rss": ("NEWS_FEEDS", sources.rss), "youtube": ("YOUTUBE_API_KEY", sources.youtube),
             "mastodon": ("MASTODON_INSTANCES", sources.mastodon),
-            "nextdoor": ("NEXTDOOR_ACCESS_TOKEN", sources.nextdoor),
-            "reddit": ("REDDIT_CLIENT_ID", sources.reddit)}
+            "nextdoor": ("NEXTDOOR_ACCESS_TOKEN", sources.nextdoor)}
 # Sources that search by time: (hours per saved slice, search settings). Changing the settings makes the
 # next run walk the whole window again with the new searches.
 RESUMABLE = {"bluesky": (1, lambda: [list(sources.QUERIES), sources.BLUESKY_THREADS]),
@@ -170,13 +169,17 @@ def run(args, start, end, directory):
     return any(info["status"] in ("failed", "partial") for info in coverage.values())
 
 
-def main():
+def load_env():
     env_file = ROOT / ".env"
     if env_file.exists():
         for line in env_file.read_text().splitlines():
             key, sep, value = line.partition("=")
             if sep and not key.startswith("#") and value.strip():
                 os.environ.setdefault(key.strip(), value.strip())
+
+
+def main():
+    load_env()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start")
     parser.add_argument("--end")
@@ -189,6 +192,10 @@ def main():
     flags.add_argument("--x-demo", action="store_true", help="Try one archive page of 10 posts without updating the checkpoint")
     flags.add_argument("--x-status", action="store_true", help="Show saved X progress without calling the API")
     parser.add_argument("--evaluate", type=Path, help="Score a completed audit JSONL file")
+    parser.add_argument("--publish", action="store_true",
+                        help="After the run, push the refreshed dashboard data to GitHub (Streamlit Cloud redeploys)")
+    parser.add_argument("--upload", action="store_true", help="After the run, copy data/latest to Google Drive")
+    parser.add_argument("--no-sentiment", action="store_true", help="Refresh the dashboard without model scoring")
     args = parser.parse_args()
     ledger = ROOT / "data" / "x-spend.sqlite"
     if not quality.py3langid:
@@ -233,6 +240,9 @@ def main():
     directory = Path(tempfile.mkdtemp(prefix="la-quake-", dir=base))
     failed = run(args, start, end, directory)
     print(directory)
+    if not (args.x_count or args.x_demo):
+        from . import publish
+        publish.finish(args.publish, args.upload, not args.no_sentiment)
     return int(failed)
 
 

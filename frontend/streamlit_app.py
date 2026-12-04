@@ -100,6 +100,9 @@ def day_axis():
 cutoff = pacific(data["window"]["end_exclusive"]).strftime("%b %d, %Y · %H:%M %Z")
 st.html(f'<header class="report-title"><h1>LA earthquake responses</h1>'
         f'<p>M5.0 near Manhattan Beach · November 28, 2026 · Data through {cutoff}</p></header>')
+if data.get("generated_at"):
+    st.caption(f"Refreshed {pacific(data['generated_at']).strftime('%b %d, %Y · %H:%M %Z')}. "
+               "Reload the page after a collection run to see new data.")
 with st.container(key="report_metrics"):
     candidates, scored, events = st.columns(3)
     candidates.metric("Candidates", sum(r["responses"] for r in data["daily"]), help="Replies and comments to review.")

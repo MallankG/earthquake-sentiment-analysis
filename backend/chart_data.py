@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
 MAINSHOCK = datetime.fromisoformat("2026-11-28T09:30:29-08:00")
-SOCIAL = {"bluesky", "mastodon", "nextdoor", "reddit", "x", "youtube"}
+SOCIAL = {"bluesky", "mastodon", "nextdoor", "x", "youtube"}
 LABELS = {"positive", "neutral", "negative"}
 
 
@@ -39,16 +39,32 @@ def label_name(raw):
     return {"label_0": "negative", "label_1": "neutral", "label_2": "positive"}.get(raw, raw)
 
 
-def score(records, classify, batch=32):
-    """Return {record_id: {label, confidence}} for eligible records using a text-classification callable."""
-    rows = [r for r in records if eligible(r)]
-    scores = {}
+def score(records, classify, batch=32, known=None):
+    """Return {record_id: {label, confidence}} for eligible records; records already in known are not rescored."""
+    scores = {k: v for k, v in (known or {}).items()}
+    rows = [r for r in records if eligible(r) and r["record_id"] not in scores]
     for i in range(0, len(rows), batch):
         chunk = rows[i:i + batch]
         for record, result in zip(chunk, classify([r["text"] for r in chunk])):
             scores[record["record_id"]] = {"label": label_name(result["label"]),
                                            "confidence": round(result["score"], 4)}
     return scores
+
+
+def model_labels(folder, records, model=MODEL):
+    """Score eligible replies, reusing folder/sentiment.jsonl rows from the same model. Raises ImportError
+    when transformers is not installed."""
+    from transformers import pipeline
+    path = folder / "sentiment.jsonl"
+    known = {r["record_id"]: {"label": r["label"], "confidence": r["confidence"]}
+             for r in (read_rows(path) if path.exists() else []) if r.get("model") == model}
+    pending = sum(1 for r in records if eligible(r) and r["record_id"] not in known)
+    classify = pipeline("text-classification", model=model, truncation=True, max_length=512) if pending else None
+    scores = score(records, classify, known=known)
+    with path.open("w", encoding="utf-8") as handle:
+        for key, result in scores.items():
+            handle.write(json.dumps({"record_id": key, **result, "model": model}) + "\n")
+    return {key: result["label"] for key, result in scores.items()}
 
 
 def summarize(records, manifest, labels, method="Reviewed labels"):
@@ -95,6 +111,7 @@ def summarize(records, manifest, labels, method="Reviewed labels"):
         candidates[source] += count
     return {
         "window": {k: manifest[k] for k in ("start_inclusive", "end_exclusive")},
+        "generated_at": manifest.get("created_at_utc"),
         "coverage": [{"source": name, "status": item["status"]}
                      for name, item in manifest["sources"].items()],
         "daily": [{"day": day, "source": src, "responses": n} for (day, src), n in sorted(daily.items())],
@@ -131,15 +148,10 @@ def main():
     method = "Reviewed labels"
     if args.model:
         try:
-            from transformers import pipeline
+            import transformers  # noqa: F401
         except ImportError:
             parser.error("Install the sentiment packages: python3 -m pip install -r backend/requirements-sentiment.txt")
-        classify = pipeline("text-classification", model=args.model, truncation=True, max_length=512)
-        scores = score(records, classify)
-        with (args.run / "sentiment.jsonl").open("w", encoding="utf-8") as handle:
-            for key, result in scores.items():
-                handle.write(json.dumps({"record_id": key, **result, "model": args.model}) + "\n")
-        labels = {key: result["label"] for key, result in scores.items()}
+        labels = model_labels(args.run, records, args.model)
         method = f"Model: {args.model}"
     data = summarize(records, manifest, labels, method)
     args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

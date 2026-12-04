@@ -10,9 +10,10 @@ The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and s
 | `data/runs/<run>/manifest.json` | Window, unique record and candidate totals, source status, counts and notes |
 | `data/runs/<run>/sources/<source>/` | That source's records, responses and manifest |
 | `data/runs/<run>/sentiment.jsonl` | Per-record model sentiment label, confidence and model name, written by `chart_data --model` |
+| `data/latest/` | Same layout as a run, built after every run from each source's most recently written folder. `manifest.json` lists the run each source came from. `sentiment.jsonl` keeps model scores so later refreshes only score new replies. This folder is what `--upload` copies to Google Drive |
 | `data/checkpoints.sqlite` | Bluesky and GDELT saved records, the time each has covered, and the searches used |
 | `data/x-spend.sqlite` | Local X spending reservations, saved pages and resume checkpoint |
-| `frontend/chart_data.json` | Dashboard snapshot with counts, source status, sentiment aggregates and official USGS event coordinates |
+| `frontend/chart_data.json` | Dashboard snapshot with counts, source status, sentiment aggregates and official USGS event coordinates, DYFI intensity per ZIP (`felt_zip`) and the build time (`generated_at`) |
 
 ## Record fields
 

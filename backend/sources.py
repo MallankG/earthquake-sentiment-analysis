@@ -1,6 +1,5 @@
 """Read-only adapters. Every adapter emits the same record envelope."""
 
-import base64
 import hashlib
 import json
 import os
@@ -441,63 +440,6 @@ def news_seeds(start, end, cap, notes):
                       timestamp_basis=item.get("timestamp_basis", "created"),
                       metadata={"publisher": item["publisher"]})
     notes.append("Curated seed, limited to manually sourced event articles")
-
-
-REDDIT_SUBREDDITS = ("LosAngeles", "AskLosAngeles", "SouthBayLA", "Earthquakes", "socal", "California",
-                     "longbeach", "Torrance", "ManhattanBeach", "burbank", "Pasadena", "orangecounty",
-                     "SantaMonica", "Glendale", "Inglewood")
-REDDIT_TERMS = "earthquake OR quake OR aftershock OR temblor OR sismo"
-
-
-def reddit_threads(start, end, headers, notes):
-    """Find quake threads posted in the window across LA subreddits."""
-    first, last = (datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp() for t in (start, end))
-    found = []
-    for sub in REDDIT_SUBREDDITS:
-        listing = fetch(f"https://oauth.reddit.com/r/{sub}/search", {
-            "q": REDDIT_TERMS, "restrict_sr": 1, "sort": "new", "t": "month", "limit": 100, "raw_json": 1,
-        }, headers)
-        children = listing["data"]["children"]
-        if len(children) == 100:
-            notes.append(f"Reddit r/{sub}: 100-result search cap")
-        found += [c["data"]["id"] for c in children if first <= c["data"]["created_utc"] < last]
-    return list(dict.fromkeys(found))
-
-
-def reddit(start, end, cap, notes):
-    """Reddit posts and public comments from configured threads and quake threads found by search."""
-    creds = f'{os.environ["REDDIT_CLIENT_ID"]}:{os.environ["REDDIT_CLIENT_SECRET"]}'
-    headers = {"User-Agent": os.environ["REDDIT_USER_AGENT"]}
-    token = fetch("https://www.reddit.com/api/v1/access_token", headers={
-        **headers, "Authorization": "Basic " + base64.b64encode(creds.encode()).decode(),
-    }, form={"grant_type": "client_credentials"})["access_token"]
-    headers["Authorization"] = "Bearer " + token
-    threads = list(dict.fromkeys(configured("REDDIT_THREAD_IDS") + reddit_threads(start, end, headers, notes)))
-    notes.append({"reddit_threads": len(threads)})
-    for thread in threads[:int(os.getenv("REDDIT_MAX_THREADS", "150"))]:
-        if not re.fullmatch(r"[a-z0-9]+", thread):
-            raise ValueError("invalid Reddit thread ID")
-        listings = fetch(f"https://oauth.reddit.com/comments/{thread}",
-                         {"limit": 500, "depth": 10, "sort": "old", "raw_json": 1}, headers)
-        post = listings[0]["data"]["children"][0]["data"]
-        title = post["title"]
-        yield row("reddit", post["name"], post["created_utc"], title + " " + post.get("selftext", ""),
-                  "https://www.reddit.com" + post["permalink"], query=thread,
-                  reactions={"score": post["score"], "comments": post["num_comments"]})
-        stack = list(listings[1]["data"]["children"])
-        while stack:
-            node = stack.pop()
-            if node["kind"] == "more":
-                notes.append(f"Reddit {thread}: additional comments omitted by thread response")
-                continue
-            item = node["data"]
-            if item["body"] not in ("[deleted]", "[removed]"):
-                yield row("reddit", item["name"], item["created_utc"], item["body"],
-                          "https://www.reddit.com" + item["permalink"], kind="comment",
-                          context=title, parent=item["parent_id"], query=thread,
-                          reactions={"score": item["score"]})
-            if isinstance(item.get("replies"), dict):
-                stack.extend(item["replies"]["data"]["children"])
 
 
 YOUTUBE_QUERIES = ("Los Angeles earthquake", "Manhattan Beach earthquake", "LA earthquake aftershock",

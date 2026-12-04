@@ -23,7 +23,7 @@ The coverage table and scored sample size accompany the charts. The map shows ca
 
 Use the platform selector to filter daily response counts and relevance review. The hourly chart covers all included platforms and marks the 9:30 AM PST mainshock with a dashed line. Switch sentiment between counts and percentages. Percentages use the scored total for the corresponding day or overall chart. The magnitude filter updates both the map and timeline.
 
-To refresh, run `python3 -m backend.chart_data data/runs/<run>`. Add `--labels path/to/reviewed.jsonl` to include entries with `record_id`, `human_relevance: "relevant"` and `human_sentiment` of `positive`, `neutral` or `negative`. The published snapshot contains aggregates and public USGS event information. Keep individual labels and responses local.
+Every collection run refreshes `frontend/chart_data.json` from `data/latest/`, the newest results of every source, so a local `streamlit run` picks up new data on reload. The page shows when the snapshot was built. Run `python3 -m backend.publish` to refresh without collecting, or add `--publish` to the collect command to push the file to GitHub so the hosted app updates too. To build from a single run instead, run `python3 -m backend.chart_data data/runs/<run>`. Add `--labels path/to/reviewed.jsonl` to include entries with `record_id`, `human_relevance: "relevant"` and `human_sentiment` of `positive`, `neutral` or `negative`. The published snapshot contains aggregates and public USGS event information. Keep individual labels and responses local.
 
 For preliminary sentiment on a new run:
 
@@ -36,7 +36,7 @@ The default model is [`cardiffnlp/twitter-xlm-roberta-base-sentiment`](https://h
 
 To host on [Streamlit Community Cloud](https://share.streamlit.io/), connect GitHub and choose `MallankG/earthquake-sentiment-analysis`, branch `main`, and main file `frontend/streamlit_app.py`. The repository is private, so the app defaults to private sharing.
 
-After testing a refresh locally, push the dashboard update and its aggregate `frontend/chart_data.json` to the deployment branch. Check the hosted app's displayed cutoff and scored sample size before presenting.
+The hosted app only changes when `frontend/chart_data.json` changes on `main`; `--publish` does that after each run. Check the hosted app's displayed cutoff and scored sample size before presenting.
 
 For this private repository, authorize private-repo access in Streamlit's **Settings → Linked accounts → Source control**. Use the interactive picker to confirm Streamlit can see the repo, branch, and app file. [Streamlit GitHub setup](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account)
 
