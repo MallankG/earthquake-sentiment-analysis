@@ -26,6 +26,7 @@ EVENT = "ci41581136"
 QUERIES = ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
            'aftershock "South Bay"', 'sismo "Los Ángeles"', 'ShakeAlert "Los Angeles"')
 PACE = {"api.x.com": 4, "api.gdeltproject.org": 6}
+BLUESKY_THREADS = 100  # reply threads expanded per call (per hour slice when resuming)
 NEXT_REQUEST = {}
 PACE_LOCK = Lock()
 MAX_RETRY_WAIT = 900
@@ -79,14 +80,16 @@ def pace(host):
     time.sleep(max(0, start - time.monotonic()))
 
 
-def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=None):
+def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=None, body=None):
     target = urlsplit(url)
     if target.scheme != "https":
         raise ValueError("HTTPS source URL required")
+    posting = bool(form) or body is not None  # POSTs are never retried: a retry could be billed twice
     req = Request(url + ("?" + urlencode(params) if params else ""),
-                  data=urlencode(form).encode() if form else None,
-                  headers={"User-Agent": "MuinEarthquakeResearch/0.1", **(headers or {})})
-    for attempt in range(1 if form else 4):
+                  data=urlencode(form).encode() if form else json.dumps(body).encode() if body is not None else None,
+                  headers={"User-Agent": "MuinEarthquakeResearch/0.1",
+                           **({"Content-Type": "application/json"} if body is not None else {}), **(headers or {})})
+    for attempt in range(1 if posting else 4):
         pace(target.hostname)
         if attempt and before_attempt:
             before_attempt()
@@ -97,7 +100,7 @@ def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=N
         except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
             if isinstance(exc, HTTPError):
                 exc.close()
-            if form or attempt == 3:
+            if posting or attempt == 3:
                 raise
             if isinstance(exc, HTTPError):
                 if exc.code not in (408, 429, 500, 502, 503, 504):
@@ -119,12 +122,14 @@ def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=N
 
 def row(source, identifier, stamp, text, url=None, *, kind="post", context="",
         reactions=None, media=None, parent=None, query="", timestamp_basis="created",
-        metadata=None):
+        metadata=None, language=None):
+    language = quality.language_code(language)
     return {
-        "schema_version": "0.1", "event_id": EVENT, "source": source,
+        "schema_version": "0.2", "event_id": EVENT, "source": source,
         "record_id": f"{source}:{identifier}", "native_id": str(identifier),
         "record_type": kind, "created_at_utc": iso(stamp), "timestamp_basis": timestamp_basis,
         "collected_at_utc": now(), "text": text or "", "url": url,
+        "language": language, "language_basis": "platform" if language else None,
         "context": context, "parent_record_id": f"{source}:{parent}" if parent else None,
         "reactions": reactions or {}, "media": media or [], "query": query,
         "metadata": metadata or {},
@@ -184,7 +189,7 @@ def bluesky(start, end, cap, notes):
                     uri = post["uri"]
                     if uri in expanded:
                         continue
-                    if len(expanded) >= min(cap, 20):
+                    if len(expanded) >= BLUESKY_THREADS:
                         if "Bluesky thread cap reached" not in notes:
                             notes.append("Bluesky thread cap reached")
                         continue
@@ -222,7 +227,13 @@ def bluesky_record(post, query, context=""):
                f"https://bsky.app/profile/{did}/post/{key}", kind=kind,
                parent=reply, context=context, media=media, query=query,
                reactions={k: post[k] for k in ("likeCount", "repostCount", "replyCount", "quoteCount")
-                          if k in post}, metadata={"languages": record.get("langs", [])})
+                          if k in post}, metadata={"languages": record.get("langs", [])},
+               language=next(iter(record.get("langs") or []), None))
+
+
+GDELT_LANGUAGES = {"English": "en", "Spanish": "es", "French": "fr", "German": "de", "Portuguese": "pt",
+                   "Italian": "it", "Chinese": "zh", "Japanese": "ja", "Korean": "ko", "Russian": "ru",
+                   "Arabic": "ar", "Vietnamese": "vi", "Tagalog": "tl", "Hindi": "hi"}
 
 
 def gdelt(start, end, cap, notes):
@@ -247,7 +258,8 @@ def gdelt(start, end, cap, notes):
             stamp = datetime.strptime(item["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
             yield row("gdelt", hashlib.sha256(url.encode()).hexdigest(), stamp.isoformat(),
                       item["title"], url, kind="article", query=query, timestamp_basis="indexed",
-                      metadata={"publisher": item.get("domain"), "language": item.get("language")})
+                      metadata={"publisher": item.get("domain"), "language": item.get("language")},
+                      language=GDELT_LANGUAGES.get(item.get("language")))
         if right < last and offset + 1 < cap:
             time.sleep(5)
     if first + timedelta(days=cap) < last:
@@ -272,10 +284,83 @@ def usgs(start, end, cap, notes):
                         for p in props.get("products", {}).get(k, [])]
                     for k in ("shakemap", "dyfi", "losspager")}
         yield row("usgs", event["id"], props["time"] / 1000, props["title"], props.get("url"),
-                  kind="official_event", timestamp_basis="origin",
+                  kind="official_event", timestamp_basis="origin", language="en",
                   metadata={"coordinates": event["geometry"]["coordinates"], "magnitude": props["mag"],
                             "status": props["status"], "products": products,
                             "relation": "mainshock" if event["id"] == EVENT else "nearby_after_mainshock"})
+    yield from dyfi_zips(detail, notes)
+
+
+def dyfi_zips(detail, notes):
+    """USGS 'Did You Feel It?' intensity and response counts per ZIP code (latest product)."""
+    product = next(iter(detail["properties"]["products"].get("dyfi", [])), None)
+    asset = (product or {}).get("contents", {}).get("dyfi_zip.geojson")
+    if not asset:
+        notes.append("USGS DYFI ZIP summary not published")
+        return
+    for feature in fetch(asset["url"])["features"]:
+        props = feature["properties"]
+        code = str(props["name"]).split("<br>")[0].strip()
+        coordinates = ((feature.get("geometry") or {}).get("coordinates") or [])[:2] or None
+        yield row("usgs", f"dyfi-zip:{code}", product["updateTime"] / 1000, "", asset["url"],
+                  kind="felt_report_zip", timestamp_basis="product_updated", language="en",
+                  metadata={"zip": code, "cdi": props["cdi"], "responses": props["nresp"],
+                            "distance_km": props.get("dist"), "population": props.get("population"),
+                            "coordinates": coordinates})
+
+
+FIRECRAWL_QUERIES = ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles" aftershock', 'sismo "Los Ángeles"')
+RELATIVE = re.compile(r"(\d+)\s+(minute|hour|day|week)s?\s+ago", re.I)
+
+
+def loose_date(text, collected):
+    """News dates arrive as ISO, 'Nov 29, 2026' or '3 hours ago'. Returns (UTC datetime, basis) or (None, None)."""
+    text = (text or "").strip()
+    match = RELATIVE.fullmatch(text)
+    if match:
+        return collected - timedelta(**{match[2].lower() + "s": int(match[1])}), "relative_search_date"
+    try:
+        return datetime.fromisoformat(iso(text).replace("Z", "+00:00")), "published"
+    except (ValueError, TypeError, AttributeError):
+        pass
+    for pattern in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(text, pattern).replace(tzinfo=UTC), "published_date"
+        except ValueError:
+            continue
+    return None, None
+
+
+def firecrawl_news(start, end, cap, notes):
+    """Fallback news search through Firecrawl. Runs only when GDELT has nothing; spends at most FIRECRAWL_MAX_CREDITS."""
+    budget = int(os.getenv("FIRECRAWL_MAX_CREDITS", "20"))
+    headers = {"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}
+    first, last = (datetime.fromisoformat(t.replace("Z", "+00:00")) for t in (start, end))
+    tbs = f"cdr:1,cd_min:{first:%m/%d/%Y},cd_max:{last:%m/%d/%Y}"
+    collected = datetime.now(UTC)
+    spent = undated = 0
+    for query in FIRECRAWL_QUERIES:
+        if spent + 2 > budget:  # a 10-result search costs 2 credits
+            notes.append(f"Firecrawl stopped at its {budget}-credit cap")
+            break
+        payload = fetch("https://api.firecrawl.dev/v2/search", headers=headers,
+                        body={"query": query, "sources": [{"type": "news"}], "limit": 10, "tbs": tbs})
+        spent += payload.get("creditsUsed") or 2
+        for item in (payload.get("data") or {}).get("news") or []:
+            url = item.get("url")
+            stamp, basis = loose_date(item.get("date"), collected)
+            if not url or urlsplit(url).scheme not in ("http", "https"):
+                continue
+            if stamp is None:
+                undated += 1
+                continue
+            yield row("firecrawl", hashlib.sha256(url.encode()).hexdigest(), stamp.isoformat(),
+                      f"{item.get('title') or ''} {item.get('snippet') or ''}".strip(), url, kind="article",
+                      query=query, timestamp_basis=basis,
+                      metadata={"publisher": urlsplit(url).hostname, "firecrawl_credits": spent})
+    if undated:
+        notes.append(f"Firecrawl: {undated} results without a usable date were skipped")
+    notes.append({"firecrawl_credits_used": spent})
 
 
 def configured(name):
@@ -367,7 +452,8 @@ def youtube(start, end, cap, notes):
             info = result["snippet"]
             watch_url = f"https://www.youtube.com/watch?v={video}"
             yield row("youtube", video, info["publishedAt"], info["title"], watch_url,
-                      kind="video", query=video, media=[{"type": "video", "url": watch_url,
+                      kind="video", query=video,
+                      language=info.get("defaultAudioLanguage") or info.get("defaultLanguage"), media=[{"type": "video", "url": watch_url,
                           "preview_url": info.get("thumbnails", {}).get("high", {}).get("url")}])
         if not videos:
             notes.append(f"YouTube {video}: video metadata unavailable")
@@ -420,7 +506,7 @@ def mastodon(start, end, cap, notes):
                 for item in batch:
                     if item["visibility"] == "public" and not item.get("reblog"):
                         yield row("mastodon", item["uri"], item["created_at"], item["content"],
-                                  item["url"], query=tag, kind="reply" if item.get("in_reply_to_id") else "post",
+                                  item["url"], query=tag, language=item.get("language"), kind="reply" if item.get("in_reply_to_id") else "post",
                                   reactions={k: item[k] for k in ("replies_count", "reblogs_count",
                                                                    "favourites_count")},
                                   media=[{"type": m["type"], "url": m["url"],
@@ -430,6 +516,57 @@ def mastodon(start, end, cap, notes):
                 params["max_id"] = batch[-1]["id"]
             else:
                 notes.append(f"Mastodon {base}/{tag}: page cap reached")
+
+
+NEXTDOOR_TERMS = ("earthquake", "aftershock", "shaking", "temblor", "sismo")
+
+
+def nextdoor_comments(comments, post_id, title):
+    stack = [(c, post_id) for c in comments]
+    while stack:
+        item, parent = stack.pop()
+        yield row("nextdoor", item["id"], item["creation_date"], item.get("body"), kind="comment",
+                  context=title, parent=parent, query=f"post:{post_id}",
+                  reactions={k: item[k] for k in ("like_count", "reply_count", "downvote_count")
+                             if type(item.get(k)) is int},
+                  media=[{"type": "unknown", "url": u} for u in item.get("media") or []
+                         if isinstance(u, str) and u.startswith("https://")])
+        stack.extend((child, item["id"]) for child in item.get("comments") or [])
+
+
+def nextdoor(start, end, cap, notes):
+    """Public 'anyone' Nextdoor posts and comments near the epicenter (Search API beta, last 7 days only)."""
+    headers = {"Authorization": "Bearer " + os.environ["NEXTDOOR_ACCESS_TOKEN"]}
+    seen = set()
+    for term in NEXTDOOR_TERMS:
+        for page in range(1, cap + 1):
+            params = {"query": term, "lat": 33.85, "lon": -118.48, "radius": 15,
+                      "include_comments": "true", "current_page": page}
+            payload = fetch("https://nextdoor.com/content_api/v2/search_post", params, headers)
+            posts = payload if isinstance(payload, list) else (
+                payload.get("posts") or payload.get("data") or payload.get("results") or [])
+            fresh = [p for p in posts if p["id"] not in seen]
+            # ponytail: paging param is undocumented beyond current_page; stop when a page adds nothing new.
+            if not fresh:
+                break
+            for post in fresh:
+                seen.add(post["id"])
+                title = post.get("title") or ""
+                yield row("nextdoor", post["id"], post["creation_date_epoch_seconds"],
+                          f"{title} {post.get('body') or ''}".strip(), post.get("url"), query=term,
+                          reactions={k: post[k] for k in ("like_count", "comment_count", "downvote_count")
+                                     if type(post.get(k)) is int},
+                          media=[{"type": "unknown", "url": u} for u in post.get("media") or []
+                                 if isinstance(u, str) and u.startswith("https://")],
+                          metadata={"category": post.get("category"),
+                                    "reaction_types": post.get("reaction_types"),
+                                    "neighborhood": (post.get("author") or {}).get("neighborhood_name"),
+                                    "agency_type": ((post.get("author") or {}).get("agency_info") or {}).get("type"),
+                                    "lat": post.get("latitude"), "lon": post.get("longitude")})
+                yield from nextdoor_comments(post.get("comments") or [], post["id"], title or post.get("body", "")[:200])
+        else:
+            notes.append(f"Nextdoor {term}: page cap reached")
+    notes.append("Nextdoor Search API returns only posts from the last 7 days")
 
 
 X_LEGACY_QUERY = '(earthquake OR quake OR aftershock OR sismo OR terremoto OR ShakeAlert) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "South Bay" OR LAX OR SoCal) -is:retweet'
@@ -534,7 +671,7 @@ def x_posts(start, end, cap, notes, ledger, archive=False, counts=False, *,
                           parent=ref.get("id"), query=query, reactions=item.get("public_metrics"),
                           media=[expanded.get(k, {"media_key": k, "type": "unknown"})
                                  for k in item.get("attachments", {}).get("media_keys", [])],
-                          metadata={"language": item.get("lang")}))
+                          metadata={"language": item.get("lang")}, language=item.get("lang")))
             if save_page:
                 save_page(page, cursor, reservation, len(page) * 5 + max(0, media_cost))
             else:

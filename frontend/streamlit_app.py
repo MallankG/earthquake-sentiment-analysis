@@ -14,7 +14,7 @@ SENTIMENT = ["negative", "neutral", "positive"]
 SENTIMENT_COLORS = ["#b34334", "#62717f", "#14756b"]
 BLUE = "#215a80"
 PLATFORMS = {"bluesky": "Bluesky", "youtube": "YouTube", "x": "X", "usgs": "USGS",
-             "gdelt": "GDELT", "news_seed": "Curated news", "rss": "News feeds", "mastodon": "Mastodon"}
+             "gdelt": "GDELT", "news_seed": "Curated news", "rss": "News feeds", "mastodon": "Mastodon", "nextdoor": "Nextdoor"}
 
 st.set_page_config(page_title="LA earthquake responses", layout="wide")
 st.html("""
@@ -154,8 +154,9 @@ with sentiment:
         method = data.get("sentiment_method", "Reviewed labels")
         count = sum(r["responses"] for r in data["sentiment"])
         st.caption(f"{method} · {count} scored responses")
-        if method.startswith("VADER"):
-            st.caption("Preliminary automated scores for English responses that passed the relevance rules.")
+        if method.startswith("Model"):
+            st.caption("Automated scores for retained replies in English, Spanish and six other supported "
+                       "languages. Check them against hand-labelled samples before drawing conclusions.")
         display = st.segmented_control("Display sentiment as", ["Counts", "Percent"], default="Counts") or "Counts"
         percent = display == "Percent"
         measure = "share:Q" if percent else "responses:Q"
@@ -207,3 +208,29 @@ with earthquake:
             st.info("No events meet the selected magnitude.")
     else:
         st.info("No USGS events appear in this snapshot.")
+
+    st.subheader("Felt reports by ZIP code")
+    felt = data.get("felt_zip", [])
+    if felt:
+        minimum = st.slider("Minimum reports per ZIP", 1, 20, 1)
+        shown = [r for r in felt if r["responses"] >= minimum]
+        st.caption(f"{sum(r['responses'] for r in shown):,} USGS “Did You Feel It?” reports across "
+                   f"{len(shown)} ZIP codes. Color is community intensity (CDI); size is the report count.")
+        chart = alt.Chart(alt.Data(values=[r for r in shown if r["latitude"] is not None])).mark_circle(opacity=.8, stroke="white", strokeWidth=.5).encode(
+            longitude="longitude:Q", latitude="latitude:Q",
+            size=alt.Size("responses:Q", title="Reports", scale=alt.Scale(type="sqrt", range=[12, 600])),
+            color=alt.Color("cdi:Q", title="Intensity (CDI)", scale=alt.Scale(scheme="orangered", domain=[1, 8])),
+            tooltip=[alt.Tooltip("zip:N", title="ZIP"), alt.Tooltip("cdi:Q", title="Intensity"),
+                     alt.Tooltip("responses:Q", title="Reports"), alt.Tooltip("distance_km:Q", title="Distance (km)")],
+        ).project(type="mercator")
+        chart_view(chart, 380)
+        st.subheader("Intensity by distance")
+        chart_view(alt.Chart(alt.Data(values=shown)).mark_circle(opacity=.7, color=BLUE).encode(
+            x=alt.X("distance_km:Q", title="Distance from epicenter (km)", scale=alt.Scale(type="symlog")),
+            y=alt.Y("cdi:Q", title="Intensity (CDI)"),
+            size=alt.Size("responses:Q", title="Reports", scale=alt.Scale(type="sqrt", range=[12, 400])),
+            tooltip=[alt.Tooltip("zip:N", title="ZIP"), "cdi:Q", "responses:Q", "distance_km:Q"]), 240)
+        with st.expander("View ZIP data"):
+            st.dataframe(shown, hide_index=True)
+    else:
+        st.info("No USGS felt-report ZIP data is in this snapshot.")

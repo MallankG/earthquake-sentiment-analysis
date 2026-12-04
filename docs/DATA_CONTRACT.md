@@ -1,6 +1,6 @@
 # Data files and fields
 
-The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and schema version `0.1`. Each run has a fixed start and cutoff.
+The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and schema version `0.2` (0.2 adds `language` and `language_basis`). Each run has a fixed start and cutoff.
 
 | File | What it contains |
 | --- | --- |
@@ -9,6 +9,8 @@ The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and s
 | `data/runs/<run>/audit.jsonl` | Deterministic, stratified sample for human relevance review |
 | `data/runs/<run>/manifest.json` | Window, unique record and candidate totals, source status, counts and notes |
 | `data/runs/<run>/sources/<source>/` | That source's records, responses and manifest |
+| `data/runs/<run>/sentiment.jsonl` | Per-record model sentiment label, confidence and model name, written by `chart_data --model` |
+| `data/checkpoints.sqlite` | Bluesky and GDELT saved records and the time each has covered |
 | `data/x-spend.sqlite` | Local X spending reservations, saved pages and resume checkpoint |
 | `frontend/chart_data.json` | Dashboard snapshot with counts, source status, sentiment aggregates and official USGS event coordinates |
 
@@ -21,12 +23,15 @@ The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and s
 | `created_at_utc`, `timestamp_basis`, `collected_at_utc` | Timestamp used for the window, what it means, and when it was collected. For example, GDELT's timestamp is its indexing time. |
 | `text`, `url`, `queries` | Cleaned text, source link where available, and matching queries or seed references |
 | `reactions`, `media`, `metadata` | Source-specific reaction counts, attachment references, and other optional details |
+| `language`, `language_basis` | ISO 639 language code, and `platform` if the source tagged it or `detected` if estimated from the text. Null when unknown. |
 | `quality`, `duplicate_of` | Relevance decision and reason, claim-review flag, and reference to a detected exact-text duplicate if present |
 
 Storm-only matches are discarded. Other ambiguous messages can remain in the response queue. Search overlap is deduplicated by source record ID. The combined file also flags longer exact-text duplicates. Engagement counts are platform-specific snapshots and do not measure sentiment.
 
 ## Review and charts
 
-In an audit copy, set `human_relevance` to `relevant`, `irrelevant`, or `storm_only`. Keep evidence links for claims reviewed. For the dashboard's reviewed sentiment input, add `human_sentiment` as `positive`, `neutral`, or `negative` for relevant records. The optional VADER path instead produces preliminary English sentiment counts.
+In an audit copy, set `human_relevance` to `relevant`, `irrelevant`, or `storm_only`. Keep evidence links for claims reviewed. For the dashboard's reviewed sentiment input, add `human_sentiment` as `positive`, `neutral`, or `negative` for relevant records. The optional `--model` path instead produces automated multilingual sentiment counts.
 
-Keep source records, labels, credentials, and media local. The dashboard uses aggregate counts and official earthquake locations. It does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.
+USGS felt reports are records with `record_type: "felt_report_zip"`, empty text, and `metadata` holding `zip`, `cdi` (community intensity), `responses`, `distance_km`, `population` and `coordinates`. They are aggregate USGS data, not posts. Their time is the USGS product update time.
+
+Keep source records, labels, credentials, and media local. The dashboard uses aggregate counts and official earthquake locations. It shows USGS felt-report intensity by ZIP code, but it does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.

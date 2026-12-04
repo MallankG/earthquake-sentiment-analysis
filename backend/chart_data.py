@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
 MAINSHOCK = datetime.fromisoformat("2026-11-28T09:30:29-08:00")
-SOCIAL = {"bluesky", "mastodon", "reddit", "x", "youtube"}
+SOCIAL = {"bluesky", "mastodon", "nextdoor", "reddit", "x", "youtube"}
 LABELS = {"positive", "neutral", "negative"}
 
 
@@ -22,21 +22,38 @@ def local_time(stamp):
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(PACIFIC)
 
 
-def baseline_label(record, analyzer):
-    """Score English earthquake replies from sources enabled for this baseline."""
-    if record["source"] not in {"bluesky", "mastodon", "x"} or record["quality"]["decision"] != "retain":
-        return None
-    meta = record.get("metadata", {})
-    languages = meta.get("languages") or [meta.get("language") or ""]
-    if not all(lang.lower().split("-")[0] == "en" for lang in languages):
-        return None
-    score = analyzer.polarity_scores(record["text"])["compound"]
-    return "positive" if score >= 0.05 else "negative" if score <= -0.05 else "neutral"
+MODEL = "cardiffnlp/twitter-xlm-roberta-base-sentiment"
+MODEL_LANGUAGES = {"ar", "de", "en", "es", "fr", "hi", "it", "pt"}  # languages the model was trained on
+SCORED_SOURCES = {"bluesky", "mastodon", "nextdoor", "x"}  # YouTube stays out under its API policies
 
 
-def summarize(records, manifest, labels, analyzer=None):
+def eligible(record):
+    """Retained replies and comments in a language the model supports."""
+    return (record["source"] in SCORED_SOURCES and record["record_type"] in ("reply", "comment")
+            and record["quality"]["decision"] == "retain" and record.get("text", "").strip()
+            and record.get("language") in MODEL_LANGUAGES and not record.get("duplicate_of"))
+
+
+def label_name(raw):
+    raw = raw.lower()
+    return {"label_0": "negative", "label_1": "neutral", "label_2": "positive"}.get(raw, raw)
+
+
+def score(records, classify, batch=32):
+    """Return {record_id: {label, confidence}} for eligible records using a text-classification callable."""
+    rows = [r for r in records if eligible(r)]
+    scores = {}
+    for i in range(0, len(rows), batch):
+        chunk = rows[i:i + batch]
+        for record, result in zip(chunk, classify([r["text"] for r in chunk])):
+            scores[record["record_id"]] = {"label": label_name(result["label"]),
+                                           "confidence": round(result["score"], 4)}
+    return scores
+
+
+def summarize(records, manifest, labels, method="Reviewed labels"):
     daily, hourly, sources, polarity, by_day, scored = (Counter() for _ in range(6))
-    events = []
+    events, felt = [], []
     seen = set()
     for record in records:
         key = record["record_id"]
@@ -46,6 +63,12 @@ def summarize(records, manifest, labels, analyzer=None):
         source = record["source"]
         stamp = local_time(record["created_at_utc"])
         day = stamp.date().isoformat()
+        if record["record_type"] == "felt_report_zip":
+            metadata = record["metadata"]
+            lon, lat = metadata["coordinates"] or (None, None)
+            felt.append({"zip": metadata["zip"], "cdi": metadata["cdi"], "responses": metadata["responses"],
+                         "distance_km": metadata["distance_km"], "longitude": lon, "latitude": lat})
+            continue
         if source == "usgs":
             metadata = record["metadata"]
             lon, lat, _ = metadata["coordinates"]
@@ -62,7 +85,7 @@ def summarize(records, manifest, labels, analyzer=None):
                 daily[day, source] += 1
                 if abs((stamp - MAINSHOCK).total_seconds()) <= 12 * 3600:
                     hourly[stamp.replace(minute=0, second=0, microsecond=0).isoformat()] += 1
-            label = baseline_label(record, analyzer) if analyzer else labels.get(key)
+            label = labels.get(key)
             if decision != "exclude" and label in LABELS:
                 polarity[label] += 1
                 by_day[day, label] += 1
@@ -81,13 +104,14 @@ def summarize(records, manifest, labels, analyzer=None):
         "sentiment": [{"label": label, "responses": n} for label, n in sorted(polarity.items())],
         "sentiment_daily": [{"day": day, "label": label, "responses": n}
                             for (day, label), n in sorted(by_day.items())],
-        "sentiment_method": "VADER English baseline" if analyzer else "Reviewed labels",
+        "sentiment_method": method,
         "sentiment_n": sum(polarity.values()),
         "scoring_coverage": [{"source": source, "status": status, "responses": count}
                              for source in sorted(candidates)
                              for status, count in (("Scored", scored[source]),
                                                    ("Unscored", candidates[source] - scored[source]))],
         "events": events,
+        "felt_zip": sorted(felt, key=lambda r: r["zip"]),
     }
 
 
@@ -96,20 +120,28 @@ def main():
     parser.add_argument("run", type=Path)
     method = parser.add_mutually_exclusive_group()
     method.add_argument("--labels", type=Path, help="JSONL with record_id, human_relevance and human_sentiment")
-    method.add_argument("--vader", action="store_true", help="Score English replies that passed relevance rules")
+    method.add_argument("--model", nargs="?", const=MODEL,
+                        help=f"Score retained replies with a Hugging Face sentiment model (default {MODEL})")
     parser.add_argument("--output", type=Path, default=Path("frontend/chart_data.json"))
     args = parser.parse_args()
     labels = {r["record_id"]: r["human_sentiment"] for r in read_rows(args.labels)
               if r.get("human_relevance") == "relevant" and r.get("human_sentiment") in LABELS} if args.labels else {}
     manifest = json.loads((args.run / "manifest.json").read_text(encoding="utf-8"))
-    analyzer = None
-    if args.vader:
+    records = read_rows(args.run / "records.jsonl")
+    method = "Reviewed labels"
+    if args.model:
         try:
-            from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+            from transformers import pipeline
         except ImportError:
-            parser.error("Install the optional sentiment package: python3 -m pip install -r backend/requirements-sentiment.txt")
-        analyzer = SentimentIntensityAnalyzer()
-    data = summarize(read_rows(args.run / "records.jsonl"), manifest, labels, analyzer)
+            parser.error("Install the sentiment packages: python3 -m pip install -r backend/requirements-sentiment.txt")
+        classify = pipeline("text-classification", model=args.model, truncation=True, max_length=512)
+        scores = score(records, classify)
+        with (args.run / "sentiment.jsonl").open("w", encoding="utf-8") as handle:
+            for key, result in scores.items():
+                handle.write(json.dumps({"record_id": key, **result, "model": args.model}) + "\n")
+        labels = {key: result["label"] for key, result in scores.items()}
+        method = f"Model: {args.model}"
+    data = summarize(records, manifest, labels, method)
     args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 

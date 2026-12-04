@@ -29,6 +29,15 @@ def report(state):
     }
 
 
+def can_extend(state, end):
+    """A later cutoff is safe unless a saved page token belongs to an hour the new cutoff would widen."""
+    if end == state["end_utc"]:
+        return True
+    hour_end = sources.iso((datetime.fromisoformat(state["covered_until_utc"].replace("Z", "+00:00"))
+                            + timedelta(hours=1)).isoformat())
+    return end > state["end_utc"] and (not state["next_token"] or hour_end <= state["end_utc"])
+
+
 def collect(start, end, cap, notes, ledger: Path):
     with ledger.with_suffix(".lock").open("a") as lock:
         try:
@@ -43,9 +52,7 @@ def collect(start, end, cap, notes, ledger: Path):
             state = saved or {"start_utc": start, "end_utc": end, "covered_until_utc": start,
                                          "next_token": None, "last_saved_post_utc": None,
                                          "pages_saved": 0, "settings": settings}
-            if state["start_utc"] != start or state["settings"] != settings or (
-                state["end_utc"] != end and not (report(state)["complete"] and end > state["end_utc"])
-            ):
+            if state["start_utc"] != start or state["settings"] != settings or not can_extend(state, end):
                 raise ValueError("X checkpoint search window or settings changed")
             state["end_utc"] = end
             with db:

@@ -7,6 +7,16 @@ import unicodedata
 from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 
+# Languages commonly used in Los Angeles and in the study's sources. Limiting the detector to these
+# stops short replies being labelled as, say, Latin.
+LIKELY_LANGUAGES = ["ar", "de", "en", "es", "fa", "fr", "hi", "hy", "it", "ja", "ko", "pt", "ru", "tl", "vi", "zh"]
+try:
+    from py3langid.langid import MODEL_FILE, LanguageIdentifier
+    py3langid = LanguageIdentifier.from_pickled_model(MODEL_FILE)
+    py3langid.set_languages(LIKELY_LANGUAGES)
+except ImportError:  # optional: python3 -m pip install -r backend/requirements.txt
+    py3langid = None
+
 QUAKE = re.compile(r"\b(earthquakes?|quakes?|aftershocks?|tremors?|terremotos?|sismos?|temblor(?:es)?|réplicas?|shakealert|felt (?:it|the shaking)|did you feel it)\b", re.I)
 PLACE = re.compile(r"\b(los [aá]ngeles|manhattan beach|hermosa beach|redondo beach|south bay|southern california|socal|lax|torrance|el segundo|la county)\b", re.I)
 WEATHER = re.compile(r"\b(storms?|rain|flood(?:s|ing|ed)?|atmospheric river|mudslides?|tormentas?|lluvia|inundaci[oó]n|inundaciones)\b", re.I)
@@ -21,11 +31,24 @@ def normalize(value, is_html=False):
     return " ".join(unicodedata.normalize("NFC", value).split())
 
 
+def language_code(tag):
+    """Primary ISO 639 code from a platform tag such as en-US; None for undetermined tags."""
+    code = (tag or "").strip().lower().replace("_", "-").split("-")[0]
+    return code if code.isalpha() and 2 <= len(code) <= 3 and code not in ("und", "zxx", "mul") \
+        and not code.startswith("q") else None
+
+
+def detect_language(text):
+    return py3langid.classify(text)[0] if py3langid and len(text.strip()) >= 3 else None
+
+
 def validate(record):
     for key in ("schema_version", "event_id", "source", "record_id", "native_id",
                 "record_type", "created_at_utc", "collected_at_utc", "timestamp_basis"):
         if not isinstance(record[key], str) or not record[key].strip():
             raise ValueError(f"invalid {key}")
+    if record["language"] is not None and not isinstance(record["language"], str):
+        raise ValueError("invalid language")
     if not isinstance(record["text"], str) or not isinstance(record["context"], str):
         raise ValueError("invalid text or context")
     if record["url"] and urlsplit(record["url"]).scheme not in ("http", "https"):

@@ -2,20 +2,33 @@ import json
 import unittest
 from unittest.mock import Mock
 
-from backend.chart_data import baseline_label, summarize
+from backend.chart_data import score, summarize
 
 
 class ChartDataTests(unittest.TestCase):
-    def test_baseline_scores_only_eligible_english_responses(self):
-        scorer = Mock()
-        scorer.polarity_scores.return_value = {"compound": -0.05}
-        row = {"source": "bluesky", "text": "It scared me.",
-               "quality": {"decision": "retain"}, "metadata": {"languages": ["en-US"]}}
-        self.assertEqual(baseline_label(row, scorer), "negative")
-        self.assertIsNone(baseline_label({**row, "metadata": {"languages": ["fr"]}}, scorer))
-        self.assertIsNone(baseline_label({**row, "quality": {"decision": "review"}}, scorer))
-        self.assertIsNone(baseline_label({**row, "source": "youtube"}, scorer))
-        scorer.polarity_scores.assert_called_once_with(row["text"])
+    def test_model_scores_only_eligible_supported_language_responses(self):
+        model = Mock(side_effect=lambda texts: [{"label": "Negative", "score": 0.91234}] * len(texts))
+        row = {"source": "bluesky", "record_type": "reply", "record_id": "a", "text": "Me asustó.",
+               "quality": {"decision": "retain"}, "language": "es"}
+        skipped = [{**row, "record_id": "zh", "language": "zh"}, {**row, "record_id": "none", "language": None},
+                   {**row, "record_id": "rev", "quality": {"decision": "review"}},
+                   {**row, "record_id": "yt", "source": "youtube"},
+                   {**row, "record_id": "post", "record_type": "post"},
+                   {**row, "record_id": "dup", "duplicate_of": "a"}]
+        self.assertEqual(score([row, *skipped], model), {"a": {"label": "negative", "confidence": 0.9123}})
+        model.assert_called_once_with(["Me asustó."])
+
+    def test_felt_zip_rows_export_without_entering_event_list(self):
+        felt = {"source": "usgs", "record_type": "felt_report_zip", "record_id": "usgs:dyfi-zip:90266",
+                "created_at_utc": "2026-11-30T00:00:00Z", "text": "", "quality": {"decision": "retain"},
+                "metadata": {"zip": "90266", "cdi": 6, "responses": 812, "distance_km": 4,
+                             "coordinates": [-118.4, 33.88]}}
+        manifest = {"start_inclusive": "2026-11-28T17:00:00Z", "end_exclusive": "2026-12-01T00:00:00Z",
+                    "sources": {}}
+        data = summarize([felt], manifest, {})
+        self.assertEqual(data["events"], [])
+        self.assertEqual(data["felt_zip"], [{"zip": "90266", "cdi": 6, "responses": 812, "distance_km": 4,
+                                             "longitude": -118.4, "latitude": 33.88}])
 
     def test_export_contains_only_accepted_aggregates(self):
         row = {"source": "bluesky", "record_type": "reply", "record_id": "private-post-id",

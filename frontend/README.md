@@ -7,7 +7,7 @@ python3 -m pip install -r frontend/requirements.txt
 python3 -m streamlit run frontend/streamlit_app.py
 ```
 
-The dashboard has eight chart views when the selected snapshot has data for them:
+The dashboard has nine chart views when the selected snapshot has data for them:
 
 1. Daily replies and comments by source.
 2. Hourly response counts around the mainshock.
@@ -17,6 +17,7 @@ The dashboard has eight chart views when the selected snapshot has data for them
 6. USGS earthquake locations.
 7. USGS magnitude by time, with the mainshock and nearby events grouped separately.
 8. Scored versus unscored response candidates by platform.
+9. USGS “Did You Feel It?” intensity and report counts by ZIP code, on a map and by distance.
 
 The coverage table and scored sample size accompany the charts. The map shows cataloged earthquakes. Response locations, ShakeMap and vulnerability correlations require additional data and are outside this dashboard.
 
@@ -28,10 +29,10 @@ For preliminary sentiment on a new run:
 
 ```sh
 python3 -m pip install -r backend/requirements-sentiment.txt
-python3 -m backend.chart_data data/runs/<run> --vader
+python3 -m backend.chart_data data/runs/<run> --model
 ```
 
-VADER scores English replies and comments from eligible sources that passed the earthquake relevance rules. The dashboard marks these results as preliminary and shows the scored sample size. For reviewed sentiment, use `--labels` in place of `--vader`.
+The default model is [`cardiffnlp/twitter-xlm-roberta-base-sentiment`](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment), trained on social-media posts in English, Spanish, Arabic, French, German, Hindi, Italian and Portuguese. It scores retained, non-duplicate replies and comments from Bluesky, Mastodon, Nextdoor and X in those languages. The first run downloads about 1 GB. Pass another Hugging Face model name after `--model` to compare. Per-record labels and confidence go to `data/runs/<run>/sentiment.jsonl` so you can check them against the hand-labelled audit sample. Only aggregates go to the dashboard. For reviewed sentiment, use `--labels` in place of `--model`.
 
 To host on [Streamlit Community Cloud](https://share.streamlit.io/), connect GitHub and choose `MallankG/earthquake-sentiment-analysis`, branch `main`, and main file `frontend/streamlit_app.py`. The repository is private, so the app defaults to private sharing.
 

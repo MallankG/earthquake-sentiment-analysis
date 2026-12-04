@@ -14,6 +14,11 @@ END = "2026-11-29T00:00:00Z"
 
 
 class CollectionTests(unittest.TestCase):
+    def setUp(self):
+        resumable = patch.dict(collect.RESUMABLE, {}, clear=True)
+        resumable.start()
+        self.addCleanup(resumable.stop)
+
     def test_parallel_sources_keep_separate_outputs_and_report_partial_failure(self):
         ready = Barrier(2, timeout=5)
 

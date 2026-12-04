@@ -6,7 +6,8 @@
 | `sources.py` | One named function per source. See the map below. |
 | `quality.py` | Record validation, storm filtering, deduplication and audit scoring |
 | `x_checkpoint.py` | Resumable full-archive X collection and progress reporting |
-| `chart_data.py` | Aggregate snapshot for Streamlit, with optional VADER sentiment |
+| `checkpoint.py` | Resumable hour-by-hour collection for Bluesky and GDELT |
+| `chart_data.py` | Aggregate snapshot for Streamlit, with optional multilingual model sentiment |
 | `media.py` | Downloads of individually approved direct media files |
 | `tests/` | Offline regression tests |
 
@@ -21,15 +22,21 @@ Use `.env.example` as the template for a local `.env`. YouTube needs an API key 
 | Bluesky | `bluesky` | Posts and replies from matching discussions |
 | YouTube | `youtube` | Video details, comments and replies |
 | Mastodon | `mastodon` | Public hashtag posts |
+| Nextdoor | `nextdoor` | Public "anyone" posts and comments within 15 miles of the epicenter |
 | X | `x_posts` | Matching posts or result counts within the spending cap |
-| USGS | `usgs` | Official earthquake times, magnitudes and hazard references |
+| USGS | `usgs`, `dyfi_zips` | Official earthquake times, magnitudes, hazard references and “Did You Feel It?” intensity and report counts per ZIP code |
 | GDELT / feeds / selected stories | `gdelt`, `rss`, `news_seeds` | News headlines and links |
+| Firecrawl (fallback) | `firecrawl_news` | News search used only when GDELT fails or is empty, within a per-run credit cap. Force it with `--source firecrawl`. |
 
-## Overnight collection
+## Overnight collection and resuming
 
-Run `python3 -m backend.collect --max-pages 30` for the free and configured sources. Leave `COLLECTION_END_UTC` blank to use the time the command starts. Run it again in the morning for a newer cutoff. The tool writes a new run each time. Raising the page limit will not change what a platform permits or make a finished run keep polling.
+Run `python3 -m backend.collect --max-pages 30` for the free and configured sources. Leave `COLLECTION_END_UTC` blank to collect up to the time the command starts. Run the same command again at any time to resume.
 
-If X is configured and funded, run `python3 -m backend.collect --include-x --max-pages 300` for a combined snapshot or use `--x-only` for X alone. Only one X collection should run at a time. Check `manifest.json` and `python3 -m backend.collect --x-status` before scoring. When X reports `complete: true`, a later cutoff can be appended using `--end "$(date -u +%Y-%m-%dT%H:%M:%SZ)"`. If the earlier window is incomplete, run without `--end` to finish it before extending.
+Bluesky, GDELT and X walk forward from the oldest hour after the earthquake window start. After each finished slice (one hour for Bluesky and X, six hours for GDELT) they save the slice's posts and the time covered, together. A later run starts from that saved time and extends to the new cutoff. Every run directory still contains everything collected so far, so the newest run is a complete snapshot. Each source manifest reports `last_post_utc`, the newest post saved. The checkpoint note also reports `covered_until_utc`. The newest ten minutes are fetched again next time, because platforms can index posts a few minutes late. Slices that hit a page cap are listed as gaps in the manifest. Raise `--max-pages` if that happens.
+
+The other sources (USGS, news, YouTube, Mastodon, Nextdoor) are small or have no time search, so they are read again in full on every run. Bluesky and GDELT progress lives in `data/checkpoints.sqlite`, and X progress lives in `data/x-spend.sqlite`. Delete a checkpoint only to start that source over.
+
+If X is configured and funded, run `python3 -m backend.collect --include-x --max-pages 300` for a combined snapshot or use `--x-only` for X alone. Only one X collection should run at a time. Check `manifest.json` and `python3 -m backend.collect --x-status` before scoring. Each rerun continues from the saved hour and extends the cutoff to now. The one exception is a run stopped partway through the final, shortened hour. The collector then asks you to finish that hour with the printed `--end` first.
 
 Requests are paced per host, including four seconds between X requests and six between GDELT requests within a run. Transient failures, including HTTP 429, can get up to three retries with increasing delays. The collector honors rate-reset and Retry-After headers and stops if the requested wait exceeds 15 minutes. Authentication failures and quota denials stop the affected requests. The X budget reserves money separately for each retry. YouTube has a 500-request safety cap per run. These safeguards help respect limits. Providers can still deny or throttle access.
 
@@ -69,11 +76,15 @@ The enabled sources run in parallel with the same cutoff. Each source writes `re
 
 Storm-only matches are discarded before export. The collection report keeps a count of discarded matches, and the review sample can still flag any storm-only false positives the filter missed. See the [data files and fields](../docs/DATA_CONTRACT.md) for the actual export format.
 
-Use retained records as candidates and inspect the review queue for implicit felt reports. For impact claims, record the source and review verdict after checking official bulletins or independent reporting. The dashboard supports human-reviewed labels and an optional VADER English baseline. USGS events provide a separate context view. RoBERTa and geographic sentiment joins are outside the current dashboard.
+Use retained records as candidates and inspect the review queue for implicit felt reports. For impact claims, record the source and review verdict after checking official bulletins or independent reporting. The dashboard supports human-reviewed labels and a multilingual model baseline. USGS events and ZIP-level felt reports provide a separate context view.
+
+## Language
+
+Every record has `language`, an ISO 639 code, and `language_basis`. The basis is `platform` when the source tags the language (Bluesky, X, Mastodon, GDELT, YouTube videos) and `detected` when `py3langid` estimates it from the text (Nextdoor, YouTube comments, news). Install the detector once with `python3 -m pip install -r backend/requirements.txt`. Without it, untagged records keep `language: null` and the collector prints a reminder. Very short replies are often detected unreliably.
 
 ## Public-response sources and analysis order
 
-- Bluesky expands relevant search results with replies through the public thread API, up to three levels and 20 threads per run. Actual coverage and request limits are recorded in the manifest.
+- Bluesky expands relevant search results with replies through the public thread API, up to three levels and 100 threads per hour of collection (`BLUESKY_THREADS` in `sources.py`). Actual coverage and request limits are recorded in the manifest.
 - Potential Reddit communities include r/LosAngeles, r/SouthBayLA and r/burbank. Access for this study requires the Reddit for Researchers program. The legacy developer API adapter is outside the collection runner.
 - YouTube collects comments and nested replies under selected local newsroom videos using the Data API. Replies are capped per video and per thread. The environment template includes NBC Los Angeles and CBS Los Angeles video IDs.
 - Mastodon is an optional sample of public hashtag discussions from configured instances. X is an optional additional comparison when enabled.
