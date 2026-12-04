@@ -1,81 +1,209 @@
-"""Charts for public reactions to the November 28 Los Angeles earthquake."""
+"""Interactive charts for the November 28 Los Angeles earthquake."""
 
 import json
+from collections import Counter
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import altair as alt
 import streamlit as st
 
+PACIFIC = ZoneInfo("America/Los_Angeles")
+SENTIMENT = ["negative", "neutral", "positive"]
+SENTIMENT_COLORS = ["#b34334", "#62717f", "#14756b"]
+BLUE = "#215a80"
+PLATFORMS = {"bluesky": "Bluesky", "youtube": "YouTube", "x": "X", "usgs": "USGS",
+             "gdelt": "GDELT", "news_seed": "Curated news", "rss": "News feeds", "mastodon": "Mastodon"}
+
 st.set_page_config(page_title="LA earthquake responses", layout="wide")
-st.title("LA earthquake responses")
-st.markdown("November 28, 2026 · M5.0 near Manhattan Beach")
+st.html("""
+<style>
+  [data-testid="stMainBlockContainer"] {
+    max-width: 62rem;
+    padding: 2.5rem clamp(1rem, 4vw, 3rem) 3rem;
+  }
+  .report-title {
+    border-top: 3px solid #215a80;
+    padding-top: 1rem;
+    margin-bottom: .75rem;
+    animation: report-in .25s ease-out;
+  }
+  .report-title h1 { padding: 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; }
+  .report-title p { margin: .55rem 0 0; color: inherit; opacity: .76; font-size: .9rem; }
+  [data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+  [data-testid="stTabs"] [role="tab"] { min-height: 2.75rem; }
+  @keyframes report-in { from { opacity: .5; transform: translateY(4px); } }
+  @media (max-width: 520px) {
+    [data-testid="stMainBlockContainer"] { padding-top: 1.5rem; }
+    .st-key-report_metrics [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+    .st-key-report_metrics [data-testid="stColumn"] { flex: 1 1 5.5rem; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .report-title { animation: none; } }
+</style>
+""")
+
 data = json.loads(Path(__file__).with_name("chart_data.json").read_text(encoding="utf-8"))
-st.caption(f"Collection cutoff {data['window']['end_exclusive'][:19].replace('T', ' ')} UTC")
-
-activity, sentiment, earthquake = st.tabs(["Public responses", "Sentiment", "Earthquake context"])
 
 
-def plot(rows, x, y, *, color=None, line=False):
-    chart = alt.Chart(alt.Data(values=rows))
-    chart = chart.mark_line(point=True) if line else chart.mark_bar()
-    encoding = {"x": x, "y": y, "tooltip": [
-        alt.Tooltip(f"{key}:{'Q' if isinstance(value, int) else 'N'}", title=key.replace("_", " ").title())
-        for key, value in rows[0].items()
-    ]}
-    if color:
-        encoding["color"] = color
-    st.altair_chart(chart.encode(**encoding), width="stretch")
+def pacific(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(PACIFIC)
 
+
+def platform(source):
+    return PLATFORMS.get(source, source.replace("_", " ").title())
+
+
+def series(rows):
+    return [{**r, "platform": platform(r["source"])} for r in rows]
+
+
+def period_shares(rows, group):
+    totals = Counter()
+    for row in rows:
+        totals[row.get(group)] += row["responses"]
+    return [{**row, "share": row["responses"] / totals[row.get(group)]} for row in rows]
+
+
+def chart_view(chart, height=250):
+    chart = (chart.properties(height=height)
+             .configure_axis(gridColor="#dfe6eb", domain=False, tickSize=0, labelPadding=8,
+                             labelFontSize=11, titleFontSize=12, titlePadding=12)
+             .configure_legend(orient="top", columns=3, labelFontSize=11, titleFontSize=11)
+             .configure_view(stroke=None))
+    st.altair_chart(chart, width="stretch")
+
+
+def bars(rows, x, y, tooltip, color=None, height=250, size=None):
+    if not rows:
+        st.info("No records match this view.")
+        return
+    style = {"size": size} if size else {}
+    chart = alt.Chart(alt.Data(values=rows)).mark_bar(color=BLUE, cornerRadiusEnd=2, **style).encode(
+        x=x, y=y, tooltip=tooltip,
+    )
+    if color is not None:
+        chart = chart.encode(color=color)
+    chart_view(chart, height)
+
+
+def sentiment_color():
+    return alt.Color("label:N", title="Sentiment", scale=alt.Scale(domain=SENTIMENT, range=SENTIMENT_COLORS))
+
+
+def day_axis():
+    return alt.X("day:T", title="Pacific date", scale=alt.Scale(type="utc", padding=18),
+                 axis=alt.Axis(format="%b %d", labelOverlap="greedy", tickCount=6))
+
+
+cutoff = pacific(data["window"]["end_exclusive"]).strftime("%b %d, %Y · %H:%M %Z")
+st.html(f'<header class="report-title"><h1>LA earthquake responses</h1>'
+        f'<p>M5.0 near Manhattan Beach · November 28, 2026 · Data through {cutoff}</p></header>')
+with st.container(key="report_metrics"):
+    candidates, scored, events = st.columns(3)
+    candidates.metric("Candidates", sum(r["responses"] for r in data["daily"]), help="Replies and comments to review.")
+    scored.metric("Scored", sum(r["responses"] for r in data["sentiment"]), help="Responses with a sentiment label.")
+    events.metric("USGS events", len(data["events"]))
+
+activity, sentiment, earthquake = st.tabs(["Responses", "Sentiment", "USGS events"])
 
 with activity:
-    st.header("Replies and comments by day")
-    st.caption("Includes responses awaiting relevance review. Collection limits affect the counts.")
-    if data["daily"]:
-        plot(data["daily"], alt.X("day:O", title="Pacific date"), alt.Y("responses:Q", title="Responses"),
-             color=alt.Color("source:N", title="Source"))
-    else:
-        st.info("This snapshot has no response candidates.")
-    st.subheader("Activity around the mainshock")
+    source_ids = sorted({r["source"] for r in data["review"]} | {r["source"] for r in data["daily"]})
+    selected = st.selectbox("Platform for daily counts and review", [None, *source_ids],
+                            format_func=lambda value: platform(value) if value else "All platforms", width=360)
+
+    st.subheader("Daily responses")
+    daily = series(r for r in data["daily"] if selected is None or r["source"] == selected)
+    bars(daily, day_axis(), alt.Y("responses:Q", title="Replies and comments", axis=alt.Axis(tickMinStep=1)),
+         [alt.Tooltip("day:N", title="Pacific date"), "platform:N", "responses:Q"],
+         alt.Color("platform:N", title="Platform"), height=255, size=17)
+    st.caption("Counts include candidates awaiting relevance review.")
+
+    st.subheader("Hours around the mainshock")
     if data["hourly"]:
-        plot(data["hourly"], alt.X("hour:O", title="Pacific hour"), alt.Y("responses:Q", title="Responses"))
-        st.caption("The mainshock occurred at 9:30 AM PST. Only hours with collected responses are shown.")
-    st.subheader("Relevance review by source")
-    if data["review"]:
-        plot(data["review"], alt.X("source:N", title="Source"), alt.Y("responses:Q", title="Responses"),
-             color=alt.Color("decision:N", title="Review status"))
-    with st.expander("Collection coverage"):
-        st.dataframe(data["coverage"], hide_index=True)
+        hourly = [{**r, "hour": pacific(r["hour"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "pacific_hour": pacific(r["hour"]).strftime("%b %d, %H:%M %Z")} for r in data["hourly"]]
+        clock = alt.X("hour:T", title="Pacific time", scale=alt.Scale(type="utc"),
+                      axis=alt.Axis(format="%b %d %H:%M", tickCount=5, labelOverlap="greedy"))
+        activity_bars = alt.Chart(alt.Data(values=hourly)).mark_bar(color=BLUE, size=14).encode(
+            x=clock, y=alt.Y("responses:Q", title="Replies and comments", axis=alt.Axis(tickMinStep=1)),
+            tooltip=[alt.Tooltip("pacific_hour:N", title="Pacific hour"), "responses:Q"],
+        )
+        mainshock = {"hour": "2026-11-28T09:30:29Z", "event": "Mainshock · Nov 28, 09:30 PST"}
+        event_mark = alt.Chart(alt.Data(values=[mainshock])).mark_rule(
+            color="#b34334", strokeDash=[5, 4], size=2
+        ).encode(x=clock, tooltip=["event:N"])
+        chart_view(activity_bars + event_mark, 220)
+        st.caption("All platforms. The dashed line marks the mainshock at 9:30 AM PST.")
+    else:
+        st.info("No hourly responses are available around the mainshock.")
+
+    st.subheader("Relevance review")
+    review = series(r for r in data["review"] if selected is None or r["source"] == selected)
+    bars(review, alt.X("responses:Q", title="Replies and comments"), alt.Y("platform:N", title=None),
+         ["platform:N", "decision:N", "responses:Q"],
+         alt.Color("decision:N", title="Review status", scale=alt.Scale(
+             domain=["retain", "review", "exclude"], range=["#14756b", "#b47521", "#687584"])),
+         height=max(105, min(240, len(source_ids) * 29 + 40)))
+    with st.expander("Collection coverage by source"):
+        st.dataframe([{"Source": platform(r["source"]), "Status": r["status"].title()}
+                      for r in data["coverage"]], hide_index=True)
 
 with sentiment:
-    st.header("Sentiment in earthquake responses")
     if data["sentiment"]:
         method = data.get("sentiment_method", "Reviewed labels")
-        n = data.get("sentiment_n", sum(row["responses"] for row in data["sentiment"]))
-        st.caption(f"{method} · {n} scored responses")
+        count = sum(r["responses"] for r in data["sentiment"])
+        st.caption(f"{method} · {count} scored responses")
         if method.startswith("VADER"):
-            st.info("Preliminary automated scores for English responses that passed relevance rules. The sample is small and has not been validated against human labels.")
-        plot(data["sentiment"], alt.X("label:N", title="Sentiment"), alt.Y("responses:Q", title="Scored responses"))
-        st.subheader("Sentiment over time")
-        plot(data["sentiment_daily"], alt.X("day:O", title="Pacific date"),
-             alt.Y("responses:Q", title="Scored responses"), color=alt.Color("label:N", title="Sentiment"))
+            st.caption("Preliminary automated scores for English responses that passed the relevance rules.")
+        display = st.segmented_control("Display sentiment as", ["Counts", "Percent"], default="Counts") or "Counts"
+        percent = display == "Percent"
+        measure = "share:Q" if percent else "responses:Q"
+        label = "Share of scored responses" if percent else "Scored responses"
+        axis = alt.Axis(format=".0%") if percent else alt.Axis(tickMinStep=1)
+        totals = period_shares(data["sentiment"], "overall")
+        st.subheader("Sentiment breakdown")
+        bars(totals, alt.X(measure, title=label, axis=axis), alt.Y("label:N", sort=SENTIMENT, title=None),
+             ["label:N", "responses:Q", alt.Tooltip("share:Q", format=".0%")], sentiment_color(), height=160)
+        st.subheader("Sentiment by day")
+        bars(period_shares(data["sentiment_daily"], "day"), day_axis(), alt.Y(measure, title=label, axis=axis),
+             [alt.Tooltip("day:N", title="Pacific date"), "label:N", "responses:Q",
+              alt.Tooltip("share:Q", format=".0%")], sentiment_color(), size=17)
+        if percent:
+            st.caption("Each day uses its own scored total. Hover over a bar to see the count.")
     else:
-        st.info("Sentiment charts appear when reviewed labels are included in the next snapshot.")
+        st.info("No sentiment scores are available for this snapshot.")
     if data.get("scoring_coverage"):
-        st.subheader("Which responses were scored?")
-        plot(data["scoring_coverage"], alt.X("source:N", title="Source"),
-             alt.Y("responses:Q", title="Response candidates"), color=alt.Color("status:N", title="Scoring status"))
+        st.subheader("Scored and unscored responses")
+        bars(series(data["scoring_coverage"]), alt.X("responses:Q", title="Response candidates"),
+             alt.Y("platform:N", title=None), ["platform:N", "status:N", "responses:Q"],
+             alt.Color("status:N", title="Scoring status", scale=alt.Scale(
+                 domain=["Scored", "Unscored"], range=[BLUE, "#80909f"])), height=125)
 
 with earthquake:
-    st.header("USGS earthquake locations")
+    st.subheader("Earthquake locations")
     if data["events"]:
-        st.map(data["events"], latitude="latitude", longitude="longitude", zoom=8)
-        st.subheader("Recorded earthquake magnitudes")
-        chart = alt.Chart(alt.Data(values=data["events"])).mark_circle(size=65).encode(
-            x=alt.X("time:T", title="Time (UTC)", scale=alt.Scale(type="utc")),
-            y=alt.Y("magnitude:Q", title="Magnitude"),
-            color=alt.Color("event:N", title="Catalog grouping"),
-            tooltip=["time:T", "magnitude:Q", "event:N"],
-        )
-        st.altair_chart(chart, width="stretch")
+        options = ["All magnitudes", "M3.5+", "M4.5+"]
+        selected = st.selectbox("Magnitude filter", options, width=260)
+        threshold = dict(zip(options, (0, 3.5, 4.5)))[selected]
+        shown = [{**r, "event": r["event"].replace("_", " ").capitalize(),
+                  "pacific_time": pacific(r["time"]).strftime("%b %d, %H:%M %Z")}
+                 for r in data["events"] if r["magnitude"] >= threshold]
+        st.caption(f"{len(shown)} of {len(data['events'])} cataloged events. The map uses USGS epicenters.")
+        if shown:
+            st.map(shown, latitude="latitude", longitude="longitude", zoom=8, height=310)
+            st.subheader("Magnitude timeline")
+            chart = alt.Chart(alt.Data(values=shown)).mark_circle(size=85, opacity=.85).encode(
+                x=alt.X("time:T", title="Time (UTC)", scale=alt.Scale(type="utc"),
+                        axis=alt.Axis(tickCount=5, labelOverlap="greedy")),
+                y=alt.Y("magnitude:Q", title="Magnitude", scale=alt.Scale(zero=False)),
+                color=alt.Color("event:N", title="Catalog grouping"),
+                tooltip=[alt.Tooltip("pacific_time:N", title="Pacific time"), "magnitude:Q", "event:N"],
+            )
+            chart_view(chart)
+            with st.expander("View event data"):
+                st.dataframe(shown, hide_index=True)
+        else:
+            st.info("No events meet the selected magnitude.")
     else:
         st.info("No USGS events appear in this snapshot.")

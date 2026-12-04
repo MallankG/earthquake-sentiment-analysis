@@ -20,6 +20,8 @@ The dashboard has eight chart views when the selected snapshot has data for them
 
 The coverage table and scored sample size accompany the charts. The map shows cataloged earthquakes. Response locations, ShakeMap and vulnerability correlations require additional data and are outside this dashboard.
 
+Use the platform selector to filter daily response counts and relevance review. Switch sentiment between counts and percentages, and use the magnitude filter to narrow both the earthquake map and timeline.
+
 To refresh, run `python3 -m backend.chart_data data/runs/<run>`. Add `--labels path/to/reviewed.jsonl` to include entries with `record_id`, `human_relevance: "relevant"` and `human_sentiment` of `positive`, `neutral` or `negative`. The published snapshot contains aggregates and public USGS event information. Keep individual labels and responses local.
 
 For preliminary sentiment on a new run:
