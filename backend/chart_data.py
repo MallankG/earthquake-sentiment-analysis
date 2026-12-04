@@ -27,12 +27,14 @@ def local_time(stamp):
 MODEL = "cardiffnlp/twitter-xlm-roberta-base-sentiment"
 MODEL_LANGUAGES = {"ar", "de", "en", "es", "fr", "hi", "it", "pt"}  # languages the model was trained on
 SCORED_SOURCES = {"bluesky", "mastodon", "nextdoor", "x"}  # YouTube stays out under its API policies
+NEWS = {"gdelt", "google_news", "rss", "news_seed", "firecrawl"}  # headlines are scored separately from posts
 
 
 def eligible(record):
-    """Retained posts, replies and comments in a language the model supports."""
-    return (record["source"] in SCORED_SOURCES and record["record_type"] in POSTS | RESPONSES
-            and record["quality"]["decision"] == "retain" and record.get("text", "").strip()
+    """Retained posts, replies, comments and news headlines in a language the model supports."""
+    social = record["source"] in SCORED_SOURCES and record["record_type"] in POSTS | RESPONSES
+    news = record["source"] in NEWS and record["record_type"] == "article"
+    return ((social or news) and record["quality"]["decision"] == "retain" and record.get("text", "").strip()
             and record.get("language") in MODEL_LANGUAGES and not record.get("duplicate_of"))
 
 
@@ -70,7 +72,7 @@ def model_labels(folder, records, model=MODEL):
 
 
 def summarize(records, manifest, labels, method="Reviewed labels"):
-    daily, hourly, sources, polarity, by_day, scored = (Counter() for _ in range(6))
+    daily, hourly, sources, polarity, by_day, scored, news, news_day = (Counter() for _ in range(8))
     events, felt = [], []
     seen = set()
     for record in records:
@@ -92,6 +94,9 @@ def summarize(records, manifest, labels, method="Reviewed labels"):
             lon, lat, _ = metadata["coordinates"]
             events.append({"time": stamp.isoformat(), "longitude": lon, "latitude": lat,
                            "magnitude": metadata["magnitude"], "event": metadata["relation"]})
+        if source in NEWS and labels.get(key) in LABELS:
+            news[labels[key]] += 1
+            news_day[day, labels[key]] += 1
         if source not in SOCIAL or not record.get("text", "").strip():
             continue
         if record["quality"].get("reason") == "storm_only":
@@ -125,6 +130,9 @@ def summarize(records, manifest, labels, method="Reviewed labels"):
         "sentiment": [{"label": label, "responses": n} for label, n in sorted(polarity.items())],
         "sentiment_daily": [{"day": day, "label": label, "responses": n}
                             for (day, label), n in sorted(by_day.items())],
+        "news_sentiment": [{"label": label, "responses": n} for label, n in sorted(news.items())],
+        "news_sentiment_daily": [{"day": day, "label": label, "responses": n}
+                                 for (day, label), n in sorted(news_day.items())],
         "sentiment_method": method,
         "sentiment_n": sum(polarity.values()),
         "scoring_coverage": [{"source": source, "status": status, "responses": count}
@@ -134,6 +142,21 @@ def summarize(records, manifest, labels, method="Reviewed labels"):
         "events": events,
         "felt_zip": sorted(felt, key=lambda r: r["zip"]),
     }
+
+
+def baseline(records, manifest, labels):
+    """Sentiment and volume for the day before the earthquake, split into social posts and news."""
+    counts, tally = Counter(), Counter()
+    for record in records:
+        if record.get("duplicate_of"):
+            continue
+        group = "news" if record["source"] in NEWS else "social"
+        counts[group] += 1
+        if labels.get(record["record_id"]) in LABELS:
+            tally[group, labels[record["record_id"]]] += 1
+    return {"window": {k: manifest[k] for k in ("start_inclusive", "end_exclusive")},
+            "counts": [{"group": g, "records": n} for g, n in sorted(counts.items())],
+            "sentiment": [{"group": g, "label": label, "responses": n} for (g, label), n in sorted(tally.items())]}
 
 
 def main():

@@ -92,6 +92,22 @@ def sentiment_color():
     return alt.Color("label:N", title="Sentiment", scale=alt.Scale(domain=SENTIMENT, range=SENTIMENT_COLORS))
 
 
+def versus_baseline(group, daily):
+    """Each day's sentiment shares next to the day before the earthquake."""
+    before = [{"period": "Day before", "label": r["label"], "responses": r["responses"]}
+              for r in data.get("baseline", {}).get("sentiment", []) if r["group"] == group]
+    after = [{"period": datetime.fromisoformat(r["day"]).strftime("%b %d"), "label": r["label"],
+              "responses": r["responses"]} for r in daily]
+    rows = period_shares(before + after, "period")
+    order = list(dict.fromkeys(r["period"] for r in rows))
+    bars(rows, alt.X("share:Q", title="Share of scored items", axis=alt.Axis(format=".0%")),
+         alt.Y("period:N", sort=order, title=None),
+         ["period:N", "label:N", "responses:Q", alt.Tooltip("share:Q", format=".0%")],
+         sentiment_color(), height=40 + 26 * len(order))
+    if not before:
+        st.caption("No baseline scores yet. Run python -m backend.baseline, then refresh.")
+
+
 def day_axis():
     return alt.X("day:T", title="Pacific date", scale=alt.Scale(type="utc", padding=18),
                  axis=alt.Axis(format="%b %d", labelOverlap="greedy", tickCount=6))
@@ -179,8 +195,22 @@ with sentiment:
               alt.Tooltip("share:Q", format=".0%")], sentiment_color(), size=17)
         if percent:
             st.caption("Each day uses its own scored total. Hover over a bar to see the count.")
+        st.subheader("Compared with the day before")
+        versus_baseline("social", data["sentiment_daily"])
+        st.caption("The day before (Nov 27, 9 AM to Nov 28, 9 AM PST) uses general Los Angeles posts, since "
+                   "almost nobody posts about an earthquake before it happens.")
     else:
         st.info("No sentiment scores are available for this snapshot.")
+    if data.get("news_sentiment"):
+        st.subheader("News headline sentiment")
+        news_total = sum(r["responses"] for r in data["news_sentiment"])
+        st.caption(f"{news_total:,} scored headlines from GDELT, Google News and publisher feeds. The model was "
+                   "trained on social posts, so treat headline scores as a rough signal.")
+        bars(period_shares(data["news_sentiment"], "overall"),
+             alt.X("share:Q", title="Share of scored headlines", axis=alt.Axis(format=".0%")),
+             alt.Y("label:N", sort=SENTIMENT, title=None),
+             ["label:N", "responses:Q", alt.Tooltip("share:Q", format=".0%")], sentiment_color(), height=160)
+        versus_baseline("news", data.get("news_sentiment_daily", []))
     if data.get("scoring_coverage"):
         st.subheader("Scored and unscored responses")
         bars(series(data["scoring_coverage"]), alt.X("responses:Q", title="Response candidates"),

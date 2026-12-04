@@ -15,6 +15,7 @@ ROOT = collect.ROOT
 RUNS = ROOT / "data" / "runs"
 LATEST = ROOT / "data" / "latest"
 DASHBOARD = ROOT / "frontend" / "chart_data.json"
+BASELINE = ROOT / "data" / "baseline"
 
 
 def newest_folders(runs):
@@ -66,6 +67,14 @@ def refresh(out=LATEST, dashboard=DASHBOARD, sentiment=True):
         except ImportError:
             print("Sentiment skipped: install backend/requirements-sentiment.txt to score replies.", flush=True)
     data = chart_data.summarize(records, manifest, labels, method)
+    if (BASELINE / "records.jsonl").exists():
+        rows = chart_data.read_rows(BASELINE / "records.jsonl")
+        try:
+            known = chart_data.model_labels(BASELINE, rows, chart_data.MODEL) if sentiment else {}
+        except ImportError:
+            known = {}
+        data["baseline"] = chart_data.baseline(rows, json.loads((BASELINE / "manifest.json").read_text()), known)
+        shutil.copytree(BASELINE, out / "baseline", dirs_exist_ok=True)  # one folder holds everything to share
     dashboard.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"Dashboard refreshed: {len(records)} records, {data['sentiment_n']} scored → {dashboard.relative_to(ROOT)}",
           flush=True)

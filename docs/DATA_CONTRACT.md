@@ -10,10 +10,11 @@ The collector writes UTF-8 JSON Lines (`.jsonl`), with one record per line and s
 | `data/runs/<run>/manifest.json` | Window, unique record and candidate totals, source status, counts and notes |
 | `data/runs/<run>/sources/<source>/` | That source's records, responses and manifest |
 | `data/runs/<run>/sentiment.jsonl` | Per-record model sentiment label, confidence and model name, written by `chart_data --model` |
+| `data/baseline/` | Baseline day records (general LA posts and news from November 27–28), one file per source under `sources/`, combined in `records.jsonl`, with `sentiment.jsonl` once scored. Records carry `"period": "baseline"` and a `baseline` quality decision |
 | `data/latest/` | Same layout as a run, built after every run from each source's most recently written folder. `manifest.json` lists the run each source came from. `sentiment.jsonl` keeps model scores so later refreshes only score new replies. Upload this folder to the shared Drive folder by hand |
 | `data/checkpoints.sqlite` | Bluesky and GDELT saved records, the time each has covered, and the searches used |
 | `data/x-spend.sqlite` | Local X spending reservations, saved pages and resume checkpoint |
-| `frontend/chart_data.json` | Dashboard snapshot with counts, source status, sentiment aggregates and official USGS event coordinates, DYFI intensity per ZIP (`felt_zip`) and the build time (`generated_at`) |
+| `frontend/chart_data.json` | Dashboard snapshot with counts, source status, sentiment aggregates and official USGS event coordinates, DYFI intensity per ZIP (`felt_zip`), news headline sentiment (`news_sentiment`, `news_sentiment_daily`), baseline day counts and sentiment (`baseline`) and the build time (`generated_at`) |
 
 ## Record fields
 

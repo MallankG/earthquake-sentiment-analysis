@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import Mock
 
-from backend.chart_data import score, summarize
+from backend.chart_data import baseline, score, summarize
 
 
 class ChartDataTests(unittest.TestCase):
@@ -13,12 +13,13 @@ class ChartDataTests(unittest.TestCase):
         skipped = [{**row, "record_id": "zh", "language": "zh"}, {**row, "record_id": "none", "language": None},
                    {**row, "record_id": "rev", "quality": {"decision": "review"}},
                    {**row, "record_id": "yt", "source": "youtube"},
-                   {**row, "record_id": "news", "source": "gdelt", "record_type": "article"},
+                   {**row, "record_id": "video", "source": "youtube", "record_type": "video"},
                    {**row, "record_id": "dup", "duplicate_of": "a"}]
         post = {**row, "record_id": "post", "record_type": "post", "text": "Temblor fuerte."}
-        self.assertEqual(score([row, post, *skipped], model), {"a": {"label": "negative", "confidence": 0.9123},
-                                                              "post": {"label": "negative", "confidence": 0.9123}})
-        model.assert_called_once_with(["Me asustó.", "Temblor fuerte."])
+        news = {**row, "record_id": "news", "source": "gdelt", "record_type": "article", "text": "Sismo en LA."}
+        scored = {"label": "negative", "confidence": 0.9123}
+        self.assertEqual(score([row, post, news, *skipped], model), {"a": scored, "post": scored, "news": scored})
+        model.assert_called_once_with(["Me asustó.", "Temblor fuerte.", "Sismo en LA."])
 
     def test_felt_zip_rows_export_without_entering_event_list(self):
         felt = {"source": "usgs", "record_type": "felt_report_zip", "record_id": "usgs:dyfi-zip:90266",
@@ -46,3 +47,13 @@ class ChartDataTests(unittest.TestCase):
                                          {"day": "2026-11-28", "source": "bluesky", "kind": "reply", "responses": 1}])
         self.assertEqual(data["sentiment"], [{"label": "negative", "responses": 1}])
         self.assertNotIn("private", json.dumps(data))
+
+
+    def test_baseline_splits_news_from_social_and_skips_duplicates(self):
+        rows = [{"source": "bluesky", "record_id": "b"}, {"source": "gdelt", "record_id": "g"},
+                {"source": "x", "record_id": "d", "duplicate_of": "b"}]
+        manifest = {"start_inclusive": "2026-11-27T17:00:00Z", "end_exclusive": "2026-11-28T17:00:00Z"}
+        data = baseline(rows, manifest, {"b": "positive", "g": "negative", "d": "negative"})
+        self.assertEqual(data["counts"], [{"group": "news", "records": 1}, {"group": "social", "records": 1}])
+        self.assertEqual(data["sentiment"], [{"group": "news", "label": "negative", "responses": 1},
+                                             {"group": "social", "label": "positive", "responses": 1}])

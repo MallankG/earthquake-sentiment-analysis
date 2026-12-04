@@ -79,12 +79,24 @@ Copy `.env.example` to `.env` if you need optional credentials, or edit the exis
 - Event: USGS `ci41581136`, M5.0, 5 km southwest of Manhattan Beach, California.
 - Event origin: 2026-11-28 09:30:29 PST / 2026-11-28 17:30:29 UTC.
 - Collection start: 2026-11-28 09:00:00 PST / 2026-11-28 17:00:00 UTC.
-- Collection end: the cutoff chosen before collection starts, recorded in the run report.
+- Collection end: 7 days after the mainshock, 2026-12-05 09:30 PST / 17:30 UTC. Earlier runs stop at the time they start.
+- Baseline: the 24 hours before the collection start (2026-11-27 17:00 UTC to 2026-11-28 17:00 UTC), with general Los Angeles searches and no quake terms. See [Baseline day](#baseline-day).
 - Topic: the mainshock, felt shaking, aftershocks, damage, alerts, response, recovery, and public reactions.
 - Explicit exclusion: storms, flooding, rain, and weather-only discussion. Mixed posts are retained only when they also contain direct earthquake evidence.
 - Data: public, policy-compliant content and engagement snapshots only. No private messages, bypassed access controls, or unofficial scraping that violates platform terms.
 
 "All posts" means all records returned by the approved source APIs that match the documented query, time window, pagination rules, and budget. It cannot mean every post on the internet.
+
+## Baseline day
+
+To compare the earthquake week with a normal day, `python3 -m backend.baseline` collects general Los Angeles posts and news from the day before:
+
+- Bluesky: posts naming Los Angeles, Manhattan Beach, Hermosa Beach, Redondo Beach, El Segundo, the South Bay, Torrance or LAX, plus their reply threads.
+- X: posts geotagged inside Los Angeles (place or map box), with no keyword filter. A place-name search would have cost about $46 for the day.
+- Mastodon: the #losangeles, #socal, #lacounty, #southbay and #longbeach hashtags.
+- GDELT and Google News: articles naming the same places.
+
+Every baseline record is kept (no quake-relevance filter) and marked `"period": "baseline"`. Results go to `data/baseline/`. Each source is saved once, so a rerun only collects sources not yet saved (name one with `--source` to collect it again). The dashboard scores the baseline with the same model and shows each quake day's sentiment next to the day before, separately for social posts and for news headlines.
 
 ## View the charts
 

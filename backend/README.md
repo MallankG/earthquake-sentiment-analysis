@@ -67,6 +67,8 @@ X records include media attachment IDs. Expand URLs only after confirming the ma
 
 ## After each run: dashboard
 
+News headlines (GDELT, Google News, publisher feeds and selected stories) are scored with the same sentiment model and shown separately from social posts. If `data/baseline/` exists (see the root README's "Baseline day"), its records are scored too and copied into `data/latest/baseline/`, so `data/latest/` is the one folder to share.
+
 When a run finishes, [publish.py](publish.py) takes each source's most recently written folder across `data/runs/` and combines them into `data/latest/`. It then scores new replies with the sentiment model (if installed; earlier scores are reused from `data/latest/sentiment.jsonl`) and rewrites `frontend/chart_data.json`. Run `python3 -m backend.publish` to do the same without collecting.
 
 - `--publish` commits only `frontend/chart_data.json` and pushes it to `main`. Streamlit Cloud redeploys within a minute or two.
