@@ -40,6 +40,26 @@ data/runs/la-quake-…/
 
 Each configured source gets its own folder, even when it returns zero records. Use the combined `responses.jsonl` for the review queue. The news and USGS records help verify claims and explain the event timeline.
 
+## Sources and data collected
+
+Counts are from the run finished December 4, 2026, covering November 28, 2026 9:00 AM PST (17:00 UTC) to December 4, 2026 07:32 UTC. "Replies" are the comments and replies that go to sentiment review. They are already included in "Records". Each later run adds to these numbers.
+
+| Source | What it provides | Records | Replies | Status |
+| --- | --- | ---: | ---: | --- |
+| Bluesky | Public posts from 23 English and Spanish quake searches, plus the replies under matching posts | 19,209 | 4,032 | Limited: some hours hit the page cap |
+| X | Posts matching quake terms with LA place names or an LA location, plus replies, from the full archive | 14,399 | 2,035 | Complete |
+| YouTube | Quake videos that mention LA places, with their comments and replies | 24,383 | 24,165 | Limited: search page cap reached |
+| Mastodon | Public posts under nine quake and LA hashtags on five servers | 2,441 | 281 | Complete |
+| Google News | Headlines and links from 15 English and 4 Spanish searches, one day at a time | 2,031 | — | Limited: 100 results per search per day on the busiest days |
+| GDELT | Worldwide news articles matching quake terms and LA place names | 325 | — | Partial: covered to November 28, 23:00 UTC before rate limits; resumes next run |
+| Publisher feeds | Latest items from LA Times, KTLA, ABC7, LAist and CBS LA | 135 | — | Complete (feeds hold only recent items) |
+| USGS | Official earthquake catalog (times, magnitudes, locations) and "Did You Feel It?" intensity by ZIP code | 482 | — | Complete |
+| Selected stories | Hand-picked news articles about the event | 3 | — | Complete |
+| Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Waiting for API approval |
+| **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **63,408** | **30,513** | |
+
+The 2,134 replies in the dashboard's sentiment charts are the Bluesky, Mastodon and X replies in supported languages that passed the relevance checks. YouTube comments are collected but not scored.
+
 ## Access and cost
 
 | Source | What you need |
