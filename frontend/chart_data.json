@@ -61,7 +61,7 @@
     {
       "source": "bluesky",
       "decision": "exclude",
-      "responses": 4
+      "responses": 3
     },
     {
       "source": "bluesky",
@@ -74,8 +74,71 @@
       "responses": 30
     }
   ],
-  "sentiment": [],
-  "sentiment_daily": [],
+  "sentiment": [
+    {
+      "label": "negative",
+      "responses": 3
+    },
+    {
+      "label": "neutral",
+      "responses": 6
+    },
+    {
+      "label": "positive",
+      "responses": 2
+    }
+  ],
+  "sentiment_daily": [
+    {
+      "day": "2026-11-28",
+      "label": "neutral",
+      "responses": 3
+    },
+    {
+      "day": "2026-12-01",
+      "label": "negative",
+      "responses": 1
+    },
+    {
+      "day": "2026-12-01",
+      "label": "positive",
+      "responses": 1
+    },
+    {
+      "day": "2026-12-02",
+      "label": "negative",
+      "responses": 2
+    },
+    {
+      "day": "2026-12-02",
+      "label": "neutral",
+      "responses": 1
+    },
+    {
+      "day": "2026-12-03",
+      "label": "neutral",
+      "responses": 2
+    },
+    {
+      "day": "2026-12-03",
+      "label": "positive",
+      "responses": 1
+    }
+  ],
+  "sentiment_method": "VADER English baseline",
+  "sentiment_n": 11,
+  "scoring_coverage": [
+    {
+      "source": "bluesky",
+      "status": "Scored",
+      "responses": 11
+    },
+    {
+      "source": "bluesky",
+      "status": "Unscored",
+      "responses": 31
+    }
+  ],
   "events": [
     {
       "time": "2026-11-28T09:30:29.730000-08:00",

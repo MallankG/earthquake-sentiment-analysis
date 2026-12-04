@@ -50,12 +50,12 @@ def classify(record):
     reason = "ambiguous"
     if record["source"] == "usgs":
         decision, reason = "retain", "official_catalog"
+    elif weather and not earthquake and not direct_link:
+        decision, reason = "exclude", "storm_only"
     elif record["source"] == "news_seed":
         decision, reason = "retain", "curated_event_article"
     elif direct_link or (earthquake and location):
         decision, reason = "retain", "event_link" if direct_link else "quake_and_location"
-    elif weather and not earthquake:
-        decision, reason = "exclude", "storm_only"
     elif not earthquake and not record["context"]:
         decision, reason = "exclude", "no_quake_evidence"
     elif record["context"]:

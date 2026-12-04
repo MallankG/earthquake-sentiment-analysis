@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 
-from . import quality, sources
+from . import quality, sources, x_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
 START = "2026-11-28T17:00:00Z"
@@ -48,6 +48,10 @@ def collect_source(name, collect, args, start, end):
                 counts["outside_window"] += 1
                 continue
             record["text"] = quality.normalize(record["text"], name == "mastodon")
+            record["quality"] = quality.classify(record)
+            if record["quality"]["reason"] == "storm_only":
+                counts["storm_only_discarded"] += 1
+                continue
             key = record["record_id"]
             query = record.pop("query")
             if key in records:
@@ -60,9 +64,8 @@ def collect_source(name, collect, args, start, end):
                     existing["quality"] = quality.classify(existing)
                 continue
             record["queries"] = [query]
-            record["quality"] = quality.classify(record)
             records[key] = record
-        if counts["invalid_record"] or (notes and not args.x_count):
+        if counts["invalid_record"] or (any(isinstance(note, str) for note in notes) and not args.x_count):
             status = "limited"
     except Exception as error:
         # Exception messages may contain credentials in request URLs.
@@ -85,14 +88,19 @@ def run(args, start, end, directory):
     selected = {**FREE, **{k: fn for k, (setting, fn) in OPTIONAL.items() if sources.configured(setting)}}
     if args.source:
         selected = {k: selected[k] for k in args.source}
-    if args.x_only or args.x_count:
+    demo = getattr(args, "x_demo", False)
+    if args.x_only or args.x_count or demo:
         selected = {}
-    if args.include_x or args.x_only or args.x_count:
+    if args.include_x or args.x_only or args.x_count or demo:
         ledger = ROOT / "data" / "x-spend.sqlite"
         ledger.parent.mkdir(exist_ok=True)
         archive = date(start) <= date(sources.now()) - timedelta(days=7)
         def collect_x(start, end, cap, notes):
-            return sources.x_posts(start, end, cap, notes, ledger, archive, args.x_count)
+            if args.x_count:
+                return sources.x_posts(start, end, cap, notes, ledger, archive, counts=True)
+            if demo:
+                return sources.x_posts(start, end, 1, notes, ledger, archive=True, page_size=10)
+            return x_checkpoint.collect(start, end, cap, notes, ledger)
         selected["x"] = collect_x
     results, coverage = {}, {}
     bounds = {"start_inclusive": start, "end_exclusive": end}
@@ -138,39 +146,53 @@ def main():
             if sep and not key.startswith("#") and value.strip():
                 os.environ.setdefault(key.strip(), value.strip())
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start", default=os.getenv("COLLECTION_START_UTC", START))
-    parser.add_argument("--end", default=os.getenv("COLLECTION_END_UTC"))
+    parser.add_argument("--start")
+    parser.add_argument("--end")
     parser.add_argument("--max-pages", type=int, default=12)
     parser.add_argument("--source", action="append", choices=[*FREE, *OPTIONAL])
     flags = parser.add_mutually_exclusive_group()
     flags.add_argument("--include-x", action="store_true")
     flags.add_argument("--x-only", action="store_true")
     flags.add_argument("--x-count", action="store_true")
+    flags.add_argument("--x-demo", action="store_true", help="Try one archive page of 10 posts without updating the checkpoint")
+    flags.add_argument("--x-status", action="store_true", help="Show saved X progress without calling the API")
     parser.add_argument("--evaluate", type=Path, help="Score a completed audit JSONL file")
     args = parser.parse_args()
+    ledger = ROOT / "data" / "x-spend.sqlite"
+    if args.x_status:
+        saved = x_checkpoint.progress(ledger)
+        print(json.dumps(x_checkpoint.report(saved), indent=2) if saved else "No saved X collection yet.")
+        return 0
     if args.evaluate:
         with args.evaluate.open(encoding="utf-8") as handle:
             print(json.dumps(quality.evaluate(json.loads(line) for line in handle if line.strip()), indent=2))
         return 0
     if args.max_pages < 1:
         parser.error("--max-pages must be positive")
-    if any((args.x_only, args.x_count, args.include_x)) and not os.getenv("X_BEARER_TOKEN"):
+    if any((args.x_only, args.x_count, args.include_x, args.x_demo)) and not os.getenv("X_BEARER_TOKEN"):
         parser.error("X_BEARER_TOKEN is required to enable X")
     for name in args.source or ():
         if name in OPTIONAL and not sources.configured(OPTIONAL[name][0]):
             parser.error(f"{OPTIONAL[name][0]} is required for {name}")
     try:
-        start, end = sources.iso(args.start), sources.iso(args.end) if args.end else sources.now()
+        saved = x_checkpoint.progress(ledger) if args.x_only or args.include_x else None
+        first = args.start or (saved["start_utc"] if saved else os.getenv("COLLECTION_START_UTC", START))
+        last = args.end or (saved["end_utc"] if saved else os.getenv("COLLECTION_END_UTC") or sources.now())
+        start, end = sources.iso(first), sources.iso(last)
         if not date(START) <= date(start) < date(end) <= date(sources.now()):
             raise ValueError
     except (ValueError, TypeError):
         parser.error("use a valid UTC time window starting Nov 28 09:00 PST or later and ending by now")
-    if args.include_x or args.x_only or args.x_count:
+    if args.include_x or args.x_only or args.x_count or args.x_demo:
         # X timestamps accept whole seconds. Use a small buffer for recent-search ingestion.
         end = sources.iso(min(date(end), date(sources.now()) - timedelta(seconds=30))
                           .replace(microsecond=0).isoformat())
         if date(end) <= date(start) or date(start).microsecond:
             parser.error("X needs a whole-second start and a window ending at least 30 seconds behind now")
+        if saved and (start != saved["start_utc"] or (end != saved["end_utc"] and not (
+            x_checkpoint.report(saved)["complete"] and end > saved["end_utc"]
+        ))):
+            parser.error("Resume the saved X window first. Use --end to extend it after it is complete.")
     base = ROOT / "data" / "runs"
     base.mkdir(parents=True, exist_ok=True)
     directory = Path(tempfile.mkdtemp(prefix="la-quake-", dir=base))

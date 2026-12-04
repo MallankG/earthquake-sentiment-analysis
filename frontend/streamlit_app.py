@@ -47,14 +47,23 @@ with activity:
         st.dataframe(data["coverage"], hide_index=True)
 
 with sentiment:
-    st.header("Sentiment in reviewed responses")
+    st.header("Sentiment in earthquake responses")
     if data["sentiment"]:
-        plot(data["sentiment"], alt.X("label:N", title="Sentiment"), alt.Y("responses:Q", title="Reviewed responses"))
+        method = data.get("sentiment_method", "Reviewed labels")
+        n = data.get("sentiment_n", sum(row["responses"] for row in data["sentiment"]))
+        st.caption(f"{method} · {n} scored responses")
+        if method.startswith("VADER"):
+            st.info("Preliminary automated scores for English responses that passed relevance rules. The sample is small and has not been validated against human labels.")
+        plot(data["sentiment"], alt.X("label:N", title="Sentiment"), alt.Y("responses:Q", title="Scored responses"))
         st.subheader("Sentiment over time")
         plot(data["sentiment_daily"], alt.X("day:O", title="Pacific date"),
-             alt.Y("responses:Q", title="Reviewed responses"), color=alt.Color("label:N", title="Sentiment"), line=True)
+             alt.Y("responses:Q", title="Scored responses"), color=alt.Color("label:N", title="Sentiment"))
     else:
         st.info("Sentiment charts appear when reviewed labels are included in the next snapshot.")
+    if data.get("scoring_coverage"):
+        st.subheader("Which responses were scored?")
+        plot(data["scoring_coverage"], alt.X("source:N", title="Source"),
+             alt.Y("responses:Q", title="Response candidates"), color=alt.Color("status:N", title="Scoring status"))
 
 with earthquake:
     st.header("USGS earthquake locations")

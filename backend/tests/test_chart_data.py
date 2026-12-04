@@ -1,10 +1,22 @@
 import json
 import unittest
+from unittest.mock import Mock
 
-from backend.chart_data import summarize
+from backend.chart_data import baseline_label, summarize
 
 
 class ChartDataTests(unittest.TestCase):
+    def test_baseline_scores_only_eligible_english_responses(self):
+        scorer = Mock()
+        scorer.polarity_scores.return_value = {"compound": -0.05}
+        row = {"source": "bluesky", "text": "It scared me.",
+               "quality": {"decision": "retain"}, "metadata": {"languages": ["en-US"]}}
+        self.assertEqual(baseline_label(row, scorer), "negative")
+        self.assertIsNone(baseline_label({**row, "metadata": {"languages": ["fr"]}}, scorer))
+        self.assertIsNone(baseline_label({**row, "quality": {"decision": "review"}}, scorer))
+        self.assertIsNone(baseline_label({**row, "source": "youtube"}, scorer))
+        scorer.polarity_scores.assert_called_once_with(row["text"])
+
     def test_export_contains_only_accepted_aggregates(self):
         row = {"source": "bluesky", "record_type": "reply", "record_id": "private-post-id",
                "created_at_utc": "2026-11-29T01:30:29Z", "text": "private response text",

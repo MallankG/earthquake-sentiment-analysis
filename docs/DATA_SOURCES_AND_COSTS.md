@@ -2,12 +2,12 @@
 
 ## 1. Source priority
 
-The implemented collector is free-first. The current X pilot defaults to $50. The $450 scenario below describes the original planning comparison. See the backend guide for current flags and limits.
+The collector starts with free sources. X is optional. See the [collector guide](../backend/README.md#x-pilot) for the $100 starting budget and resume commands.
 
 | Priority | Source | In-scope data | Access and caveat | Expected direct cost |
 | --- | --- | --- | --- | --- |
 | P0 | USGS | Mainshock, aftershocks, ShakeMap, DYFI, PGA/PGV/MMI products | Public authoritative APIs/products | $0 |
-| P0 | X | Posts, replies, quotes, repost references, metrics, media metadata/URLs | Official API only; recent search is seven days, then full archive | Up to $450 planned; $500 absolute |
+| P0 | X | Matching posts, replies, quotes, metrics and optional media references | Full-archive search in resumable one-hour windows | $100 suggested starting cap |
 | P0 | Bluesky | Posts, replies, repost/like counts, embeds | Public API/search or Jetstream as permitted; no claim of global completeness | $0 |
 | P1 | Reddit | Submissions, comments, scores, subreddit and timestamps | [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) via BigQuery. The project has no integration yet. | Free for approved noncommercial academic research |
 | P1 | YouTube | Video/channel metadata, comments, reply threads, metrics | Official Data API quota and storage/derived-metric policy review | $0 at default quota |
@@ -67,31 +67,11 @@ Do not discard a record merely because it contains a storm term. Apply this deci
 
 Reposts are collected through referenced-post relationships or a separate measured sample so original discourse and amplification are not conflated.
 
-## 4. X budget under $500
+## 4. X budget and checkpoint
 
-As of December 3, 2026, official X pricing lists post reads at `$0.005` per returned post resource and supports account spending limits. Therefore:
+At [X's listed pricing](https://docs.x.com/x-api/getting-started/pricing), $100 covers up to 20,000 post reads before count requests and other costs. Set the same total limit in `.env` and the X Developer Console. Leave auto-recharge off. Run the count first to estimate query matches.
 
-| Item | Reads | Cost |
-| --- | ---: | ---: |
-| Absolute theoretical maximum | 100,000 | $500 |
-| Planned operational cap | 90,000 | $450 |
-| Contingency reserve | 10,000 equivalent | $50 |
-
-Free promotional credits, if available, are not included in the budget because eligibility can change.
-
-The paper's 969,878-post dataset would cost about `$4,849.39` at the current per-read rate, before any other billable resources, so reproducing that volume on X is outside the stated budget.
-
-### X collection sequence
-
-1. Set the X billing-cycle spending limit to `$500`.
-2. Set the collector application stop at `$450`, checked before every page.
-3. Use count endpoints and small pilot pages to estimate query-family volume.
-4. Allocate reads after the pilot. Initial allocation: 55% broad English, 15% Spanish/multilingual, 15% authority/news replies, 10% major-aftershock windows, 5% audit reserve.
-5. Deduplicate query overlap by post ID and exploit X's documented same-day resource deduplication without depending on it as a hard guarantee.
-6. Stop on budget, incomplete usage telemetry, unexpected endpoint pricing, or auth-scope mismatch.
-7. Write actual charged usage and returned post counts to the manifest.
-
-If the full eligible corpus is under 90,000 posts, collect it. If it is larger, use deterministic stratified sampling by 10-minute time bin, query family, language, and engagement band, and clearly label the result as a sample.
+The collector saves its original cutoff, the last fully covered time and the in-progress page. Use `--x-status` to see whether the window is complete. Check billed usage in the X console and raise the total budget only when more reads are needed.
 
 ## 5. Reactions and media
 

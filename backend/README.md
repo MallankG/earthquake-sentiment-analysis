@@ -23,17 +23,32 @@ Use `.env.example` as the template for a local `.env`. YouTube needs an API key 
 | USGS | `usgs` | Official earthquake times, magnitudes and hazard references |
 | GDELT / feeds / selected stories | `gdelt`, `rss`, `news_seeds` | News headlines and links |
 
+## Overnight collection
+
+Run `python3 -m backend.collect --max-pages 30` for the free and configured sources. Leave `COLLECTION_END_UTC` blank to use the time the command starts. Run it again in the morning for a newer cutoff. The tool writes a new run each time. Raising the page limit will not change what a platform permits or make a finished run keep polling.
+
+If X is configured and funded, run `python3 -m backend.collect --include-x --max-pages 300` for a combined snapshot or use `--x-only` for X alone. Only one X collection should run at a time. Check `manifest.json` and `python3 -m backend.collect --x-status` before scoring. When X reports `complete: true`, a later cutoff can be appended using `--end "$(date -u +%Y-%m-%dT%H:%M:%SZ)"`. If the earlier window is incomplete, run without `--end` to finish it before extending.
+
+Requests are paced per host, including four seconds between X requests and six between GDELT requests within a run. Transient failures, including HTTP 429, can get up to three retries with increasing delays. The collector honors rate-reset and Retry-After headers and stops if the requested wait exceeds 15 minutes. Authentication failures and quota denials stop the affected requests. The X budget reserves money separately for each retry. YouTube has a 500-request safety cap per run. These safeguards help respect limits. Providers can still deny or throttle access.
+
 ## X pilot
 
-Add an X Bearer Token to your local `.env`. In the X Developer Console, manually fund the project, disable auto-recharge and set a $50 spending limit. The local collector reserves up to $50 across runs in `data/x-spend.sqlite`. Preserve the ledger and use the console limit to cover multiple checkouts or shared account use.
+Add an X Bearer Token to your local `.env` and set `X_SPEND_CAP_USD=100` for the proposed $100 budget. In the X Developer Console, manually fund the project, disable auto-recharge and set the same spending limit. Preserve the local ledger in `data/x-spend.sqlite` and use the console limit to cover multiple checkouts or shared account use.
 
 ```sh
 python3 -m backend.collect --x-count
-python3 -m backend.collect --x-only --max-pages 100
-python3 -m backend.collect --include-x --max-pages 100
+python3 -m backend.collect --x-demo --end 2026-11-28T20:00:00Z
+python3 -m backend.collect --x-only --max-pages 300
+python3 -m backend.collect --x-status
 ```
 
-The count call is metered. At [$0.005 per post read](https://docs.x.com/x-api/getting-started/pricing), $50 is a theoretical 10,000 posts before counts or other costs. Search covers accessible posts that match the query, and the default query omits reposts. Recent search is limited to seven days. The collector selects full archive for older windows when the app has access. If counts exceed the budget, split the window and allocate reads to the mainshock, aftershocks and later periods before collecting. Alternatives include an institutionally licensed archive or X's written permission, subject to coverage and reuse rights.
+The demo requests one page of up to 10 posts. It reserves $0.05 in the local spending ledger with media expansions off and leaves the main checkpoint untouched. A retry may reserve another request.
+
+The post collector uses full-archive search with one-hour windows, starting from the oldest hour. X returns newest-first within each hour. The collector saves each page and its continuation token together. `--x-status` shows how far the query has been fully covered, the latest saved post time, and whether the current hour has more pages. The same information appears in the X run report.
+
+After a top-up, update `X_SPEND_CAP_USD` in `.env` to your new **total** limit and raise the limit in the X console. Run the same `--x-only` command again, leaving off `--start` and `--end`. The original cutoff stays fixed, and the output includes all saved X posts for that window. Keep `data/x-spend.sqlite` and the same query and media settings. If X rejects a saved token, the collector keeps its checkpoint and reports the failure for review.
+
+The count call is metered. At [$0.005 per post read](https://docs.x.com/x-api/getting-started/pricing), $100 is a theoretical 20,000 posts before counts or other costs. Search covers accessible posts that match the query, and the default query omits reposts. The count command uses recent counts for windows within seven days and archive counts for older windows.
 
 X records include media attachment IDs. Expand URLs only after confirming the maximum extra billable cost per 100-post page and setting `X_MEDIA_PAGE_RESERVE_MILLIDOLLARS` accordingly. A zero value keeps expansions off.
 
@@ -48,7 +63,9 @@ The enabled sources run in parallel with the same cutoff. Each source writes `re
 - `audit.jsonl` contains a deterministic, stratified review sample. Label `human_relevance` as `relevant`, `irrelevant`, or `storm_only`. Run `python3 -m backend.collect --evaluate path/to/labeled.jsonl` for weighted precision, recall and storm contamination. The study targets at least 95% relevance precision on human-labeled data.
 - `manifest.json` records retrieval counts, filtering counts, failures and the data cutoff. A partial source can still contribute usable records. A failed request gives no evidence of zero activity.
 
-Use retained records as candidates and inspect the review queue for implicit felt reports. The claim flag is a review aid. Record an evidence URL and the human verdict for claims checked against official bulletins or independent reporting. The analysis plan follows the paper's RoBERTa benchmark and joins reactions to USGS products.
+Storm-only matches are discarded before export. The collection report keeps a count of discarded matches, and the review sample can still flag any storm-only false positives the filter missed.
+
+Use retained records as candidates and inspect the review queue for implicit felt reports. For impact claims, record the source and review verdict after checking official bulletins or independent reporting. The dashboard supports human-reviewed labels and an optional VADER English baseline. USGS events provide a separate context view. RoBERTa and geographic sentiment joins are outside the current dashboard.
 
 ## Public-response sources and analysis order
 

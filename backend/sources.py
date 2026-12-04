@@ -5,11 +5,15 @@ import hashlib
 import json
 import os
 import re
+import random
 import sqlite3
+import sys
 import time
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.error import HTTPError
+from threading import Lock
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
@@ -20,6 +24,10 @@ UTC = timezone.utc
 EVENT = "ci41581136"
 QUERIES = ('earthquake "Manhattan Beach"', 'earthquake "Los Angeles"',
            'aftershock "South Bay"', 'sismo "Los Ángeles"', 'ShakeAlert "Los Angeles"')
+PACE = {"api.x.com": 4, "api.gdeltproject.org": 6}
+NEXT_REQUEST = {}
+PACE_LOCK = Lock()
+MAX_RETRY_WAIT = 900
 
 
 def iso(value):
@@ -38,14 +46,71 @@ def now():
     return iso(datetime.now(UTC).timestamp())
 
 
-def fetch(url, params=None, headers=None, form=None, xml=False):
-    if urlsplit(url).scheme != "https":
+def delay_hint(headers):
+    delays = []
+    retry = headers.get("Retry-After")
+    if retry:
+        try:
+            delays.append(float(retry))
+        except ValueError:
+            try:
+                delays.append(parsedate_to_datetime(retry).timestamp() - time.time())
+            except (ValueError, TypeError, OverflowError):
+                pass
+    for key in ("x-rate-limit-reset", "ratelimit-reset"):
+        reset = headers.get(key)
+        if reset:
+            try:
+                value = float(reset)
+            except ValueError:
+                try:
+                    value = parsedate_to_datetime(reset).timestamp()
+                except (ValueError, TypeError, OverflowError):
+                    continue
+            delays.append(value - time.time() if value > 1_000_000_000 else value)
+    return max(0, *delays) if delays else 0
+
+
+def pace(host):
+    with PACE_LOCK:
+        start = max(time.monotonic(), NEXT_REQUEST.get(host, 0))
+        NEXT_REQUEST[host] = start + PACE.get(host, 1)
+    time.sleep(max(0, start - time.monotonic()))
+
+
+def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=None):
+    target = urlsplit(url)
+    if target.scheme != "https":
         raise ValueError("HTTPS source URL required")
     req = Request(url + ("?" + urlencode(params) if params else ""),
                   data=urlencode(form).encode() if form else None,
                   headers={"User-Agent": "MuinEarthquakeResearch/0.1", **(headers or {})})
-    with urlopen(req, timeout=20) as response:
-        payload = response.read(8_000_001)
+    for attempt in range(1 if form else 4):
+        pace(target.hostname)
+        if attempt and before_attempt:
+            before_attempt()
+        try:
+            with urlopen(req, timeout=20) as response:
+                payload = response.read(8_000_001)
+            break
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
+            if isinstance(exc, HTTPError):
+                exc.close()
+            if form or attempt == 3:
+                raise
+            if isinstance(exc, HTTPError):
+                if exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                hint = delay_hint(exc.headers or {})
+                if hint > MAX_RETRY_WAIT:
+                    raise
+            else:
+                hint = 0
+            wait = max(hint, 2 ** (attempt + 1)) + random.uniform(0, 0.5)
+            print(f"{target.hostname}: retry {attempt + 1}/3 in at least {wait:.1f}s", file=sys.stderr, flush=True)
+            with PACE_LOCK:
+                NEXT_REQUEST[target.hostname] = max(NEXT_REQUEST.get(target.hostname, 0),
+                                                    time.monotonic() + wait)
     if len(payload) > 8_000_000:
         raise ValueError("source response exceeds size limit")
     return ET.fromstring(payload) if xml else json.loads(payload)
@@ -281,10 +346,22 @@ def reddit(start, end, cap, notes):
 
 def youtube(start, end, cap, notes):
     """YouTube video details, public comments and replies from selected videos."""
+    requests = 0
+
+    def reserve():
+        nonlocal requests
+        if requests >= 500:
+            notes.append("YouTube stopped at the 500-request safety limit")
+            raise ValueError("YouTube request limit reached")
+        requests += 1
+
+    def read(resource, params):
+        reserve()
+        return fetch(f"https://www.googleapis.com/youtube/v3/{resource}", params, before_attempt=reserve)
+
     for video in configured("YOUTUBE_VIDEO_IDS"):
         key = os.environ["YOUTUBE_API_KEY"]
-        videos = fetch("https://www.googleapis.com/youtube/v3/videos",
-                       {"part": "snippet", "id": video, "key": key}).get("items", [])
+        videos = read("videos", {"part": "snippet", "id": video, "key": key}).get("items", [])
         for result in videos:
             info = result["snippet"]
             watch_url = f"https://www.youtube.com/watch?v={video}"
@@ -298,7 +375,7 @@ def youtube(start, end, cap, notes):
         params = {"part": "snippet", "videoId": video, "textFormat": "plainText",
                   "maxResults": 100, "key": key}
         def call(p):
-            return fetch("https://www.googleapis.com/youtube/v3/commentThreads", p)
+            return read("commentThreads", p)
         expanded = 0
         for page in pages(call, params, cap, notes, f"YouTube {video}", "pageToken", "nextPageToken"):
             for thread in page.get("items", []):
@@ -317,7 +394,7 @@ def youtube(start, end, cap, notes):
                     continue
                 expanded += 1
                 def replies(p):
-                    return fetch("https://www.googleapis.com/youtube/v3/comments", p)
+                    return read("comments", p)
                 reply_params = {k: v for k, v in params.items() if k != "videoId"}
                 reply_params["parentId"] = top["id"]
                 for batch in pages(replies, reply_params, cap, notes, f"YouTube {top['id']}",
@@ -354,38 +431,66 @@ def mastodon(start, end, cap, notes):
                 notes.append(f"Mastodon {base}/{tag}: page cap reached")
 
 
-def x_posts(start, end, cap, notes, ledger, archive=False, counts=False):
+X_QUERY = '(earthquake OR quake OR aftershock OR sismo OR terremoto OR ShakeAlert) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "South Bay" OR LAX OR SoCal) -is:retweet'
+
+
+class XBudgetReached(Exception):
+    pass
+
+
+def x_posts(start, end, cap, notes, ledger, archive=False, counts=False, *,
+            token=None, save_page=None, page_size=100):
     """Optional paid X search with a shared spending ledger."""
-    # Reserve the worst-case cost before each request, including failures. No expansions.
-    budget = int(os.getenv("X_SPEND_CAP_USD", "50")) * 1000
+    # Reserve the worst-case cost before each request, including failures.
+    budget = int(os.getenv("X_SPEND_CAP_USD", "100")) * 1000
     if not 0 < budget <= 450_000:
         raise ValueError("X_SPEND_CAP_USD must be an integer from 1 to 450")
     endpoint = ("counts/" if counts else "search/") + ("all" if archive else "recent")
     headers = {"Authorization": "Bearer " + os.environ["X_BEARER_TOKEN"]}
-    query = '(earthquake OR quake OR aftershock OR sismo OR terremoto OR ShakeAlert) ("Los Angeles" OR "Manhattan Beach" OR "Hermosa Beach" OR "South Bay" OR LAX OR SoCal) -is:retweet'
-    params = dict(query=query, start_time=start, end_time=end)
+    params = dict(query=X_QUERY, start_time=start, end_time=end)
     media_cost = int(os.getenv("X_MEDIA_PAGE_RESERVE_MILLIDOLLARS", "0"))
     if not counts:
-        params.update({"max_results": 100, "tweet.fields": "created_at,public_metrics,lang,referenced_tweets,attachments"})
+        params.update({"max_results": page_size, "sort_order": "recency",
+                       "tweet.fields": "created_at,public_metrics,lang,referenced_tweets,attachments"})
         if media_cost > 0:
             params.update({"expansions": "attachments.media_keys",
                            "media.fields": "type,url,preview_image_url,alt_text,width,height,duration_ms,variants"})
-    seen = set()
-    for _ in range(cap):
-        cost = (10 if archive else 5) if counts else 500 + max(0, media_cost)
-        with sqlite3.connect(ledger, isolation_level="IMMEDIATE") as db:
+    seen = {token} if token else set()
+    if token:
+        params["next_token"] = token
+    cost = (10 if archive else 5) if counts else page_size * 5 + max(0, media_cost)
+    def reserve():
+        with closing(sqlite3.connect(ledger, isolation_level="IMMEDIATE")) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS reservations (millidollars INTEGER NOT NULL)")
             db.execute("BEGIN IMMEDIATE")
             total = db.execute("SELECT COALESCE(SUM(millidollars),0) FROM reservations").fetchone()[0]
             if total + cost > budget:
-                notes.append("X local spend cap reached (worst-case reservations)")
-                return
-            db.execute("INSERT INTO reservations VALUES (?)", (cost,))
-        payload = fetch("https://api.x.com/2/tweets/" + endpoint, params, headers)
+                raise XBudgetReached
+            return db.execute("INSERT INTO reservations VALUES (?)", (cost,)).lastrowid
+
+    for _ in range(cap):
+        def reserve_attempt():
+            nonlocal reservation
+            reservation = reserve()
+        try:
+            reservation = reserve()
+            payload = fetch("https://api.x.com/2/tweets/" + endpoint, params, headers,
+                            before_attempt=reserve_attempt)
+        except XBudgetReached:
+            notes.append("X local spend cap reached (worst-case reservations)")
+            return
         if payload.get("errors"):
             notes.append("X returned partial response errors")
+            return
+        if save_page and type(payload.get("meta", {}).get("result_count")) is not int:
+            notes.append("X response had no result count. The checkpoint was kept.")
+            return
+        cursor = payload.get("meta", {}).get("next_token")
+        if cursor in seen:
+            notes.append("X returned a repeated cursor")
+            return
         if counts:
-            notes.append({"query": query, "reported_count": sum(x["tweet_count"] for x in payload.get("data", []))})
+            notes.append({"query": X_QUERY, "reported_count": sum(x["tweet_count"] for x in payload.get("data", []))})
         else:
             expanded = {a["media_key"]: {
                 "media_key": a["media_key"], "type": "image" if a["type"] == "photo" else a["type"],
@@ -393,21 +498,23 @@ def x_posts(start, end, cap, notes, ledger, archive=False, counts=False):
                 "alt": a.get("alt_text"), "variants": a.get("variants", []),
                 "width": a.get("width"), "height": a.get("height"), "duration_ms": a.get("duration_ms"),
             } for a in payload.get("includes", {}).get("media", [])}
+            page = []
             for item in payload.get("data", []):
                 ref = next(iter(item.get("referenced_tweets", [])), {})
                 kind = {"replied_to": "reply", "quoted": "quote", "retweeted": "repost"}.get(ref.get("type"), "post")
-                yield row("x", item["id"], item["created_at"], item["text"],
+                page.append(row("x", item["id"], item["created_at"], item["text"],
                           "https://x.com/i/web/status/" + item["id"], kind=kind,
-                          parent=ref.get("id"), query=query, reactions=item.get("public_metrics"),
+                          parent=ref.get("id"), query=X_QUERY, reactions=item.get("public_metrics"),
                           media=[expanded.get(k, {"media_key": k, "type": "unknown"})
                                  for k in item.get("attachments", {}).get("media_keys", [])],
-                          metadata={"language": item.get("lang")})
-        cursor = payload.get("meta", {}).get("next_token")
+                          metadata={"language": item.get("lang")}))
+            if save_page:
+                save_page(page, cursor, reservation, len(page) * 5 + max(0, media_cost))
+            else:
+                yield from page
         if not cursor:
-            return
-        if cursor in seen:
-            notes.append("X returned a repeated cursor")
             return
         seen.add(cursor)
         params["next_token"] = cursor
-    notes.append("X page cap reached")
+    if not save_page:
+        notes.append("X page cap reached")

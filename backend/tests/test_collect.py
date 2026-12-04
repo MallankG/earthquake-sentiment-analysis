@@ -59,13 +59,16 @@ class CollectionTests(unittest.TestCase):
             self.assertFalse(collect.run(args, START, END, Path(tmp)))
             x.assert_not_called()
             records = [json.loads(line) for line in (Path(tmp) / "records.jsonl").read_text().splitlines()]
-            self.assertEqual(len(records), 2)
+            self.assertEqual(len(records), 1)
             self.assertEqual(records[0]["queries"], ["q1", "q2"])
             self.assertEqual(records[0]["quality"]["claim_status"], "needs_verification")
-            self.assertEqual(records[1]["quality"]["reason"], "storm_only")
+            manifest = json.loads((Path(tmp) / "sources/bluesky/manifest.json").read_text())
+            self.assertEqual(manifest["counts"]["storm_only_discarded"], 1)
+            for filename in ("records.jsonl", "responses.jsonl", "audit.jsonl", "sources/bluesky/records.jsonl"):
+                self.assertNotIn("flood warning", (Path(tmp) / filename).read_text())
             audit = [json.loads(line) for line in (Path(tmp) / "audit.jsonl").read_text().splitlines()]
             for record in audit:
-                record["human_relevance"] = "relevant" if record["record_id"].endswith(":a") else "storm_only"
+                record["human_relevance"] = "relevant"
             self.assertEqual(quality.evaluate(audit)["precision"], 1)
 
     def test_bluesky_preserves_media_and_reply(self):

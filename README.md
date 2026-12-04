@@ -12,6 +12,8 @@ python3 -m backend.collect
 
 The default run starts Bluesky, USGS, GDELT and the curated news index at the same time. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
 
+For a morning cutoff, start a fresh free run in the morning. Each invocation collects a fixed window and exits when it finishes or reaches a source limit. See the [overnight collection notes](backend/README.md#overnight-collection) for the X checkpoint and how to check coverage.
+
 ## Where to find the data
 
 ```text
@@ -38,7 +40,7 @@ Each configured source gets its own folder, even when it returns zero records. U
 | YouTube | A Google Cloud API key and the video IDs. The collector can run within the standard daily quota. [YouTube quotas](https://developers.google.com/youtube/data/determine_quota_cost) |
 | Mastodon | Public access depends on the server. Supply the server addresses for the ones you want to include. [Mastodon public timelines](https://docs.joinmastodon.org/methods/timelines/) |
 | Reddit | Approved noncommercial academic access is free through Reddit for Researchers in BigQuery. Apply under your institution. This project does not connect to that program yet. [Reddit for Researchers](https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program) |
-| X | Optional and paid per use. This project’s pilot defaults to a $50 cap when explicitly enabled. [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| X | Optional and paid per use. The suggested cap is $100. The collector can resume after a top-up. [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
 | Firecrawl | Optional for publisher pages, with a free limited plan. The collector does not use it. [Firecrawl pricing](https://www.firecrawl.dev/pricing) |
 
 Copy `.env.example` to `.env` if you need optional credentials, or edit the existing local `.env`. Keep keys out of Git. The [collector guide](backend/README.md) shows which part of the code handles each source.
