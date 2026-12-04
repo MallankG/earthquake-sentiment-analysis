@@ -65,30 +65,13 @@ The count call is metered. At [$0.005 per post read](https://docs.x.com/x-api/ge
 
 X records include media attachment IDs. Expand URLs only after confirming the maximum extra billable cost per 100-post page and setting `X_MEDIA_PAGE_RESERVE_MILLIDOLLARS` accordingly. A zero value keeps expansions off.
 
-## After each run: dashboard and Google Drive
+## After each run: dashboard
 
 When a run finishes, [publish.py](publish.py) takes each source's most recently written folder across `data/runs/` and combines them into `data/latest/`. It then scores new replies with the sentiment model (if installed; earlier scores are reused from `data/latest/sentiment.jsonl`) and rewrites `frontend/chart_data.json`. Run `python3 -m backend.publish` to do the same without collecting.
 
 - `--publish` commits only `frontend/chart_data.json` and pushes it to `main`. Streamlit Cloud redeploys within a minute or two.
-- `--upload` copies `data/latest/` to the folder `la-quake-data` inside the shared Google Drive folder.
+- Upload `data/latest/` to the shared Google Drive folder by hand once collection is done.
 - `--no-sentiment` skips model scoring.
-
-### Google Drive
-
-Uploads use [rclone](https://rclone.org/drive/), which signs in to your own Google account in the browser, so no service account or key file is needed. One-time setup:
-
-```sh
-brew install rclone
-rclone config
-```
-
-In `rclone config`, choose `n` (new remote), name it `gdrive`, pick `drive` (Google Drive), leave client ID and secret blank, choose scope `1` (full access), accept the defaults and say `y` to opening the browser. Then add the shared folder's ID (the part of the folder link after `/folders/`) to `.env`:
-
-```text
-GOOGLE_DRIVE_FOLDER_ID=<folder id>
-```
-
-Set `RCLONE_REMOTE` if you named the remote something else. Uploads only add or update files; nothing in Drive is deleted. Without rclone or the folder ID, the upload step prints these instructions and the rest of the run is unaffected.
 
 ## Outputs and validation
 

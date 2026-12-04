@@ -194,7 +194,6 @@ def main():
     parser.add_argument("--evaluate", type=Path, help="Score a completed audit JSONL file")
     parser.add_argument("--publish", action="store_true",
                         help="After the run, push the refreshed dashboard data to GitHub (Streamlit Cloud redeploys)")
-    parser.add_argument("--upload", action="store_true", help="After the run, copy data/latest to Google Drive")
     parser.add_argument("--no-sentiment", action="store_true", help="Refresh the dashboard without model scoring")
     args = parser.parse_args()
     ledger = ROOT / "data" / "x-spend.sqlite"
@@ -242,7 +241,7 @@ def main():
     print(directory)
     if not (args.x_count or args.x_demo):
         from . import publish
-        publish.finish(args.publish, args.upload, not args.no_sentiment)
+        publish.finish(args.publish, not args.no_sentiment)
     return int(failed)
 
 

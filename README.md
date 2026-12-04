@@ -12,10 +12,10 @@ python3 -m backend.collect
 
 The default run starts Bluesky, USGS, GDELT, Google News and the curated news index at the same time, plus YouTube, publisher feeds and other sources configured in `.env`. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
 
-After every run the collector combines each source's newest results into `data/latest/` and rebuilds `frontend/chart_data.json`, so the local dashboard always shows the latest data. Add `--publish` to push that file to GitHub so the hosted Streamlit app redeploys, and `--upload` to copy `data/latest/` to the shared [Google Drive folder](backend/README.md#google-drive):
+After every run the collector combines each source's newest results into `data/latest/` and rebuilds `frontend/chart_data.json`, so the local dashboard always shows the latest data. Add `--publish` to push that file to GitHub so the hosted Streamlit app redeploys. Upload `data/latest/` to the shared Google Drive folder by hand when collection is done:
 
 ```sh
-python3 -m backend.collect --include-x --max-pages 300 --publish --upload
+python3 -m backend.collect --include-x --max-pages 300 --publish
 ```
 
 Run the same command again whenever you want newer data. Bluesky, GDELT and X resume from the last hour they finished, and each new run folder contains everything collected so far. Install `backend/requirements.txt` once so every record gets a language code. See the [overnight collection notes](backend/README.md#overnight-collection) for the X checkpoint and how to check coverage.

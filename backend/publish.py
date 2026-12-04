@@ -1,11 +1,10 @@
-"""After a run: combine every source's newest results, refresh the dashboard, optionally push it and upload to Drive.
+"""After a run: combine every source's newest results, refresh the dashboard, optionally push it.
 
-python -m backend.publish [--publish] [--upload] [--no-sentiment]
+python -m backend.publish [--publish] [--no-sentiment]
 """
 
 import argparse
 import json
-import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -86,39 +85,20 @@ def push_dashboard(dashboard=DASHBOARD):
           if push.returncode == 0 else f"Dashboard push failed: {(push.stderr or push.stdout).strip()}", flush=True)
 
 
-def upload(out=LATEST):
-    """Copy the combined data to the shared Google Drive folder with rclone."""
-    folder = os.getenv("GOOGLE_DRIVE_FOLDER_ID")
-    remote = os.getenv("RCLONE_REMOTE", "gdrive")
-    if not folder or not shutil.which("rclone"):
-        print("Drive upload skipped: install rclone, run `rclone config` to add a Google Drive remote named "
-              f"'{remote}', and set GOOGLE_DRIVE_FOLDER_ID in .env. See backend/README.md#google-drive.", flush=True)
-        return False
-    target = f"{remote}:la-quake-data"
-    result = subprocess.run(["rclone", "copy", str(out), target, "--drive-root-folder-id", folder,
-                             "--exclude", "*.tmp/**"], capture_output=True, text=True)
-    print("Uploaded data/latest to Google Drive folder la-quake-data." if result.returncode == 0
-          else f"Drive upload failed: {result.stderr.strip()[-500:]}", flush=True)
-    return result.returncode == 0
-
-
-def finish(publish=False, drive=False, sentiment=True):
+def finish(publish=False, sentiment=True):
     snapshot()
     refresh(sentiment=sentiment)
     if publish:
         push_dashboard()
-    if drive:
-        upload()
 
 
 def main():
     collect.load_env()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--publish", action="store_true", help="Push the refreshed dashboard data to GitHub")
-    parser.add_argument("--upload", action="store_true", help="Copy data/latest to the Google Drive folder")
     parser.add_argument("--no-sentiment", action="store_true", help="Skip model sentiment scoring")
     args = parser.parse_args()
-    finish(args.publish, args.upload, not args.no_sentiment)
+    finish(args.publish, not args.no_sentiment)
 
 
 if __name__ == "__main__":
