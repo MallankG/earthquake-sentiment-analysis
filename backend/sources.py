@@ -313,9 +313,12 @@ def dyfi_zips(detail, notes):
         props = feature["properties"]
         code = str(props["name"]).split("<br>")[0].strip()
         coordinates = ((feature.get("geometry") or {}).get("coordinates") or [])[:2] or None
-        yield row("usgs", f"dyfi-zip:{code}", product["updateTime"] / 1000, "", asset["url"],
-                  kind="felt_report_zip", timestamp_basis="product_updated", language="en",
+        # Stamped with the quake's origin: USGS keeps updating the summary, and its update time can fall after
+        # the collection window, which would drop every ZIP.
+        yield row("usgs", f"dyfi-zip:{code}", detail["properties"]["time"] / 1000, "", asset["url"],
+                  kind="felt_report_zip", timestamp_basis="event_origin", language="en",
                   metadata={"zip": code, "cdi": props["cdi"], "responses": props["nresp"],
+                            "product_updated_utc": iso(product["updateTime"] / 1000),
                             "distance_km": props.get("dist"), "population": props.get("population"),
                             "coordinates": coordinates})
 
