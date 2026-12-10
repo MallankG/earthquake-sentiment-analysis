@@ -42,23 +42,36 @@ Each configured source gets its own folder, even when it returns zero records. U
 
 ## Sources and data collected
 
-Counts are from the run finished December 4, 2026, covering November 28, 2026 9:00 AM PST (17:00 UTC) to December 4, 2026 07:32 UTC. "Replies" are the comments and replies that go to sentiment review. They are already included in "Records". Each later run adds to these numbers.
+Final counts for the full 7 days, November 28, 2026 9:00 AM PST (17:00 UTC) to December 5, 2026 9:30 AM PST (17:30 UTC), collected on December 10, 2026. Each source merges every run, so nothing collected earlier is lost. "Replies" are the comments and replies that go to sentiment review. They are already included in "Records".
 
 | Source | What it provides | Records | Replies | Status |
 | --- | --- | ---: | ---: | --- |
-| Bluesky | Public posts from 23 English and Spanish quake searches, plus the replies under matching posts | 19,209 | 4,032 | Limited: some hours hit the page cap |
-| X | Posts matching quake terms with LA place names or an LA location, plus replies, from the full archive | 14,399 | 2,035 | Complete |
-| YouTube | Quake videos that mention LA places, with their comments and replies | 24,383 | 24,165 | Limited: search page cap reached |
-| Mastodon | Public posts under nine quake and LA hashtags on five servers | 2,441 | 281 | Complete |
-| Google News | Headlines and links from 15 English and 4 Spanish searches, one day at a time | 2,031 | — | Limited: 100 results per search per day on the busiest days |
-| GDELT | Worldwide news articles matching quake terms and LA place names | 325 | — | Partial: covered to November 28, 23:00 UTC before rate limits; resumes next run |
-| Publisher feeds | Latest items from LA Times, KTLA, ABC7, LAist and CBS LA | 135 | — | Complete (feeds hold only recent items) |
-| USGS | Official earthquake catalog (times, magnitudes, locations) and "Did You Feel It?" intensity by ZIP code | 482 | — | Complete |
+| YouTube | Quake videos that mention LA places, with their comments and replies | 31,379 | 31,103 | Limited: search page cap reached, and some videos refuse comment requests |
+| Bluesky | Public posts from 23 English and Spanish quake searches, plus the replies under matching posts | 20,722 | 4,151 | Complete |
+| X | Posts matching quake terms with LA place names or an LA location, plus replies, from the full archive | 14,614 | 2,071 | Complete |
+| Mastodon | Public posts under nine quake and LA hashtags on five servers | 2,873 | 315 | Complete |
+| Google News | Headlines and links from 15 English and 4 Spanish searches, one day at a time | 2,646 | — | Limited: 100 results per search per day on the busiest days |
+| USGS | Official earthquake catalog (32 events) and "Did You Feel It?" intensity for 653 ZIP codes (28,402 reports) | 685 | — | Complete |
+| GDELT | Worldwide news articles matching quake terms and LA place names | 328 | — | Partial: GDELT refuses our requests, so it stops at November 29, 11:00 UTC |
+| Publisher feeds | Items from LA Times, KTLA, ABC7, LAist and CBS LA | 153 | — | Complete (feeds hold only recent items) |
 | Selected stories | Hand-picked news articles about the event | 3 | — | Complete |
-| Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Waiting for API approval |
-| **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **63,408** | **30,513** | |
+| Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Not collected: API access needs approval, and its search only reaches back 7 days |
+| **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **73,403** | **37,640** | |
 
-The dashboard counts 25,468 posts and 30,017 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. Its sentiment charts score 14,799 of them: the Bluesky, Mastodon and X posts and replies in supported languages that passed the relevance checks. YouTube posts and comments are counted but not scored.
+The dashboard counts 27,227 posts and 37,071 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. X spending was $78.52 of the $99.95 cap.
+
+**Baseline day** (November 27, 9:00 AM to November 28, 9:00 AM PST, general Los Angeles searches): 3,657 records. Bluesky 2,622, X 452 (geotagged in LA), Google News 274, GDELT 249, Mastodon 60.
+
+**Sentiment** (model `cardiffnlp/twitter-xlm-roberta-base-sentiment`, retained items in supported languages; YouTube is not scored):
+
+| | Scored | Negative | Neutral | Positive |
+| --- | ---: | ---: | ---: | ---: |
+| Social posts and replies, quake week | 15,064 | 68% | 29% | 3% |
+| Social posts, baseline day | 2,844 | 18% | 69% | 12% |
+| News headlines, quake week | 1,540 | 74% | 26% | 0.5% |
+| News headlines, baseline day | 451 | 30% | 59% | 11% |
+
+The baseline uses general LA posts and the quake week uses quake posts, so part of the difference comes from the topic, not only from mood.
 
 ## Access and cost
 
