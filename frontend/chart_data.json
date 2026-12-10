@@ -3,7 +3,7 @@
     "start_inclusive": "2026-11-28T17:00:00Z",
     "end_exclusive": "2026-12-05T17:30:00Z"
   },
-  "generated_at": "2026-12-10T17:23:51.792340Z",
+  "generated_at": "2026-12-10T17:28:32.197413Z",
   "coverage": [
     {
       "source": "bluesky",
@@ -1055,6 +1055,22 @@
       "latitude": 34.0046
     },
     {
+      "zip": "00061",
+      "cdi": 3.1,
+      "responses": 1,
+      "distance_km": 116,
+      "longitude": -119.4854,
+      "latitude": 33.258
+    },
+    {
+      "zip": "85004",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 594,
+      "longitude": -112.0694,
+      "latitude": 33.451
+    },
+    {
       "zip": "85225",
       "cdi": 2,
       "responses": 1,
@@ -1063,9 +1079,89 @@
       "latitude": 33.3181
     },
     {
+      "zip": "85281",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 607,
+      "longitude": -111.9326,
+      "latitude": 33.428
+    },
+    {
+      "zip": "85295",
+      "cdi": 2,
+      "responses": 1,
+      "distance_km": 627,
+      "longitude": -111.7382,
+      "latitude": 33.3066
+    },
+    {
+      "zip": "85302",
+      "cdi": 2,
+      "responses": 1,
+      "distance_km": 583,
+      "longitude": -112.1777,
+      "latitude": 33.5673
+    },
+    {
+      "zip": "89029",
+      "cdi": 3.1,
+      "responses": 1,
+      "distance_km": 373,
+      "longitude": -114.721,
+      "latitude": 35.1711
+    },
+    {
+      "zip": "89081",
+      "cdi": 3.1,
+      "responses": 1,
+      "distance_km": 405,
+      "longitude": -115.1051,
+      "latitude": 36.2583
+    },
+    {
+      "zip": "89101",
+      "cdi": 3.1,
+      "responses": 1,
+      "distance_km": 398,
+      "longitude": -115.122,
+      "latitude": 36.1726
+    },
+    {
+      "zip": "89169",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 393,
+      "longitude": -115.1418,
+      "latitude": 36.1248
+    },
+    {
+      "zip": "89431",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 641,
+      "longitude": -119.7509,
+      "latitude": 39.5399
+    },
+    {
+      "zip": "90001",
+      "cdi": 4,
+      "responses": 19,
+      "distance_km": 26,
+      "longitude": -118.2498,
+      "latitude": 33.9741
+    },
+    {
+      "zip": "90002",
+      "cdi": 3.9,
+      "responses": 12,
+      "distance_km": 25,
+      "longitude": -118.247,
+      "latitude": 33.9491
+    },
+    {
       "zip": "90003",
-      "cdi": 5.3,
-      "responses": 2,
+      "cdi": 4.4,
+      "responses": 23,
       "distance_km": 24,
       "longitude": -118.2739,
       "latitude": 33.9641
@@ -1073,15 +1169,15 @@
     {
       "zip": "90004",
       "cdi": 3.8,
-      "responses": 7,
+      "responses": 92,
       "distance_km": 30,
       "longitude": -118.3114,
       "latitude": 34.0762
     },
     {
       "zip": "90005",
-      "cdi": 3.7,
-      "responses": 7,
+      "cdi": 4,
+      "responses": 63,
       "distance_km": 29,
       "longitude": -118.3088,
       "latitude": 34.059
@@ -1089,7 +1185,7 @@
     {
       "zip": "90006",
       "cdi": 3.8,
-      "responses": 4,
+      "responses": 37,
       "distance_km": 29,
       "longitude": -118.2941,
       "latitude": 34.048
@@ -1097,31 +1193,31 @@
     {
       "zip": "90007",
       "cdi": 4,
-      "responses": 4,
+      "responses": 53,
       "distance_km": 27,
       "longitude": -118.2851,
       "latitude": 34.0277
     },
     {
       "zip": "90008",
-      "cdi": 4.5,
-      "responses": 3,
+      "cdi": 4.2,
+      "responses": 35,
       "distance_km": 23,
       "longitude": -118.3482,
       "latitude": 34.009
     },
     {
       "zip": "90010",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 4.3,
+      "responses": 13,
       "distance_km": 29,
       "longitude": -118.3135,
       "latitude": 34.0628
     },
     {
       "zip": "90011",
-      "cdi": 3.9,
-      "responses": 3,
+      "cdi": 4.1,
+      "responses": 30,
       "distance_km": 28,
       "longitude": -118.2588,
       "latitude": 34.0075
@@ -1129,247 +1225,255 @@
     {
       "zip": "90012",
       "cdi": 3.7,
-      "responses": 7,
+      "responses": 115,
       "distance_km": 33,
       "longitude": -118.2386,
       "latitude": 34.0659
     },
     {
       "zip": "90013",
-      "cdi": 3.5,
-      "responses": 4,
+      "cdi": 3.4,
+      "responses": 36,
       "distance_km": 31,
       "longitude": -118.2417,
       "latitude": 34.0444
     },
     {
       "zip": "90014",
-      "cdi": 4.3,
-      "responses": 1,
+      "cdi": 3.7,
+      "responses": 50,
       "distance_km": 30,
       "longitude": -118.2523,
       "latitude": 34.0432
     },
     {
       "zip": "90015",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 3.9,
+      "responses": 35,
       "distance_km": 29,
       "longitude": -118.2667,
       "latitude": 34.0396
     },
     {
       "zip": "90016",
-      "cdi": 4.8,
-      "responses": 4,
+      "cdi": 4.3,
+      "responses": 82,
       "distance_km": 24,
       "longitude": -118.3542,
       "latitude": 34.0284
     },
     {
       "zip": "90017",
-      "cdi": 4.3,
-      "responses": 3,
+      "cdi": 3.9,
+      "responses": 46,
       "distance_km": 31,
       "longitude": -118.2647,
       "latitude": 34.0531
     },
     {
       "zip": "90018",
-      "cdi": 3.4,
-      "responses": 2,
+      "cdi": 3.9,
+      "responses": 46,
       "distance_km": 26,
       "longitude": -118.3177,
       "latitude": 34.028
     },
     {
       "zip": "90019",
-      "cdi": 4,
-      "responses": 3,
+      "cdi": 3.9,
+      "responses": 73,
       "distance_km": 27,
       "longitude": -118.3386,
       "latitude": 34.0487
     },
     {
       "zip": "90020",
-      "cdi": 5,
-      "responses": 1,
+      "cdi": 3.7,
+      "responses": 43,
       "distance_km": 29,
       "longitude": -118.3103,
       "latitude": 34.0663
     },
     {
       "zip": "90021",
-      "cdi": 5.4,
-      "responses": 1,
+      "cdi": 4.1,
+      "responses": 12,
       "distance_km": 30,
       "longitude": -118.2388,
       "latitude": 34.0292
     },
     {
       "zip": "90022",
-      "cdi": 4.6,
-      "responses": 2,
+      "cdi": 3.4,
+      "responses": 33,
       "distance_km": 36,
       "longitude": -118.1558,
       "latitude": 34.0248
     },
     {
       "zip": "90023",
-      "cdi": 3.9,
-      "responses": 3,
+      "cdi": 3.6,
+      "responses": 21,
       "distance_km": 32,
       "longitude": -118.2,
       "latitude": 34.0183
     },
     {
       "zip": "90024",
-      "cdi": 4.4,
-      "responses": 12,
+      "cdi": 4.8,
+      "responses": 161,
       "distance_km": 26,
       "longitude": -118.435,
       "latitude": 34.0653
     },
     {
       "zip": "90025",
-      "cdi": 4.5,
-      "responses": 12,
+      "cdi": 4.8,
+      "responses": 229,
       "distance_km": 24,
       "longitude": -118.4466,
       "latitude": 34.045
     },
     {
       "zip": "90026",
-      "cdi": 3.2,
-      "responses": 4,
+      "cdi": 3.7,
+      "responses": 138,
       "distance_km": 33,
       "longitude": -118.2638,
       "latitude": 34.0788
     },
     {
       "zip": "90027",
-      "cdi": 3.3,
-      "responses": 12,
+      "cdi": 3.8,
+      "responses": 135,
       "distance_km": 35,
       "longitude": -118.2906,
       "latitude": 34.1251
     },
     {
       "zip": "90028",
-      "cdi": 4,
-      "responses": 6,
+      "cdi": 4.2,
+      "responses": 87,
       "distance_km": 32,
       "longitude": -118.3267,
       "latitude": 34.0998
     },
     {
       "zip": "90029",
-      "cdi": 4.3,
-      "responses": 2,
+      "cdi": 3.9,
+      "responses": 57,
       "distance_km": 32,
       "longitude": -118.2946,
       "latitude": 34.0898
     },
     {
       "zip": "90031",
-      "cdi": 4.3,
-      "responses": 1,
+      "cdi": 3.5,
+      "responses": 39,
       "distance_km": 36,
       "longitude": -118.2114,
       "latitude": 34.0796
     },
     {
       "zip": "90032",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 3,
+      "responses": 47,
       "distance_km": 38,
       "longitude": -118.178,
       "latitude": 34.081
     },
     {
       "zip": "90033",
-      "cdi": 3,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 25,
       "distance_km": 33,
       "longitude": -118.2109,
       "latitude": 34.0502
     },
     {
       "zip": "90034",
-      "cdi": 4.9,
-      "responses": 20,
+      "cdi": 4.7,
+      "responses": 209,
       "distance_km": 23,
       "longitude": -118.3995,
       "latitude": 34.0307
     },
     {
       "zip": "90035",
-      "cdi": 3.9,
-      "responses": 7,
+      "cdi": 4.2,
+      "responses": 79,
       "distance_km": 26,
       "longitude": -118.3837,
       "latitude": 34.0518
     },
     {
       "zip": "90036",
-      "cdi": 4,
-      "responses": 4,
+      "cdi": 4.1,
+      "responses": 120,
       "distance_km": 28,
       "longitude": -118.3501,
       "latitude": 34.0704
     },
     {
       "zip": "90037",
-      "cdi": 3.3,
-      "responses": 6,
+      "cdi": 4.2,
+      "responses": 37,
       "distance_km": 26,
       "longitude": -118.2875,
       "latitude": 34.0027
     },
     {
       "zip": "90038",
-      "cdi": 5.4,
-      "responses": 2,
+      "cdi": 4.3,
+      "responses": 37,
       "distance_km": 31,
       "longitude": -118.3267,
       "latitude": 34.089
     },
     {
       "zip": "90039",
-      "cdi": 2,
-      "responses": 4,
+      "cdi": 3.2,
+      "responses": 70,
       "distance_km": 36,
       "longitude": -118.2612,
       "latitude": 34.1123
     },
     {
+      "zip": "90040",
+      "cdi": 3.8,
+      "responses": 11,
+      "distance_km": 34,
+      "longitude": -118.1506,
+      "latitude": 33.9934
+    },
+    {
       "zip": "90041",
-      "cdi": 3.5,
-      "responses": 5,
+      "cdi": 3,
+      "responses": 69,
       "distance_km": 40,
       "longitude": -118.2073,
       "latitude": 34.1371
     },
     {
       "zip": "90042",
-      "cdi": 2.2,
-      "responses": 5,
+      "cdi": 2.9,
+      "responses": 81,
       "distance_km": 39,
       "longitude": -118.192,
       "latitude": 34.1151
     },
     {
       "zip": "90043",
-      "cdi": 4.6,
-      "responses": 6,
+      "cdi": 4.4,
+      "responses": 72,
       "distance_km": 22,
       "longitude": -118.3351,
       "latitude": 33.9887
     },
     {
       "zip": "90044",
-      "cdi": 3.7,
-      "responses": 3,
+      "cdi": 4.7,
+      "responses": 37,
       "distance_km": 22,
       "longitude": -118.2915,
       "latitude": 33.953
@@ -1377,23 +1481,23 @@
     {
       "zip": "90045",
       "cdi": 4.8,
-      "responses": 41,
+      "responses": 330,
       "distance_km": 17,
       "longitude": -118.4012,
       "latitude": 33.9531
     },
     {
       "zip": "90046",
-      "cdi": 4.3,
-      "responses": 11,
+      "cdi": 4.2,
+      "responses": 142,
       "distance_km": 31,
       "longitude": -118.3648,
       "latitude": 34.1072
     },
     {
       "zip": "90047",
-      "cdi": 4.8,
-      "responses": 3,
+      "cdi": 4.7,
+      "responses": 25,
       "distance_km": 21,
       "longitude": -118.3088,
       "latitude": 33.9539
@@ -1401,23 +1505,23 @@
     {
       "zip": "90048",
       "cdi": 4.1,
-      "responses": 3,
+      "responses": 61,
       "distance_km": 28,
       "longitude": -118.3728,
       "latitude": 34.0731
     },
     {
       "zip": "90049",
-      "cdi": 4.2,
-      "responses": 10,
+      "cdi": 4.5,
+      "responses": 109,
       "distance_km": 28,
       "longitude": -118.4882,
       "latitude": 34.0869
     },
     {
       "zip": "90056",
-      "cdi": 5.6,
-      "responses": 2,
+      "cdi": 4.9,
+      "responses": 32,
       "distance_km": 21,
       "longitude": -118.3737,
       "latitude": 33.9931
@@ -1425,7 +1529,7 @@
     {
       "zip": "90057",
       "cdi": 4.1,
-      "responses": 2,
+      "responses": 39,
       "distance_km": 31,
       "longitude": -118.2774,
       "latitude": 34.0622
@@ -1433,127 +1537,183 @@
     {
       "zip": "90058",
       "cdi": 3.4,
-      "responses": 1,
+      "responses": 3,
       "distance_km": 30,
       "longitude": -118.2219,
       "latitude": 34.0016
     },
     {
       "zip": "90059",
-      "cdi": 5.3,
-      "responses": 1,
+      "cdi": 4.3,
+      "responses": 12,
       "distance_km": 24,
       "longitude": -118.2499,
       "latitude": 33.9256
     },
     {
+      "zip": "90061",
+      "cdi": 4.4,
+      "responses": 10,
+      "distance_km": 22,
+      "longitude": -118.274,
+      "latitude": 33.9205
+    },
+    {
       "zip": "90062",
-      "cdi": 3.9,
-      "responses": 4,
+      "cdi": 4.5,
+      "responses": 35,
       "distance_km": 24,
       "longitude": -118.3088,
       "latitude": 34.0034
     },
     {
       "zip": "90063",
-      "cdi": 3.1,
-      "responses": 2,
+      "cdi": 3.5,
+      "responses": 21,
       "distance_km": 35,
       "longitude": -118.1854,
       "latitude": 34.0442
     },
     {
       "zip": "90064",
-      "cdi": 5.4,
-      "responses": 7,
+      "cdi": 4.7,
+      "responses": 126,
       "distance_km": 23,
       "longitude": -118.4242,
       "latitude": 34.0372
     },
     {
       "zip": "90065",
-      "cdi": 3.5,
-      "responses": 4,
+      "cdi": 3.4,
+      "responses": 85,
       "distance_km": 37,
       "longitude": -118.2279,
       "latitude": 34.1094
     },
     {
       "zip": "90066",
-      "cdi": 5.1,
-      "responses": 22,
+      "cdi": 4.9,
+      "responses": 275,
       "distance_km": 20,
       "longitude": -118.4312,
       "latitude": 34.002
     },
     {
       "zip": "90067",
-      "cdi": 3.1,
-      "responses": 2,
+      "cdi": 4.3,
+      "responses": 11,
       "distance_km": 26,
       "longitude": -118.414,
       "latitude": 34.0576
     },
     {
       "zip": "90068",
-      "cdi": 3.9,
-      "responses": 5,
+      "cdi": 3.8,
+      "responses": 75,
       "distance_km": 34,
       "longitude": -118.3288,
       "latitude": 34.128
     },
     {
       "zip": "90069",
-      "cdi": 4.7,
-      "responses": 4,
+      "cdi": 3.9,
+      "responses": 95,
       "distance_km": 30,
       "longitude": -118.3815,
       "latitude": 34.0943
     },
     {
+      "zip": "90071",
+      "cdi": 3.4,
+      "responses": 4,
+      "distance_km": 31,
+      "longitude": -118.2556,
+      "latitude": 34.0524
+    },
+    {
+      "zip": "90077",
+      "cdi": 3.7,
+      "responses": 20,
+      "distance_km": 30,
+      "longitude": -118.4555,
+      "latitude": 34.105
+    },
+    {
       "zip": "90094",
-      "cdi": 4.7,
-      "responses": 5,
+      "cdi": 4.9,
+      "responses": 49,
       "distance_km": 18,
       "longitude": -118.4169,
       "latitude": 33.976
     },
     {
-      "zip": "90201",
-      "cdi": 2.6,
+      "zip": "90095",
+      "cdi": 4.2,
       "responses": 3,
+      "distance_km": 26,
+      "longitude": -118.4427,
+      "latitude": 34.0704
+    },
+    {
+      "zip": "90201",
+      "cdi": 3.7,
+      "responses": 37,
       "distance_km": 32,
       "longitude": -118.1706,
       "latitude": 33.9706
     },
     {
       "zip": "90210",
-      "cdi": 4.3,
-      "responses": 5,
+      "cdi": 3.9,
+      "responses": 56,
       "distance_km": 30,
       "longitude": -118.4146,
       "latitude": 34.1022
     },
     {
       "zip": "90211",
-      "cdi": 4.1,
-      "responses": 1,
+      "cdi": 3.9,
+      "responses": 16,
       "distance_km": 27,
       "longitude": -118.3832,
       "latitude": 34.0649
     },
     {
+      "zip": "90212",
+      "cdi": 4.5,
+      "responses": 26,
+      "distance_km": 26,
+      "longitude": -118.4015,
+      "latitude": 34.0621
+    },
+    {
+      "zip": "90220",
+      "cdi": 4.2,
+      "responses": 33,
+      "distance_km": 24,
+      "longitude": -118.2371,
+      "latitude": 33.8794
+    },
+    {
+      "zip": "90221",
+      "cdi": 4.1,
+      "responses": 15,
+      "distance_km": 26,
+      "longitude": -118.2058,
+      "latitude": 33.8861
+    },
+    {
       "zip": "90222",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 4.3,
+      "responses": 9,
       "distance_km": 25,
       "longitude": -118.2357,
       "latitude": 33.9127
     },
     {
       "zip": "90230",
-      "cdi": 5.6,
-      "responses": 9,
+      "cdi": 5,
+      "responses": 173,
       "distance_km": 20,
       "longitude": -118.3993,
       "latitude": 33.9949
@@ -1561,143 +1721,159 @@
     {
       "zip": "90232",
       "cdi": 4.8,
-      "responses": 12,
+      "responses": 143,
       "distance_km": 22,
       "longitude": -118.392,
       "latitude": 34.0179
     },
     {
       "zip": "90240",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 3.5,
+      "responses": 16,
       "distance_km": 35,
       "longitude": -118.1181,
       "latitude": 33.9568
     },
     {
       "zip": "90241",
-      "cdi": 3.1,
-      "responses": 2,
+      "cdi": 3.6,
+      "responses": 57,
       "distance_km": 34,
       "longitude": -118.1285,
       "latitude": 33.9409
     },
     {
       "zip": "90242",
-      "cdi": 3.2,
-      "responses": 3,
+      "cdi": 3.6,
+      "responses": 34,
       "distance_km": 32,
       "longitude": -118.1414,
       "latitude": 33.9223
     },
     {
       "zip": "90245",
-      "cdi": 5.5,
-      "responses": 15,
+      "cdi": 5.7,
+      "responses": 145,
       "distance_km": 15,
       "longitude": -118.4021,
       "latitude": 33.917
     },
     {
       "zip": "90247",
-      "cdi": 4.6,
-      "responses": 5,
+      "cdi": 4.4,
+      "responses": 64,
       "distance_km": 20,
       "longitude": -118.2976,
       "latitude": 33.8913
     },
     {
       "zip": "90248",
-      "cdi": 4.8,
-      "responses": 2,
+      "cdi": 4.6,
+      "responses": 24,
       "distance_km": 20,
       "longitude": -118.2843,
       "latitude": 33.878
     },
     {
       "zip": "90249",
-      "cdi": 4.5,
-      "responses": 3,
+      "cdi": 4.7,
+      "responses": 46,
       "distance_km": 19,
       "longitude": -118.3172,
       "latitude": 33.9015
     },
     {
       "zip": "90250",
-      "cdi": 5.6,
-      "responses": 12,
+      "cdi": 5,
+      "responses": 193,
       "distance_km": 17,
       "longitude": -118.3491,
       "latitude": 33.9144
     },
     {
       "zip": "90254",
-      "cdi": 4.9,
-      "responses": 14,
+      "cdi": 5.6,
+      "responses": 122,
       "distance_km": 14,
       "longitude": -118.3966,
       "latitude": 33.8652
     },
     {
       "zip": "90255",
-      "cdi": 4.4,
-      "responses": 3,
+      "cdi": 4.1,
+      "responses": 59,
       "distance_km": 29,
       "longitude": -118.2171,
       "latitude": 33.977
     },
     {
       "zip": "90260",
-      "cdi": 5.2,
-      "responses": 7,
+      "cdi": 5.3,
+      "responses": 81,
       "distance_km": 16,
       "longitude": -118.3519,
       "latitude": 33.8886
     },
     {
       "zip": "90262",
-      "cdi": 2.5,
-      "responses": 3,
+      "cdi": 3.9,
+      "responses": 27,
       "distance_km": 28,
       "longitude": -118.2009,
       "latitude": 33.9236
     },
     {
+      "zip": "90263",
+      "cdi": 4.7,
+      "responses": 3,
+      "distance_km": 33,
+      "longitude": -118.7082,
+      "latitude": 34.0392
+    },
+    {
       "zip": "90265",
-      "cdi": 3.3,
-      "responses": 7,
+      "cdi": 3.8,
+      "responses": 59,
       "distance_km": 42,
       "longitude": -118.8164,
       "latitude": 34.0656
     },
     {
       "zip": "90266",
-      "cdi": 5.5,
-      "responses": 23,
+      "cdi": 5.7,
+      "responses": 241,
       "distance_km": 14,
       "longitude": -118.3973,
       "latitude": 33.8894
     },
     {
       "zip": "90270",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 3.6,
+      "responses": 11,
       "distance_km": 31,
       "longitude": -118.1874,
       "latitude": 33.9886
     },
     {
+      "zip": "90272",
+      "cdi": 4.1,
+      "responses": 38,
+      "distance_km": 28,
+      "longitude": -118.5444,
+      "latitude": 34.0798
+    },
+    {
       "zip": "90274",
-      "cdi": 4.4,
-      "responses": 5,
+      "cdi": 4.3,
+      "responses": 148,
       "distance_km": 17,
       "longitude": -118.3721,
       "latitude": 33.7704
     },
     {
       "zip": "90275",
-      "cdi": 4.6,
-      "responses": 13,
+      "cdi": 4.3,
+      "responses": 214,
       "distance_km": 19,
       "longitude": -118.3631,
       "latitude": 33.7553
@@ -1705,7 +1881,7 @@
     {
       "zip": "90277",
       "cdi": 5.3,
-      "responses": 19,
+      "responses": 269,
       "distance_km": 14,
       "longitude": -118.384,
       "latitude": 33.8305
@@ -1713,7 +1889,7 @@
     {
       "zip": "90278",
       "cdi": 5.1,
-      "responses": 16,
+      "responses": 259,
       "distance_km": 15,
       "longitude": -118.3703,
       "latitude": 33.8734
@@ -1721,103 +1897,119 @@
     {
       "zip": "90280",
       "cdi": 3.8,
-      "responses": 5,
+      "responses": 45,
       "distance_km": 29,
       "longitude": -118.192,
       "latitude": 33.9444
     },
     {
       "zip": "90290",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 3.6,
+      "responses": 43,
       "distance_km": 33,
       "longitude": -118.6116,
       "latitude": 34.1019
     },
     {
       "zip": "90291",
-      "cdi": 4.5,
-      "responses": 3,
+      "cdi": 4.9,
+      "responses": 138,
       "distance_km": 19,
       "longitude": -118.4637,
       "latitude": 33.994
     },
     {
       "zip": "90292",
-      "cdi": 5.3,
-      "responses": 12,
+      "cdi": 5,
+      "responses": 173,
       "distance_km": 18,
       "longitude": -118.4453,
       "latitude": 33.9713
     },
     {
       "zip": "90293",
-      "cdi": 5.7,
-      "responses": 9,
+      "cdi": 5.6,
+      "responses": 93,
       "distance_km": 16,
       "longitude": -118.4412,
       "latitude": 33.9546
     },
     {
       "zip": "90301",
-      "cdi": 6,
-      "responses": 1,
+      "cdi": 4.8,
+      "responses": 66,
       "distance_km": 19,
       "longitude": -118.3586,
       "latitude": 33.9564
     },
     {
+      "zip": "90302",
+      "cdi": 4.7,
+      "responses": 41,
+      "distance_km": 20,
+      "longitude": -118.3552,
+      "latitude": 33.9746
+    },
+    {
       "zip": "90303",
-      "cdi": 4.8,
-      "responses": 1,
+      "cdi": 5.3,
+      "responses": 7,
       "distance_km": 19,
       "longitude": -118.3311,
       "latitude": 33.9363
     },
     {
+      "zip": "90304",
+      "cdi": 4.8,
+      "responses": 19,
+      "distance_km": 18,
+      "longitude": -118.3587,
+      "latitude": 33.937
+    },
+    {
       "zip": "90305",
-      "cdi": 3.4,
-      "responses": 2,
+      "cdi": 4.8,
+      "responses": 14,
       "distance_km": 20,
       "longitude": -118.3312,
       "latitude": 33.9583
     },
     {
       "zip": "90401",
-      "cdi": 4.3,
-      "responses": 11,
+      "cdi": 4.6,
+      "responses": 112,
       "distance_km": 21,
       "longitude": -118.493,
       "latitude": 34.0149
     },
     {
       "zip": "90402",
-      "cdi": 3.7,
-      "responses": 5,
+      "cdi": 4.3,
+      "responses": 69,
       "distance_km": 23,
       "longitude": -118.5034,
       "latitude": 34.035
     },
     {
       "zip": "90403",
-      "cdi": 4.6,
-      "responses": 11,
+      "cdi": 4.7,
+      "responses": 106,
       "distance_km": 23,
       "longitude": -118.4905,
       "latitude": 34.0307
     },
     {
       "zip": "90404",
-      "cdi": 4.5,
-      "responses": 7,
+      "cdi": 4.6,
+      "responses": 96,
       "distance_km": 22,
       "longitude": -118.4737,
       "latitude": 34.0267
     },
     {
       "zip": "90405",
-      "cdi": 4.2,
-      "responses": 8,
+      "cdi": 4.4,
+      "responses": 147,
       "distance_km": 21,
       "longitude": -118.4689,
       "latitude": 34.0114
@@ -1825,167 +2017,191 @@
     {
       "zip": "90501",
       "cdi": 4.5,
-      "responses": 4,
+      "responses": 120,
       "distance_km": 18,
       "longitude": -118.3143,
       "latitude": 33.8336
     },
     {
       "zip": "90502",
-      "cdi": 3.6,
-      "responses": 6,
+      "cdi": 4,
+      "responses": 37,
       "distance_km": 20,
       "longitude": -118.293,
       "latitude": 33.8352
     },
     {
       "zip": "90503",
-      "cdi": 5.3,
-      "responses": 21,
+      "cdi": 5,
+      "responses": 296,
       "distance_km": 16,
       "longitude": -118.3516,
       "latitude": 33.842
     },
     {
       "zip": "90504",
-      "cdi": 5.3,
-      "responses": 8,
+      "cdi": 4.7,
+      "responses": 108,
       "distance_km": 17,
       "longitude": -118.3299,
       "latitude": 33.8696
     },
     {
       "zip": "90505",
-      "cdi": 5.3,
-      "responses": 14,
+      "cdi": 5,
+      "responses": 183,
       "distance_km": 17,
       "longitude": -118.3483,
       "latitude": 33.8087
     },
     {
       "zip": "90601",
-      "cdi": 3.3,
-      "responses": 2,
+      "cdi": 2.9,
+      "responses": 43,
       "distance_km": 44,
       "longitude": -118.0295,
       "latitude": 34.0014
     },
     {
       "zip": "90602",
-      "cdi": 3.2,
-      "responses": 6,
+      "cdi": 3.1,
+      "responses": 62,
       "distance_km": 43,
       "longitude": -118.0309,
       "latitude": 33.97
     },
     {
       "zip": "90603",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 24,
       "distance_km": 46,
       "longitude": -117.9918,
       "latitude": 33.9457
     },
     {
+      "zip": "90604",
+      "cdi": 2.8,
+      "responses": 41,
+      "distance_km": 44,
+      "longitude": -118.0128,
+      "latitude": 33.9302
+    },
+    {
+      "zip": "90605",
+      "cdi": 3,
+      "responses": 31,
+      "distance_km": 44,
+      "longitude": -118.0154,
+      "latitude": 33.9576
+    },
+    {
       "zip": "90606",
-      "cdi": 3.4,
-      "responses": 5,
+      "cdi": 3.2,
+      "responses": 34,
       "distance_km": 40,
       "longitude": -118.066,
       "latitude": 33.9772
     },
     {
       "zip": "90620",
-      "cdi": 2.8,
-      "responses": 3,
+      "cdi": 3.3,
+      "responses": 50,
       "distance_km": 43,
       "longitude": -118.0115,
       "latitude": 33.8463
     },
     {
       "zip": "90621",
-      "cdi": 3.8,
-      "responses": 4,
+      "cdi": 3.3,
+      "responses": 34,
       "distance_km": 45,
       "longitude": -117.9932,
       "latitude": 33.8749
     },
     {
       "zip": "90623",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 3.1,
+      "responses": 20,
       "distance_km": 40,
       "longitude": -118.041,
       "latitude": 33.8505
     },
     {
       "zip": "90630",
-      "cdi": 2.8,
-      "responses": 8,
+      "cdi": 3.2,
+      "responses": 103,
       "distance_km": 41,
       "longitude": -118.0381,
       "latitude": 33.8181
     },
     {
       "zip": "90631",
-      "cdi": 2.6,
-      "responses": 4,
+      "cdi": 2.9,
+      "responses": 95,
       "distance_km": 49,
       "longitude": -117.9514,
       "latitude": 33.9418
     },
     {
       "zip": "90638",
-      "cdi": 2.4,
-      "responses": 3,
+      "cdi": 2.9,
+      "responses": 64,
       "distance_km": 43,
       "longitude": -118.009,
       "latitude": 33.9026
     },
     {
+      "zip": "90639",
+      "cdi": 2,
+      "responses": 3,
+      "distance_km": 43,
+      "longitude": -118.0148,
+      "latitude": 33.9059
+    },
+    {
       "zip": "90640",
-      "cdi": 2.5,
-      "responses": 5,
+      "cdi": 3,
+      "responses": 47,
       "distance_km": 38,
       "longitude": -118.1109,
       "latitude": 34.0147
     },
     {
       "zip": "90650",
-      "cdi": 3.8,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 73,
       "distance_km": 37,
       "longitude": -118.0828,
       "latitude": 33.907
     },
     {
       "zip": "90660",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 3.2,
+      "responses": 39,
       "distance_km": 39,
       "longitude": -118.0903,
       "latitude": 33.9889
     },
     {
       "zip": "90670",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 12,
       "distance_km": 39,
       "longitude": -118.0621,
       "latitude": 33.9318
     },
     {
       "zip": "90680",
-      "cdi": 3.5,
-      "responses": 4,
+      "cdi": 3.1,
+      "responses": 37,
       "distance_km": 45,
       "longitude": -117.9949,
       "latitude": 33.8011
     },
     {
       "zip": "90701",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 3.3,
+      "responses": 20,
       "distance_km": 37,
       "longitude": -118.0807,
       "latitude": 33.8676
@@ -1993,23 +2209,39 @@
     {
       "zip": "90703",
       "cdi": 3.2,
-      "responses": 4,
+      "responses": 76,
       "distance_km": 38,
       "longitude": -118.0687,
       "latitude": 33.868
     },
     {
+      "zip": "90704",
+      "cdi": 3.6,
+      "responses": 14,
+      "distance_km": 54,
+      "longitude": -118.4541,
+      "latitude": 33.3785
+    },
+    {
       "zip": "90706",
-      "cdi": 4.2,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 65,
       "distance_km": 33,
       "longitude": -118.1272,
       "latitude": 33.888
     },
     {
+      "zip": "90710",
+      "cdi": 4.6,
+      "responses": 52,
+      "distance_km": 20,
+      "longitude": -118.2993,
+      "latitude": 33.7981
+    },
+    {
       "zip": "90712",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 3.5,
+      "responses": 88,
       "distance_km": 31,
       "longitude": -118.147,
       "latitude": 33.8492
@@ -2017,271 +2249,343 @@
     {
       "zip": "90713",
       "cdi": 3.3,
-      "responses": 3,
+      "responses": 66,
       "distance_km": 34,
       "longitude": -118.1126,
       "latitude": 33.8479
     },
     {
       "zip": "90715",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 3.5,
+      "responses": 18,
       "distance_km": 37,
       "longitude": -118.0788,
       "latitude": 33.8405
     },
     {
+      "zip": "90716",
+      "cdi": 3.2,
+      "responses": 6,
+      "distance_km": 38,
+      "longitude": -118.0734,
+      "latitude": 33.8307
+    },
+    {
       "zip": "90717",
-      "cdi": 5.6,
-      "responses": 4,
+      "cdi": 4.4,
+      "responses": 87,
       "distance_km": 19,
       "longitude": -118.3178,
       "latitude": 33.793
     },
     {
       "zip": "90720",
-      "cdi": 3.2,
-      "responses": 6,
+      "cdi": 3.3,
+      "responses": 61,
       "distance_km": 39,
       "longitude": -118.0638,
       "latitude": 33.7956
     },
     {
       "zip": "90723",
-      "cdi": 4,
-      "responses": 3,
+      "cdi": 3.9,
+      "responses": 27,
       "distance_km": 30,
       "longitude": -118.1647,
       "latitude": 33.8976
     },
     {
       "zip": "90731",
-      "cdi": 3.4,
-      "responses": 13,
+      "cdi": 3.7,
+      "responses": 127,
       "distance_km": 24,
       "longitude": -118.2845,
       "latitude": 33.7411
     },
     {
       "zip": "90732",
-      "cdi": 4,
-      "responses": 4,
+      "cdi": 3.8,
+      "responses": 87,
       "distance_km": 22,
       "longitude": -118.3115,
       "latitude": 33.7408
     },
     {
       "zip": "90740",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 3.4,
+      "responses": 83,
       "distance_km": 39,
       "longitude": -118.0713,
       "latitude": 33.7545
     },
     {
       "zip": "90742",
-      "cdi": 2.2,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 4,
       "distance_km": 41,
       "longitude": -118.0717,
       "latitude": 33.7176
     },
     {
+      "zip": "90743",
+      "cdi": 5.4,
+      "responses": 1,
+      "distance_km": 39,
+      "longitude": -118.0844,
+      "latitude": 33.7282
+    },
+    {
       "zip": "90744",
-      "cdi": 5.3,
-      "responses": 4,
+      "cdi": 4.2,
+      "responses": 49,
       "distance_km": 23,
       "longitude": -118.2611,
       "latitude": 33.7824
     },
     {
       "zip": "90745",
-      "cdi": 5.2,
-      "responses": 6,
+      "cdi": 4.3,
+      "responses": 78,
       "distance_km": 22,
       "longitude": -118.2621,
       "latitude": 33.8226
     },
     {
       "zip": "90746",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 4.4,
+      "responses": 16,
       "distance_km": 22,
       "longitude": -118.2571,
       "latitude": 33.8493
     },
     {
+      "zip": "90747",
+      "cdi": 3.7,
+      "responses": 3,
+      "distance_km": 22,
+      "longitude": -118.2568,
+      "latitude": 33.8628
+    },
+    {
       "zip": "90755",
-      "cdi": 4.4,
-      "responses": 2,
+      "cdi": 3.6,
+      "responses": 41,
       "distance_km": 30,
       "longitude": -118.1672,
       "latitude": 33.8027
     },
     {
       "zip": "90802",
-      "cdi": 3.9,
-      "responses": 12,
+      "cdi": 3.7,
+      "responses": 227,
       "distance_km": 28,
       "longitude": -118.2111,
       "latitude": 33.7546
     },
     {
       "zip": "90803",
-      "cdi": 3.9,
-      "responses": 8,
+      "cdi": 3.8,
+      "responses": 156,
       "distance_km": 35,
       "longitude": -118.1233,
       "latitude": 33.7618
     },
     {
       "zip": "90804",
-      "cdi": 3.6,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 68,
       "distance_km": 32,
       "longitude": -118.1497,
       "latitude": 33.7828
     },
     {
       "zip": "90805",
-      "cdi": 4,
-      "responses": 7,
+      "cdi": 3.7,
+      "responses": 68,
       "distance_km": 28,
       "longitude": -118.1808,
       "latitude": 33.8649
     },
     {
       "zip": "90806",
-      "cdi": 4.7,
-      "responses": 2,
+      "cdi": 4,
+      "responses": 49,
       "distance_km": 28,
       "longitude": -118.1892,
       "latitude": 33.8049
     },
     {
       "zip": "90807",
-      "cdi": 3.9,
-      "responses": 4,
+      "cdi": 3.6,
+      "responses": 91,
       "distance_km": 29,
       "longitude": -118.1782,
       "latitude": 33.8286
     },
     {
       "zip": "90808",
-      "cdi": 2.9,
-      "responses": 5,
+      "cdi": 3.2,
+      "responses": 117,
       "distance_km": 34,
       "longitude": -118.1151,
       "latitude": 33.8238
     },
     {
+      "zip": "90810",
+      "cdi": 3.5,
+      "responses": 29,
+      "distance_km": 25,
+      "longitude": -118.2212,
+      "latitude": 33.8193
+    },
+    {
       "zip": "90813",
-      "cdi": 4.4,
-      "responses": 3,
+      "cdi": 3.9,
+      "responses": 33,
       "distance_km": 28,
       "longitude": -118.2015,
       "latitude": 33.7807
     },
     {
       "zip": "90814",
-      "cdi": 4.9,
-      "responses": 2,
+      "cdi": 3.7,
+      "responses": 57,
       "distance_km": 33,
       "longitude": -118.1441,
       "latitude": 33.7717
     },
     {
       "zip": "90815",
-      "cdi": 4.1,
-      "responses": 3,
+      "cdi": 3.3,
+      "responses": 109,
       "distance_km": 34,
       "longitude": -118.116,
       "latitude": 33.7962
     },
     {
-      "zip": "91001",
-      "cdi": 2,
+      "zip": "90822",
+      "cdi": 2.7,
       "responses": 1,
+      "distance_km": 26,
+      "longitude": -118.2572,
+      "latitude": 33.7377
+    },
+    {
+      "zip": "90840",
+      "cdi": 2.7,
+      "responses": 1,
+      "distance_km": 35,
+      "longitude": -118.1148,
+      "latitude": 33.784
+    },
+    {
+      "zip": "91001",
+      "cdi": 2.5,
+      "responses": 44,
       "distance_km": 49,
       "longitude": -118.1381,
       "latitude": 34.1952
     },
     {
       "zip": "91006",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.2,
+      "responses": 24,
       "distance_km": 52,
       "longitude": -118.0274,
       "latitude": 34.1359
     },
     {
       "zip": "91007",
-      "cdi": 2,
-      "responses": 5,
+      "cdi": 2.6,
+      "responses": 39,
       "distance_km": 50,
       "longitude": -118.0479,
       "latitude": 34.1288
     },
     {
+      "zip": "91008",
+      "cdi": 2.7,
+      "responses": 1,
+      "distance_km": 57,
+      "longitude": -117.9664,
+      "latitude": 34.154
+    },
+    {
       "zip": "91010",
-      "cdi": 2.5,
-      "responses": 3,
+      "cdi": 2,
+      "responses": 23,
       "distance_km": 57,
       "longitude": -117.9571,
       "latitude": 34.1399
     },
     {
       "zip": "91011",
-      "cdi": 3.4,
-      "responses": 5,
+      "cdi": 3.1,
+      "responses": 53,
       "distance_km": 53,
       "longitude": -118.1114,
       "latitude": 34.2248
     },
     {
       "zip": "91016",
-      "cdi": 2.5,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 76,
       "distance_km": 57,
       "longitude": -117.9829,
       "latitude": 34.1665
     },
     {
       "zip": "91020",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 27,
       "distance_km": 46,
       "longitude": -118.2307,
       "latitude": 34.2114
     },
     {
+      "zip": "91024",
+      "cdi": 2.9,
+      "responses": 39,
+      "distance_km": 52,
+      "longitude": -118.0499,
+      "latitude": 34.1691
+    },
+    {
       "zip": "91030",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 3.2,
+      "responses": 73,
       "distance_km": 41,
       "longitude": -118.1572,
       "latitude": 34.1104
     },
     {
       "zip": "91040",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.9,
+      "responses": 31,
       "distance_km": 46,
       "longitude": -118.3147,
       "latitude": 34.2413
     },
     {
+      "zip": "91042",
+      "cdi": 3.2,
+      "responses": 46,
+      "distance_km": 53,
+      "longitude": -118.2379,
+      "latitude": 34.2826
+    },
+    {
       "zip": "91101",
-      "cdi": 2.7,
-      "responses": 8,
+      "cdi": 3.1,
+      "responses": 104,
       "distance_km": 45,
       "longitude": -118.1389,
       "latitude": 34.1466
     },
     {
       "zip": "91103",
-      "cdi": 2.5,
-      "responses": 4,
+      "cdi": 2.9,
+      "responses": 50,
       "distance_km": 45,
       "longitude": -118.1647,
       "latitude": 34.1669
@@ -2289,15 +2593,15 @@
     {
       "zip": "91104",
       "cdi": 2.8,
-      "responses": 7,
+      "responses": 74,
       "distance_km": 48,
       "longitude": -118.1235,
       "latitude": 34.168
     },
     {
       "zip": "91105",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 57,
       "distance_km": 43,
       "longitude": -118.1682,
       "latitude": 34.1399
@@ -2305,47 +2609,63 @@
     {
       "zip": "91106",
       "cdi": 3,
-      "responses": 3,
+      "responses": 65,
       "distance_km": 45,
       "longitude": -118.1276,
       "latitude": 34.139
     },
     {
       "zip": "91107",
-      "cdi": 2.1,
-      "responses": 2,
+      "cdi": 2.3,
+      "responses": 69,
       "distance_km": 49,
       "longitude": -118.0872,
       "latitude": 34.1588
     },
     {
       "zip": "91108",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 2.1,
+      "responses": 20,
       "distance_km": 45,
       "longitude": -118.1137,
       "latitude": 34.1224
     },
     {
+      "zip": "91123",
+      "cdi": 3.1,
+      "responses": 1,
+      "distance_km": 44,
+      "longitude": -118.1578,
+      "latitude": 34.1428
+    },
+    {
       "zip": "91201",
-      "cdi": 2.6,
-      "responses": 2,
+      "cdi": 3.2,
+      "responses": 31,
       "distance_km": 40,
       "longitude": -118.2891,
       "latitude": 34.1703
     },
     {
       "zip": "91202",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 3.3,
+      "responses": 22,
       "distance_km": 40,
       "longitude": -118.2679,
       "latitude": 34.1683
     },
     {
+      "zip": "91203",
+      "cdi": 3.5,
+      "responses": 15,
+      "distance_km": 39,
+      "longitude": -118.264,
+      "latitude": 34.1527
+    },
+    {
       "zip": "91204",
-      "cdi": 4.2,
-      "responses": 2,
+      "cdi": 3.8,
+      "responses": 14,
       "distance_km": 38,
       "longitude": -118.2606,
       "latitude": 34.1362
@@ -2353,135 +2673,143 @@
     {
       "zip": "91205",
       "cdi": 3.1,
-      "responses": 2,
+      "responses": 32,
       "distance_km": 39,
       "longitude": -118.2435,
       "latitude": 34.1366
     },
     {
       "zip": "91206",
-      "cdi": 3,
-      "responses": 3,
+      "cdi": 3.2,
+      "responses": 71,
       "distance_km": 42,
       "longitude": -118.2145,
       "latitude": 34.1607
     },
     {
       "zip": "91207",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 3.2,
+      "responses": 17,
       "distance_km": 42,
       "longitude": -118.2588,
       "latitude": 34.1847
     },
     {
       "zip": "91208",
-      "cdi": 3.4,
-      "responses": 2,
+      "cdi": 3.2,
+      "responses": 28,
       "distance_km": 44,
       "longitude": -118.2404,
       "latitude": 34.1961
     },
     {
+      "zip": "91214",
+      "cdi": 3,
+      "responses": 59,
+      "distance_km": 48,
+      "longitude": -118.2454,
+      "latitude": 34.2356
+    },
+    {
       "zip": "91301",
-      "cdi": 3.3,
-      "responses": 6,
+      "cdi": 3.7,
+      "responses": 98,
       "distance_km": 43,
       "longitude": -118.7569,
       "latitude": 34.1362
     },
     {
       "zip": "91302",
-      "cdi": 3.8,
-      "responses": 2,
+      "cdi": 3.6,
+      "responses": 81,
       "distance_km": 37,
       "longitude": -118.6736,
       "latitude": 34.1247
     },
     {
       "zip": "91303",
-      "cdi": 4.7,
-      "responses": 5,
+      "cdi": 4,
+      "responses": 60,
       "distance_km": 42,
       "longitude": -118.6018,
       "latitude": 34.1979
     },
     {
       "zip": "91304",
-      "cdi": 4,
-      "responses": 4,
+      "cdi": 3.8,
+      "responses": 92,
       "distance_km": 45,
       "longitude": -118.6332,
       "latitude": 34.224
     },
     {
       "zip": "91306",
-      "cdi": 3.8,
-      "responses": 6,
+      "cdi": 3.9,
+      "responses": 58,
       "distance_km": 42,
       "longitude": -118.5759,
       "latitude": 34.2101
     },
     {
       "zip": "91307",
-      "cdi": 4.5,
-      "responses": 3,
+      "cdi": 3.8,
+      "responses": 72,
       "distance_km": 45,
       "longitude": -118.6786,
       "latitude": 34.2052
     },
     {
       "zip": "91311",
-      "cdi": 3.4,
-      "responses": 8,
+      "cdi": 3.6,
+      "responses": 89,
       "distance_km": 51,
       "longitude": -118.6045,
       "latitude": 34.2856
     },
     {
       "zip": "91316",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 3.8,
+      "responses": 44,
       "distance_km": 36,
       "longitude": -118.516,
       "latitude": 34.1652
     },
     {
       "zip": "91320",
-      "cdi": 3.3,
-      "responses": 3,
+      "cdi": 3.2,
+      "responses": 165,
       "distance_km": 58,
       "longitude": -118.9789,
       "latitude": 34.1416
     },
     {
       "zip": "91321",
-      "cdi": 3.8,
-      "responses": 3,
+      "cdi": 2.7,
+      "responses": 55,
       "distance_km": 57,
       "longitude": -118.4738,
       "latitude": 34.3579
     },
     {
       "zip": "91324",
-      "cdi": 3.4,
-      "responses": 7,
+      "cdi": 3.5,
+      "responses": 60,
       "distance_km": 44,
       "longitude": -118.5502,
       "latitude": 34.2385
     },
     {
       "zip": "91325",
-      "cdi": 3.8,
-      "responses": 2,
+      "cdi": 3.5,
+      "responses": 49,
       "distance_km": 44,
       "longitude": -118.5182,
       "latitude": 34.2369
     },
     {
       "zip": "91326",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 3.4,
+      "responses": 96,
       "distance_km": 49,
       "longitude": -118.5561,
       "latitude": 34.2804
@@ -2489,79 +2817,95 @@
     {
       "zip": "91330",
       "cdi": 3.4,
-      "responses": 1,
+      "responses": 3,
       "distance_km": 44,
       "longitude": -118.527,
       "latitude": 34.2418
     },
     {
       "zip": "91331",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 34,
       "distance_km": 46,
       "longitude": -118.4203,
       "latitude": 34.2558
     },
     {
       "zip": "91335",
-      "cdi": 3.8,
-      "responses": 9,
+      "cdi": 3.7,
+      "responses": 98,
       "distance_km": 40,
       "longitude": -118.5407,
       "latitude": 34.2013
     },
     {
+      "zip": "91340",
+      "cdi": 3.2,
+      "responses": 16,
+      "distance_km": 49,
+      "longitude": -118.4348,
+      "latitude": 34.287
+    },
+    {
       "zip": "91342",
-      "cdi": 2.9,
-      "responses": 10,
+      "cdi": 3.2,
+      "responses": 84,
       "distance_km": 58,
       "longitude": -118.3008,
       "latitude": 34.3503
     },
     {
       "zip": "91343",
-      "cdi": 3.8,
-      "responses": 5,
+      "cdi": 3.2,
+      "responses": 64,
       "distance_km": 44,
       "longitude": -118.4807,
       "latitude": 34.2384
     },
     {
       "zip": "91344",
-      "cdi": 4.3,
-      "responses": 2,
+      "cdi": 3.1,
+      "responses": 85,
       "distance_km": 50,
       "longitude": -118.5062,
       "latitude": 34.2915
     },
     {
       "zip": "91345",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 3.4,
+      "responses": 17,
       "distance_km": 47,
       "longitude": -118.4604,
       "latitude": 34.2665
     },
     {
       "zip": "91350",
-      "cdi": 2.6,
-      "responses": 6,
+      "cdi": 2.7,
+      "responses": 61,
       "distance_km": 64,
       "longitude": -118.5141,
       "latitude": 34.4257
     },
     {
       "zip": "91351",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 31,
       "distance_km": 65,
       "longitude": -118.4646,
       "latitude": 34.4316
     },
     {
+      "zip": "91352",
+      "cdi": 3.3,
+      "responses": 27,
+      "distance_km": 44,
+      "longitude": -118.3544,
+      "latitude": 34.2303
+    },
+    {
       "zip": "91354",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 47,
       "distance_km": 67,
       "longitude": -118.5527,
       "latitude": 34.4522
@@ -2569,23 +2913,23 @@
     {
       "zip": "91355",
       "cdi": 3,
-      "responses": 7,
+      "responses": 128,
       "distance_km": 65,
       "longitude": -118.6064,
       "latitude": 34.4226
     },
     {
       "zip": "91356",
-      "cdi": 4.9,
-      "responses": 2,
+      "cdi": 3.9,
+      "responses": 69,
       "distance_km": 36,
       "longitude": -118.5467,
       "latitude": 34.1539
     },
     {
       "zip": "91360",
-      "cdi": 3.3,
-      "responses": 6,
+      "cdi": 3.2,
+      "responses": 127,
       "distance_km": 56,
       "longitude": -118.8808,
       "latitude": 34.214
@@ -2593,7 +2937,7 @@
     {
       "zip": "91361",
       "cdi": 3.7,
-      "responses": 4,
+      "responses": 83,
       "distance_km": 51,
       "longitude": -118.8782,
       "latitude": 34.146
@@ -2601,63 +2945,79 @@
     {
       "zip": "91362",
       "cdi": 3.4,
-      "responses": 5,
+      "responses": 185,
       "distance_km": 51,
       "longitude": -118.8194,
       "latitude": 34.1925
     },
     {
       "zip": "91364",
-      "cdi": 3,
-      "responses": 4,
+      "cdi": 3.8,
+      "responses": 83,
       "distance_km": 37,
       "longitude": -118.5954,
       "latitude": 34.1551
     },
     {
       "zip": "91367",
-      "cdi": 4.1,
-      "responses": 7,
+      "cdi": 3.8,
+      "responses": 109,
       "distance_km": 40,
       "longitude": -118.616,
       "latitude": 34.1764
     },
     {
       "zip": "91377",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 3.6,
+      "responses": 61,
       "distance_km": 47,
       "longitude": -118.7653,
       "latitude": 34.1859
     },
     {
+      "zip": "91381",
+      "cdi": 3.1,
+      "responses": 40,
+      "distance_km": 59,
+      "longitude": -118.6132,
+      "latitude": 34.368
+    },
+    {
       "zip": "91384",
-      "cdi": 2.5,
-      "responses": 2,
+      "cdi": 2.6,
+      "responses": 54,
       "distance_km": 80,
       "longitude": -118.6444,
       "latitude": 34.5547
     },
     {
       "zip": "91387",
-      "cdi": 2.7,
-      "responses": 5,
+      "cdi": 2.8,
+      "responses": 57,
       "distance_km": 64,
       "longitude": -118.4102,
       "latitude": 34.4233
     },
     {
       "zip": "91390",
-      "cdi": 4.1,
-      "responses": 1,
+      "cdi": 3.2,
+      "responses": 45,
       "distance_km": 75,
       "longitude": -118.3943,
       "latitude": 34.5253
     },
     {
+      "zip": "91401",
+      "cdi": 3.4,
+      "responses": 82,
+      "distance_km": 37,
+      "longitude": -118.4315,
+      "latitude": 34.1781
+    },
+    {
       "zip": "91402",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 3.4,
+      "responses": 29,
       "distance_km": 42,
       "longitude": -118.4447,
       "latitude": 34.2242
@@ -2665,143 +3025,151 @@
     {
       "zip": "91403",
       "cdi": 4,
-      "responses": 5,
+      "responses": 59,
       "distance_km": 34,
       "longitude": -118.463,
       "latitude": 34.1467
     },
     {
       "zip": "91405",
-      "cdi": 3.3,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 50,
       "distance_km": 40,
       "longitude": -118.4479,
       "latitude": 34.2011
     },
     {
       "zip": "91406",
-      "cdi": 2.9,
-      "responses": 5,
+      "cdi": 3.4,
+      "responses": 75,
       "distance_km": 40,
       "longitude": -118.4897,
       "latitude": 34.1988
     },
     {
       "zip": "91411",
-      "cdi": 3.9,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 31,
       "distance_km": 37,
       "longitude": -118.4591,
       "latitude": 34.1778
     },
     {
       "zip": "91423",
-      "cdi": 4.3,
-      "responses": 2,
+      "cdi": 3.7,
+      "responses": 110,
       "distance_km": 34,
       "longitude": -118.4326,
       "latitude": 34.1482
     },
     {
       "zip": "91436",
-      "cdi": 3.3,
-      "responses": 3,
+      "cdi": 3.7,
+      "responses": 37,
       "distance_km": 35,
       "longitude": -118.4943,
       "latitude": 34.15
     },
     {
       "zip": "91501",
-      "cdi": 3.8,
-      "responses": 2,
+      "cdi": 3.4,
+      "responses": 27,
       "distance_km": 43,
       "longitude": -118.2985,
       "latitude": 34.2029
     },
     {
       "zip": "91502",
-      "cdi": 4,
-      "responses": 7,
+      "cdi": 3.6,
+      "responses": 84,
       "distance_km": 40,
       "longitude": -118.3092,
       "latitude": 34.1768
     },
     {
       "zip": "91504",
-      "cdi": 3.1,
-      "responses": 2,
+      "cdi": 3.4,
+      "responses": 43,
       "distance_km": 42,
       "longitude": -118.3289,
       "latitude": 34.2028
     },
     {
       "zip": "91505",
-      "cdi": 4.8,
-      "responses": 3,
+      "cdi": 3.6,
+      "responses": 84,
       "distance_km": 39,
       "longitude": -118.3479,
       "latitude": 34.177
     },
     {
       "zip": "91506",
-      "cdi": 2.8,
-      "responses": 5,
+      "cdi": 3.5,
+      "responses": 46,
       "distance_km": 39,
       "longitude": -118.324,
       "latitude": 34.1713
     },
     {
       "zip": "91601",
-      "cdi": 4,
-      "responses": 5,
+      "cdi": 4.1,
+      "responses": 136,
       "distance_km": 37,
       "longitude": -118.3721,
       "latitude": 34.1682
     },
     {
       "zip": "91602",
-      "cdi": 3.7,
-      "responses": 3,
+      "cdi": 3.8,
+      "responses": 90,
       "distance_km": 36,
       "longitude": -118.366,
       "latitude": 34.1507
     },
     {
       "zip": "91604",
-      "cdi": 3.9,
-      "responses": 7,
+      "cdi": 3.7,
+      "responses": 124,
       "distance_km": 34,
       "longitude": -118.3931,
       "latitude": 34.1395
     },
     {
+      "zip": "91605",
+      "cdi": 3.4,
+      "responses": 29,
+      "distance_km": 41,
+      "longitude": -118.4011,
+      "latitude": 34.2067
+    },
+    {
       "zip": "91606",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 3.2,
+      "responses": 44,
       "distance_km": 39,
       "longitude": -118.389,
       "latitude": 34.1868
     },
     {
       "zip": "91607",
-      "cdi": 3.5,
-      "responses": 5,
+      "cdi": 3.8,
+      "responses": 100,
       "distance_km": 37,
       "longitude": -118.3999,
       "latitude": 34.1664
     },
     {
       "zip": "91608",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 10,
       "distance_km": 35,
       "longitude": -118.3528,
       "latitude": 34.1387
     },
     {
       "zip": "91701",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.6,
+      "responses": 25,
       "distance_km": 86,
       "longitude": -117.6007,
       "latitude": 34.138
@@ -2809,7 +3177,7 @@
     {
       "zip": "91702",
       "cdi": 2,
-      "responses": 3,
+      "responses": 28,
       "distance_km": 60,
       "longitude": -117.9089,
       "latitude": 34.1336
@@ -2817,31 +3185,39 @@
     {
       "zip": "91706",
       "cdi": 2,
-      "responses": 2,
+      "responses": 14,
       "distance_km": 54,
       "longitude": -117.9678,
       "latitude": 34.0985
     },
     {
+      "zip": "91708",
+      "cdi": 2.8,
+      "responses": 13,
+      "distance_km": 76,
+      "longitude": -117.6473,
+      "latitude": 33.9536
+    },
+    {
       "zip": "91709",
-      "cdi": 2.5,
-      "responses": 4,
+      "cdi": 2.8,
+      "responses": 70,
       "distance_km": 69,
       "longitude": -117.7259,
       "latitude": 33.9506
     },
     {
       "zip": "91710",
-      "cdi": 2.1,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 46,
       "distance_km": 75,
       "longitude": -117.6789,
       "latitude": 34.0041
     },
     {
       "zip": "91711",
-      "cdi": 2.8,
-      "responses": 3,
+      "cdi": 2.4,
+      "responses": 44,
       "distance_km": 76,
       "longitude": -117.7155,
       "latitude": 34.1267
@@ -2849,175 +3225,239 @@
     {
       "zip": "91722",
       "cdi": 2,
-      "responses": 1,
+      "responses": 19,
       "distance_km": 59,
       "longitude": -117.9058,
       "latitude": 34.0972
     },
     {
+      "zip": "91723",
+      "cdi": 2,
+      "responses": 17,
+      "distance_km": 60,
+      "longitude": -117.8866,
+      "latitude": 34.0849
+    },
+    {
       "zip": "91724",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 12,
       "distance_km": 62,
       "longitude": -117.8552,
       "latitude": 34.081
     },
     {
       "zip": "91730",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.6,
+      "responses": 85,
       "distance_km": 86,
       "longitude": -117.5795,
       "latitude": 34.0996
     },
     {
       "zip": "91731",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 18,
       "distance_km": 47,
       "longitude": -118.0414,
       "latitude": 34.0789
     },
     {
+      "zip": "91732",
+      "cdi": 2.9,
+      "responses": 18,
+      "distance_km": 49,
+      "longitude": -118.0148,
+      "latitude": 34.0723
+    },
+    {
       "zip": "91733",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 12,
       "distance_km": 44,
       "longitude": -118.0529,
       "latitude": 34.0455
     },
     {
       "zip": "91737",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.5,
+      "responses": 16,
       "distance_km": 88,
       "longitude": -117.5827,
       "latitude": 34.1517
     },
     {
       "zip": "91739",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 32,
       "distance_km": 92,
       "longitude": -117.5256,
       "latitude": 34.1352
     },
     {
+      "zip": "91740",
+      "cdi": 2,
+      "responses": 10,
+      "distance_km": 64,
+      "longitude": -117.8537,
+      "latitude": 34.1185
+    },
+    {
       "zip": "91741",
       "cdi": 2,
-      "responses": 2,
+      "responses": 28,
       "distance_km": 67,
       "longitude": -117.8409,
       "latitude": 34.1543
     },
     {
       "zip": "91744",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.2,
+      "responses": 26,
       "distance_km": 53,
       "longitude": -117.9373,
       "latitude": 34.029
     },
     {
       "zip": "91745",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 37,
       "distance_km": 49,
       "longitude": -117.9759,
       "latitude": 34.0006
     },
     {
+      "zip": "91746",
+      "cdi": 2.3,
+      "responses": 6,
+      "distance_km": 49,
+      "longitude": -117.9886,
+      "latitude": 34.0441
+    },
+    {
+      "zip": "91748",
+      "cdi": 2.4,
+      "responses": 31,
+      "distance_km": 55,
+      "longitude": -117.8986,
+      "latitude": 33.9764
+    },
+    {
       "zip": "91750",
       "cdi": 2.4,
-      "responses": 3,
+      "responses": 37,
       "distance_km": 72,
       "longitude": -117.7622,
       "latitude": 34.1432
     },
     {
       "zip": "91752",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.6,
+      "responses": 23,
       "distance_km": 87,
       "longitude": -117.5337,
       "latitude": 33.9963
     },
     {
       "zip": "91754",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 3,
+      "responses": 43,
       "distance_km": 38,
       "longitude": -118.1459,
       "latitude": 34.0519
     },
     {
-      "zip": "91761",
-      "cdi": 3.4,
+      "zip": "91755",
+      "cdi": 2.8,
+      "responses": 19,
+      "distance_km": 40,
+      "longitude": -118.1147,
+      "latitude": 34.0486
+    },
+    {
+      "zip": "91759",
+      "cdi": 2,
       "responses": 5,
+      "distance_km": 92,
+      "longitude": -117.5761,
+      "latitude": 34.2239
+    },
+    {
+      "zip": "91761",
+      "cdi": 2.8,
+      "responses": 47,
       "distance_km": 83,
       "longitude": -117.5927,
       "latitude": 34.0345
     },
     {
       "zip": "91762",
-      "cdi": 2.5,
-      "responses": 4,
+      "cdi": 2.6,
+      "responses": 39,
       "distance_km": 78,
       "longitude": -117.6353,
       "latitude": 33.9939
     },
     {
       "zip": "91763",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 12,
       "distance_km": 75,
       "longitude": -117.6984,
       "latitude": 34.0722
     },
     {
       "zip": "91764",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 2.7,
+      "responses": 27,
       "distance_km": 83,
       "longitude": -117.6025,
       "latitude": 34.0752
     },
     {
       "zip": "91765",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.1,
+      "responses": 24,
       "distance_km": 62,
       "longitude": -117.8152,
       "latitude": 33.9874
     },
     {
       "zip": "91766",
-      "cdi": 2.2,
-      "responses": 5,
+      "cdi": 2.6,
+      "responses": 37,
       "distance_km": 69,
       "longitude": -117.7572,
       "latitude": 34.0417
     },
     {
       "zip": "91767",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 19,
       "distance_km": 72,
       "longitude": -117.7385,
       "latitude": 34.0815
     },
     {
+      "zip": "91768",
+      "cdi": 2,
+      "responses": 10,
+      "distance_km": 67,
+      "longitude": -117.7892,
+      "latitude": 34.0632
+    },
+    {
       "zip": "91770",
-      "cdi": 3.1,
-      "responses": 4,
+      "cdi": 2.8,
+      "responses": 29,
       "distance_km": 43,
       "longitude": -118.0836,
       "latitude": 34.0643
     },
     {
       "zip": "91773",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 31,
       "distance_km": 67,
       "longitude": -117.8089,
       "latitude": 34.1072
@@ -3025,7 +3465,7 @@
     {
       "zip": "91775",
       "cdi": 2,
-      "responses": 3,
+      "responses": 28,
       "distance_km": 46,
       "longitude": -118.0892,
       "latitude": 34.1146
@@ -3033,15 +3473,15 @@
     {
       "zip": "91776",
       "cdi": 3.1,
-      "responses": 1,
+      "responses": 26,
       "distance_km": 44,
       "longitude": -118.0955,
       "latitude": 34.0897
     },
     {
       "zip": "91780",
-      "cdi": 2.2,
-      "responses": 3,
+      "cdi": 2.9,
+      "responses": 32,
       "distance_km": 47,
       "longitude": -118.0557,
       "latitude": 34.1017
@@ -3049,42 +3489,122 @@
     {
       "zip": "91784",
       "cdi": 2,
-      "responses": 1,
+      "responses": 20,
       "distance_km": 81,
       "longitude": -117.6592,
       "latitude": 34.141
     },
     {
+      "zip": "91786",
+      "cdi": 2.3,
+      "responses": 45,
+      "distance_km": 79,
+      "longitude": -117.6621,
+      "latitude": 34.1052
+    },
+    {
       "zip": "91789",
-      "cdi": 2.2,
-      "responses": 2,
+      "cdi": 2.5,
+      "responses": 24,
       "distance_km": 60,
       "longitude": -117.8541,
       "latitude": 34.0208
     },
     {
+      "zip": "91790",
+      "cdi": 2.3,
+      "responses": 17,
+      "distance_km": 55,
+      "longitude": -117.9376,
+      "latitude": 34.0673
+    },
+    {
       "zip": "91791",
-      "cdi": 1,
-      "responses": 2,
+      "cdi": 2,
+      "responses": 24,
       "distance_km": 58,
       "longitude": -117.8938,
       "latitude": 34.0607
     },
     {
+      "zip": "91792",
+      "cdi": 2.6,
+      "responses": 8,
+      "distance_km": 56,
+      "longitude": -117.9001,
+      "latitude": 34.0254
+    },
+    {
       "zip": "91801",
-      "cdi": 3.2,
-      "responses": 3,
+      "cdi": 2.7,
+      "responses": 57,
       "distance_km": 42,
       "longitude": -118.1282,
       "latitude": 34.0906
     },
     {
-      "zip": "91902",
-      "cdi": 2.5,
+      "zip": "91803",
+      "cdi": 2.9,
+      "responses": 18,
+      "distance_km": 39,
+      "longitude": -118.1462,
+      "latitude": 34.0747
+    },
+    {
+      "zip": "91901",
+      "cdi": 1,
       "responses": 1,
+      "distance_km": 200,
+      "longitude": -116.7152,
+      "latitude": 32.8065
+    },
+    {
+      "zip": "91902",
+      "cdi": 2,
+      "responses": 2,
       "distance_km": 189,
       "longitude": -117.0048,
       "latitude": 32.6741
+    },
+    {
+      "zip": "91910",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 188,
+      "longitude": -117.0555,
+      "latitude": 32.6379
+    },
+    {
+      "zip": "91915",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 196,
+      "longitude": -116.9636,
+      "latitude": 32.6158
+    },
+    {
+      "zip": "91932",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 189,
+      "longitude": -117.1176,
+      "latitude": 32.5793
+    },
+    {
+      "zip": "91941",
+      "cdi": 3.8,
+      "responses": 2,
+      "distance_km": 182,
+      "longitude": -117.0017,
+      "latitude": 32.7612
+    },
+    {
+      "zip": "91942",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 180,
+      "longitude": -117.0168,
+      "latitude": 32.7833
     },
     {
       "zip": "91945",
@@ -3097,15 +3617,31 @@
     {
       "zip": "91977",
       "cdi": 2,
-      "responses": 1,
+      "responses": 2,
       "distance_km": 185,
       "longitude": -116.9956,
       "latitude": 32.7241
     },
     {
+      "zip": "92003",
+      "cdi": 2.6,
+      "responses": 4,
+      "distance_km": 133,
+      "longitude": -117.2,
+      "latitude": 33.2847
+    },
+    {
+      "zip": "92007",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 145,
+      "longitude": -117.27,
+      "latitude": 33.0193
+    },
+    {
       "zip": "92008",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 10,
       "distance_km": 132,
       "longitude": -117.3184,
       "latitude": 33.1467
@@ -3113,39 +3649,111 @@
     {
       "zip": "92009",
       "cdi": 2,
-      "responses": 1,
+      "responses": 16,
       "distance_km": 141,
       "longitude": -117.2447,
       "latitude": 33.0961
     },
     {
       "zip": "92010",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.1,
+      "responses": 7,
       "distance_km": 134,
       "longitude": -117.2847,
       "latitude": 33.1567
     },
     {
-      "zip": "92028",
-      "cdi": 2.2,
+      "zip": "92014",
+      "cdi": 2,
+      "responses": 5,
+      "distance_km": 151,
+      "longitude": -117.2226,
+      "latitude": 32.9801
+    },
+    {
+      "zip": "92019",
+      "cdi": 2.5,
+      "responses": 6,
+      "distance_km": 189,
+      "longitude": -116.8798,
+      "latitude": 32.7804
+    },
+    {
+      "zip": "92020",
+      "cdi": 2,
+      "responses": 3,
+      "distance_km": 182,
+      "longitude": -116.9705,
+      "latitude": 32.7965
+    },
+    {
+      "zip": "92021",
+      "cdi": 3.4,
       "responses": 1,
+      "distance_km": 186,
+      "longitude": -116.8693,
+      "latitude": 32.8392
+    },
+    {
+      "zip": "92024",
+      "cdi": 2,
+      "responses": 8,
+      "distance_km": 143,
+      "longitude": -117.2556,
+      "latitude": 33.0588
+    },
+    {
+      "zip": "92025",
+      "cdi": 2.3,
+      "responses": 6,
+      "distance_km": 158,
+      "longitude": -117.0258,
+      "latitude": 33.0847
+    },
+    {
+      "zip": "92026",
+      "cdi": 2,
+      "responses": 9,
+      "distance_km": 144,
+      "longitude": -117.1137,
+      "latitude": 33.2143
+    },
+    {
+      "zip": "92027",
+      "cdi": 2,
+      "responses": 5,
+      "distance_km": 159,
+      "longitude": -116.9847,
+      "latitude": 33.1373
+    },
+    {
+      "zip": "92028",
+      "cdi": 2.1,
+      "responses": 48,
       "distance_km": 123,
       "longitude": -117.2514,
       "latitude": 33.4049
     },
     {
+      "zip": "92029",
+      "cdi": 2,
+      "responses": 3,
+      "distance_km": 150,
+      "longitude": -117.1323,
+      "latitude": 33.0815
+    },
+    {
       "zip": "92036",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 2,
       "distance_km": 218,
       "longitude": -116.3789,
       "latitude": 32.9447
     },
     {
       "zip": "92037",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 13,
       "distance_km": 158,
       "longitude": -117.2499,
       "latitude": 32.855
@@ -3153,47 +3761,71 @@
     {
       "zip": "92040",
       "cdi": 2,
-      "responses": 1,
+      "responses": 2,
       "distance_km": 180,
       "longitude": -116.8824,
       "latitude": 32.9132
     },
     {
       "zip": "92054",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 2.2,
+      "responses": 14,
       "distance_km": 126,
       "longitude": -117.3555,
       "latitude": 33.1941
     },
     {
-      "zip": "92056",
+      "zip": "92055",
       "cdi": 2.2,
       "responses": 1,
+      "distance_km": 111,
+      "longitude": -117.4088,
+      "latitude": 33.377
+    },
+    {
+      "zip": "92056",
+      "cdi": 2,
+      "responses": 15,
       "distance_km": 131,
       "longitude": -117.2893,
       "latitude": 33.2015
     },
     {
       "zip": "92057",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 23,
       "distance_km": 128,
       "longitude": -117.2903,
       "latitude": 33.2522
     },
     {
+      "zip": "92058",
+      "cdi": 2,
+      "responses": 8,
+      "distance_km": 122,
+      "longitude": -117.3552,
+      "latitude": 33.2668
+    },
+    {
       "zip": "92064",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 6,
       "distance_km": 165,
       "longitude": -117.0207,
       "latitude": 32.9851
     },
     {
+      "zip": "92065",
+      "cdi": 2.7,
+      "responses": 2,
+      "distance_km": 175,
+      "longitude": -116.8481,
+      "latitude": 33.0428
+    },
+    {
       "zip": "92069",
       "cdi": 2,
-      "responses": 1,
+      "responses": 9,
       "distance_km": 143,
       "longitude": -117.1575,
       "latitude": 33.1754
@@ -3201,90 +3833,242 @@
     {
       "zip": "92071",
       "cdi": 2,
-      "responses": 4,
+      "responses": 11,
       "distance_km": 174,
       "longitude": -117.0144,
       "latitude": 32.8655
     },
     {
       "zip": "92075",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 6,
       "distance_km": 147,
       "longitude": -117.2579,
       "latitude": 32.995
     },
     {
+      "zip": "92078",
+      "cdi": 2,
+      "responses": 7,
+      "distance_km": 144,
+      "longitude": -117.1872,
+      "latitude": 33.12
+    },
+    {
       "zip": "92081",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 8,
       "distance_km": 137,
       "longitude": -117.2409,
       "latitude": 33.1648
     },
     {
+      "zip": "92082",
+      "cdi": 2,
+      "responses": 3,
+      "distance_km": 152,
+      "longitude": -116.9945,
+      "latitude": 33.2539
+    },
+    {
+      "zip": "92083",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 134,
+      "longitude": -117.2482,
+      "latitude": 33.1981
+    },
+    {
       "zip": "92084",
       "cdi": 2,
-      "responses": 1,
+      "responses": 9,
       "distance_km": 136,
       "longitude": -117.205,
       "latitude": 33.2218
     },
     {
       "zip": "92101",
-      "cdi": 2.7,
-      "responses": 2,
+      "cdi": 2.1,
+      "responses": 19,
       "distance_km": 174,
       "longitude": -117.1693,
       "latitude": 32.7234
     },
     {
+      "zip": "92102",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 178,
+      "longitude": -117.1186,
+      "latitude": 32.7171
+    },
+    {
       "zip": "92103",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 4,
       "distance_km": 172,
       "longitude": -117.1668,
       "latitude": 32.7473
     },
     {
       "zip": "92104",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 3,
       "distance_km": 175,
       "longitude": -117.1267,
       "latitude": 32.7428
     },
     {
-      "zip": "92108",
-      "cdi": 2.5,
+      "zip": "92106",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 171,
+      "longitude": -117.2322,
+      "latitude": 32.709
+    },
+    {
+      "zip": "92107",
+      "cdi": 2,
       "responses": 2,
+      "distance_km": 168,
+      "longitude": -117.2434,
+      "latitude": 32.7416
+    },
+    {
+      "zip": "92108",
+      "cdi": 2,
+      "responses": 10,
       "distance_km": 172,
       "longitude": -117.1438,
       "latitude": 32.7736
     },
     {
-      "zip": "92119",
-      "cdi": 2.2,
+      "zip": "92109",
+      "cdi": 2.4,
+      "responses": 7,
+      "distance_km": 164,
+      "longitude": -117.2336,
+      "latitude": 32.7914
+    },
+    {
+      "zip": "92113",
+      "cdi": 3.1,
       "responses": 1,
+      "distance_km": 179,
+      "longitude": -117.1182,
+      "latitude": 32.697
+    },
+    {
+      "zip": "92116",
+      "cdi": 2.7,
+      "responses": 1,
+      "distance_km": 174,
+      "longitude": -117.1232,
+      "latitude": 32.7649
+    },
+    {
+      "zip": "92117",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 164,
+      "longitude": -117.2,
+      "latitude": 32.8249
+    },
+    {
+      "zip": "92118",
+      "cdi": 2.7,
+      "responses": 2,
+      "distance_km": 179,
+      "longitude": -117.1611,
+      "latitude": 32.668
+    },
+    {
+      "zip": "92119",
+      "cdi": 2,
+      "responses": 4,
       "distance_km": 177,
       "longitude": -117.0302,
       "latitude": 32.8067
     },
     {
+      "zip": "92120",
+      "cdi": 2,
+      "responses": 4,
+      "distance_km": 175,
+      "longitude": -117.0726,
+      "latitude": 32.7945
+    },
+    {
+      "zip": "92121",
+      "cdi": 3.4,
+      "responses": 1,
+      "distance_km": 158,
+      "longitude": -117.2016,
+      "latitude": 32.8981
+    },
+    {
+      "zip": "92122",
+      "cdi": 2,
+      "responses": 7,
+      "distance_km": 161,
+      "longitude": -117.2102,
+      "latitude": 32.8568
+    },
+    {
+      "zip": "92123",
+      "cdi": 2,
+      "responses": 5,
+      "distance_km": 170,
+      "longitude": -117.1352,
+      "latitude": 32.8068
+    },
+    {
+      "zip": "92124",
+      "cdi": 2.2,
+      "responses": 3,
+      "distance_km": 171,
+      "longitude": -117.0945,
+      "latitude": 32.8237
+    },
+    {
       "zip": "92127",
       "cdi": 2,
-      "responses": 1,
+      "responses": 4,
       "distance_km": 155,
       "longitude": -117.1222,
       "latitude": 33.023
     },
     {
+      "zip": "92128",
+      "cdi": 2,
+      "responses": 8,
+      "distance_km": 160,
+      "longitude": -117.0728,
+      "latitude": 32.9965
+    },
+    {
       "zip": "92129",
       "cdi": 2,
-      "responses": 2,
+      "responses": 8,
       "distance_km": 158,
       "longitude": -117.1277,
       "latitude": 32.9681
+    },
+    {
+      "zip": "92130",
+      "cdi": 2,
+      "responses": 9,
+      "distance_km": 154,
+      "longitude": -117.2056,
+      "latitude": 32.9492
+    },
+    {
+      "zip": "92131",
+      "cdi": 2,
+      "responses": 4,
+      "distance_km": 166,
+      "longitude": -117.0681,
+      "latitude": 32.9192
     },
     {
       "zip": "92154",
@@ -3296,96 +4080,240 @@
     },
     {
       "zip": "92173",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.1,
+      "responses": 2,
       "distance_km": 195,
       "longitude": -117.0504,
       "latitude": 32.5547
     },
     {
+      "zip": "92201",
+      "cdi": 2,
+      "responses": 7,
+      "distance_km": 207,
+      "longitude": -116.2345,
+      "latitude": 33.7076
+    },
+    {
       "zip": "92203",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 2,
       "distance_km": 206,
       "longitude": -116.2417,
       "latitude": 33.7518
     },
     {
+      "zip": "92210",
+      "cdi": 2,
+      "responses": 3,
+      "distance_km": 197,
+      "longitude": -116.3398,
+      "latitude": 33.702
+    },
+    {
+      "zip": "92211",
+      "cdi": 2,
+      "responses": 4,
+      "distance_km": 197,
+      "longitude": -116.3302,
+      "latitude": 33.7643
+    },
+    {
+      "zip": "92220",
+      "cdi": 2,
+      "responses": 5,
+      "distance_km": 149,
+      "longitude": -116.8517,
+      "latitude": 33.9415
+    },
+    {
       "zip": "92223",
       "cdi": 2,
-      "responses": 2,
+      "responses": 25,
       "distance_km": 136,
       "longitude": -116.9928,
       "latitude": 33.9175
     },
     {
       "zip": "92234",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.2,
+      "responses": 3,
       "distance_km": 185,
       "longitude": -116.4665,
       "latitude": 33.8157
     },
     {
+      "zip": "92236",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 213,
+      "longitude": -116.1684,
+      "latitude": 33.6893
+    },
+    {
+      "zip": "92240",
+      "cdi": 2.5,
+      "responses": 2,
+      "distance_km": 179,
+      "longitude": -116.5297,
+      "latitude": 33.9626
+    },
+    {
+      "zip": "92241",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 197,
+      "longitude": -116.3338,
+      "latitude": 33.8659
+    },
+    {
+      "zip": "92252",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 203,
+      "longitude": -116.288,
+      "latitude": 34.1567
+    },
+    {
       "zip": "92253",
       "cdi": 2,
-      "responses": 3,
+      "responses": 10,
       "distance_km": 203,
       "longitude": -116.2811,
       "latitude": 33.6545
     },
     {
+      "zip": "92260",
+      "cdi": 2,
+      "responses": 4,
+      "distance_km": 192,
+      "longitude": -116.3971,
+      "latitude": 33.689
+    },
+    {
       "zip": "92262",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2.1,
+      "responses": 10,
       "distance_km": 175,
       "longitude": -116.5683,
       "latitude": 33.8625
     },
     {
       "zip": "92264",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 14,
       "distance_km": 179,
       "longitude": -116.536,
       "latitude": 33.7409
     },
     {
+      "zip": "92270",
+      "cdi": 2,
+      "responses": 7,
+      "distance_km": 189,
+      "longitude": -116.4228,
+      "latitude": 33.7672
+    },
+    {
+      "zip": "92276",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 192,
+      "longitude": -116.3798,
+      "latitude": 33.8244
+    },
+    {
+      "zip": "92277",
+      "cdi": 1,
+      "responses": 2,
+      "distance_km": 252,
+      "longitude": -115.7608,
+      "latitude": 34.1988
+    },
+    {
       "zip": "92284",
       "cdi": 2,
-      "responses": 2,
+      "responses": 7,
       "distance_km": 187,
       "longitude": -116.4682,
       "latitude": 34.172
     },
     {
-      "zip": "92307",
+      "zip": "92301",
       "cdi": 2.7,
-      "responses": 1,
+      "responses": 8,
+      "distance_km": 124,
+      "longitude": -117.5298,
+      "latitude": 34.6685
+    },
+    {
+      "zip": "92307",
+      "cdi": 2.2,
+      "responses": 18,
       "distance_km": 147,
       "longitude": -117.1313,
       "latitude": 34.5925
     },
     {
+      "zip": "92308",
+      "cdi": 2.1,
+      "responses": 18,
+      "distance_km": 136,
+      "longitude": -117.1568,
+      "latitude": 34.4256
+    },
+    {
       "zip": "92313",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 13,
       "distance_km": 108,
       "longitude": -117.3135,
       "latitude": 34.0313
     },
     {
+      "zip": "92314",
+      "cdi": 2,
+      "responses": 10,
+      "distance_km": 150,
+      "longitude": -116.9146,
+      "latitude": 34.2734
+    },
+    {
+      "zip": "92316",
+      "cdi": 2.9,
+      "responses": 8,
+      "distance_km": 101,
+      "longitude": -117.3933,
+      "latitude": 34.0592
+    },
+    {
       "zip": "92320",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 6,
       "distance_km": 131,
       "longitude": -117.0491,
       "latitude": 33.9868
     },
     {
-      "zip": "92324",
-      "cdi": 4.6,
+      "zip": "92321",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 127,
+      "longitude": -117.1649,
+      "latitude": 34.2432
+    },
+    {
+      "zip": "92322",
+      "cdi": 2.7,
       "responses": 1,
+      "distance_km": 113,
+      "longitude": -117.3277,
+      "latitude": 34.2329
+    },
+    {
+      "zip": "92324",
+      "cdi": 2.7,
+      "responses": 27,
       "distance_km": 111,
       "longitude": -117.285,
       "latitude": 34.0312
@@ -3393,26 +4321,34 @@
     {
       "zip": "92325",
       "cdi": 2.6,
-      "responses": 2,
+      "responses": 18,
       "distance_km": 116,
       "longitude": -117.2925,
       "latitude": 34.2462
     },
     {
       "zip": "92335",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.7,
+      "responses": 31,
       "distance_km": 96,
       "longitude": -117.4664,
       "latitude": 34.0869
     },
     {
       "zip": "92336",
-      "cdi": 2.5,
-      "responses": 4,
+      "cdi": 2.6,
+      "responses": 56,
       "distance_km": 98,
       "longitude": -117.4621,
       "latitude": 34.1352
+    },
+    {
+      "zip": "92337",
+      "cdi": 2,
+      "responses": 12,
+      "distance_km": 94,
+      "longitude": -117.4713,
+      "latitude": 34.0492
     },
     {
       "zip": "92339",
@@ -3423,28 +4359,68 @@
       "latitude": 34.0897
     },
     {
+      "zip": "92342",
+      "cdi": 2,
+      "responses": 1,
+      "distance_km": 144,
+      "longitude": -117.3544,
+      "latitude": 34.7755
+    },
+    {
+      "zip": "92344",
+      "cdi": 2,
+      "responses": 9,
+      "distance_km": 114,
+      "longitude": -117.4051,
+      "latitude": 34.3913
+    },
+    {
       "zip": "92345",
-      "cdi": 3.7,
-      "responses": 2,
+      "cdi": 2.1,
+      "responses": 18,
       "distance_km": 122,
       "longitude": -117.3081,
       "latitude": 34.3858
     },
     {
+      "zip": "92346",
+      "cdi": 2.3,
+      "responses": 21,
+      "distance_km": 122,
+      "longitude": -117.1782,
+      "latitude": 34.1187
+    },
+    {
+      "zip": "92352",
+      "cdi": 2.7,
+      "responses": 10,
+      "distance_km": 126,
+      "longitude": -117.1928,
+      "latitude": 34.2684
+    },
+    {
       "zip": "92354",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 20,
       "distance_km": 114,
       "longitude": -117.2514,
       "latitude": 34.05
     },
     {
       "zip": "92358",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 4,
       "distance_km": 97,
       "longitude": -117.5357,
       "latitude": 34.27
+    },
+    {
+      "zip": "92359",
+      "cdi": 2.5,
+      "responses": 9,
+      "distance_km": 131,
+      "longitude": -117.0827,
+      "latitude": 34.1151
     },
     {
       "zip": "92365",
@@ -3463,73 +4439,129 @@
       "latitude": 34.6666
     },
     {
-      "zip": "92373",
+      "zip": "92371",
       "cdi": 2,
-      "responses": 3,
+      "responses": 10,
+      "distance_km": 108,
+      "longitude": -117.5409,
+      "latitude": 34.456
+    },
+    {
+      "zip": "92372",
+      "cdi": 2,
+      "responses": 4,
+      "distance_km": 100,
+      "longitude": -117.6316,
+      "latitude": 34.4412
+    },
+    {
+      "zip": "92373",
+      "cdi": 2.4,
+      "responses": 55,
       "distance_km": 122,
       "longitude": -117.1528,
       "latitude": 34.0045
     },
     {
       "zip": "92374",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.1,
+      "responses": 35,
       "distance_km": 122,
       "longitude": -117.1719,
       "latitude": 34.0685
     },
     {
       "zip": "92376",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.3,
+      "responses": 30,
       "distance_km": 104,
       "longitude": -117.3802,
       "latitude": 34.1107
     },
     {
+      "zip": "92377",
+      "cdi": 2,
+      "responses": 7,
+      "distance_km": 103,
+      "longitude": -117.4055,
+      "latitude": 34.1549
+    },
+    {
       "zip": "92382",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 4,
       "distance_km": 128,
       "longitude": -117.1343,
       "latitude": 34.1955
     },
     {
-      "zip": "92394",
-      "cdi": 3.4,
+      "zip": "92385",
+      "cdi": 2,
       "responses": 1,
+      "distance_km": 130,
+      "longitude": -117.1234,
+      "latitude": 34.2098
+    },
+    {
+      "zip": "92392",
+      "cdi": 2.3,
+      "responses": 21,
+      "distance_km": 119,
+      "longitude": -117.4075,
+      "latitude": 34.4796
+    },
+    {
+      "zip": "92394",
+      "cdi": 2,
+      "responses": 7,
       "distance_km": 130,
       "longitude": -117.3349,
       "latitude": 34.5608
     },
     {
+      "zip": "92395",
+      "cdi": 2.7,
+      "responses": 8,
+      "distance_km": 129,
+      "longitude": -117.2941,
+      "latitude": 34.5029
+    },
+    {
       "zip": "92397",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.5,
+      "responses": 12,
       "distance_km": 98,
       "longitude": -117.5876,
       "latitude": 34.3483
     },
     {
       "zip": "92399",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 26,
       "distance_km": 136,
       "longitude": -117.0077,
       "latitude": 34.0385
     },
     {
+      "zip": "92401",
+      "cdi": 2.8,
+      "responses": 9,
+      "distance_km": 112,
+      "longitude": -117.291,
+      "latitude": 34.1057
+    },
+    {
       "zip": "92404",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 21,
       "distance_km": 115,
       "longitude": -117.2742,
       "latitude": 34.1772
     },
     {
       "zip": "92405",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 10,
       "distance_km": 112,
       "longitude": -117.304,
       "latitude": 34.1462
@@ -3537,87 +4569,111 @@
     {
       "zip": "92407",
       "cdi": 2.7,
-      "responses": 1,
+      "responses": 51,
       "distance_km": 112,
       "longitude": -117.3086,
       "latitude": 34.1726
     },
     {
-      "zip": "92501",
-      "cdi": 2.2,
+      "zip": "92408",
+      "cdi": 2.6,
+      "responses": 8,
+      "distance_km": 114,
+      "longitude": -117.2637,
+      "latitude": 34.0845
+    },
+    {
+      "zip": "92410",
+      "cdi": 2.5,
+      "responses": 12,
+      "distance_km": 112,
+      "longitude": -117.2936,
+      "latitude": 34.112
+    },
+    {
+      "zip": "92411",
+      "cdi": 2.5,
       "responses": 2,
+      "distance_km": 109,
+      "longitude": -117.3238,
+      "latitude": 34.1222
+    },
+    {
+      "zip": "92501",
+      "cdi": 3,
+      "responses": 89,
       "distance_km": 102,
       "longitude": -117.3729,
       "latitude": 33.9953
     },
     {
       "zip": "92503",
-      "cdi": 3,
-      "responses": 4,
+      "cdi": 2.9,
+      "responses": 58,
       "distance_km": 94,
       "longitude": -117.4468,
       "latitude": 33.8897
     },
     {
       "zip": "92504",
-      "cdi": 3,
-      "responses": 3,
+      "cdi": 2.5,
+      "responses": 45,
       "distance_km": 99,
       "longitude": -117.3988,
       "latitude": 33.907
     },
     {
       "zip": "92505",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.9,
+      "responses": 37,
       "distance_km": 90,
       "longitude": -117.495,
       "latitude": 33.9342
     },
     {
       "zip": "92506",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.7,
+      "responses": 53,
       "distance_km": 102,
       "longitude": -117.3618,
       "latitude": 33.9345
     },
     {
       "zip": "92507",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 52,
       "distance_km": 106,
       "longitude": -117.323,
       "latitude": 33.9529
     },
     {
       "zip": "92508",
-      "cdi": 3.8,
-      "responses": 4,
+      "cdi": 2.9,
+      "responses": 24,
       "distance_km": 105,
       "longitude": -117.3251,
       "latitude": 33.8923
     },
     {
       "zip": "92509",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 38,
       "distance_km": 96,
       "longitude": -117.4456,
       "latitude": 34.0034
     },
     {
       "zip": "92518",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 3,
       "distance_km": 110,
       "longitude": -117.2732,
       "latitude": 33.8851
     },
     {
       "zip": "92530",
-      "cdi": 2.4,
-      "responses": 2,
+      "cdi": 2.9,
+      "responses": 31,
       "distance_km": 103,
       "longitude": -117.3958,
       "latitude": 33.6073
@@ -3625,7 +4681,7 @@
     {
       "zip": "92532",
       "cdi": 2,
-      "responses": 1,
+      "responses": 5,
       "distance_km": 107,
       "longitude": -117.3192,
       "latitude": 33.6997
@@ -3633,47 +4689,71 @@
     {
       "zip": "92543",
       "cdi": 2.7,
-      "responses": 1,
+      "responses": 20,
       "distance_km": 138,
       "longitude": -116.9792,
       "latitude": 33.7023
     },
     {
       "zip": "92544",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 2.7,
+      "responses": 33,
       "distance_km": 147,
       "longitude": -116.8984,
       "latitude": 33.6444
     },
     {
       "zip": "92545",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 35,
       "distance_km": 132,
       "longitude": -117.0433,
       "latitude": 33.7327
     },
     {
-      "zip": "92553",
-      "cdi": 1,
+      "zip": "92548",
+      "cdi": 3,
+      "responses": 3,
+      "distance_km": 126,
+      "longitude": -117.1105,
+      "latitude": 33.7605
+    },
+    {
+      "zip": "92549",
+      "cdi": 2.2,
       "responses": 1,
+      "distance_km": 156,
+      "longitude": -116.7772,
+      "latitude": 33.7836
+    },
+    {
+      "zip": "92551",
+      "cdi": 2.6,
+      "responses": 11,
+      "distance_km": 114,
+      "longitude": -117.2262,
+      "latitude": 33.8811
+    },
+    {
+      "zip": "92553",
+      "cdi": 2.6,
+      "responses": 28,
       "distance_km": 113,
       "longitude": -117.2454,
       "latitude": 33.9229
     },
     {
       "zip": "92555",
-      "cdi": 2.6,
-      "responses": 4,
+      "cdi": 2.9,
+      "responses": 28,
       "distance_km": 124,
       "longitude": -117.1267,
       "latitude": 33.9081
     },
     {
       "zip": "92557",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.6,
+      "responses": 21,
       "distance_km": 112,
       "longitude": -117.2589,
       "latitude": 33.9719
@@ -3681,159 +4761,223 @@
     {
       "zip": "92562",
       "cdi": 2,
-      "responses": 3,
+      "responses": 71,
       "distance_km": 116,
       "longitude": -117.2676,
       "latitude": 33.5488
     },
     {
       "zip": "92563",
-      "cdi": 3.4,
-      "responses": 2,
+      "cdi": 2.3,
+      "responses": 40,
       "distance_km": 126,
       "longitude": -117.1465,
       "latitude": 33.5807
     },
     {
+      "zip": "92567",
+      "cdi": 2,
+      "responses": 5,
+      "distance_km": 126,
+      "longitude": -117.0994,
+      "latitude": 33.8103
+    },
+    {
       "zip": "92570",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 2.6,
+      "responses": 19,
       "distance_km": 106,
       "longitude": -117.3209,
       "latitude": 33.7846
     },
     {
       "zip": "92571",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.6,
+      "responses": 25,
       "distance_km": 118,
       "longitude": -117.1897,
       "latitude": 33.8339
     },
     {
+      "zip": "92582",
+      "cdi": 2.3,
+      "responses": 10,
+      "distance_km": 134,
+      "longitude": -117.0127,
+      "latitude": 33.8093
+    },
+    {
       "zip": "92583",
-      "cdi": 3.8,
-      "responses": 2,
+      "cdi": 2.5,
+      "responses": 34,
       "distance_km": 143,
       "longitude": -116.9195,
       "latitude": 33.7928
     },
     {
+      "zip": "92584",
+      "cdi": 2.5,
+      "responses": 45,
+      "distance_km": 121,
+      "longitude": -117.1784,
+      "latitude": 33.6594
+    },
+    {
+      "zip": "92585",
+      "cdi": 2.5,
+      "responses": 9,
+      "distance_km": 120,
+      "longitude": -117.1713,
+      "latitude": 33.7423
+    },
+    {
       "zip": "92586",
-      "cdi": 2.2,
-      "responses": 2,
+      "cdi": 2.7,
+      "responses": 20,
       "distance_km": 118,
       "longitude": -117.2002,
       "latitude": 33.707
     },
     {
+      "zip": "92587",
+      "cdi": 2.3,
+      "responses": 11,
+      "distance_km": 114,
+      "longitude": -117.25,
+      "latitude": 33.696
+    },
+    {
+      "zip": "92590",
+      "cdi": 2.4,
+      "responses": 25,
+      "distance_km": 123,
+      "longitude": -117.2186,
+      "latitude": 33.479
+    },
+    {
       "zip": "92591",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 34,
       "distance_km": 130,
       "longitude": -117.1101,
       "latitude": 33.5323
     },
     {
       "zip": "92592",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 54,
       "distance_km": 140,
       "longitude": -117.0131,
       "latitude": 33.5072
     },
     {
       "zip": "92595",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 34,
       "distance_km": 114,
       "longitude": -117.261,
       "latitude": 33.6189
     },
     {
+      "zip": "92596",
+      "cdi": 2.3,
+      "responses": 13,
+      "distance_km": 131,
+      "longitude": -117.0731,
+      "latitude": 33.6355
+    },
+    {
       "zip": "92602",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.5,
+      "responses": 28,
       "distance_km": 68,
       "longitude": -117.7446,
       "latitude": 33.7475
     },
     {
       "zip": "92603",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.6,
+      "responses": 30,
       "distance_km": 68,
       "longitude": -117.7908,
       "latitude": 33.626
     },
     {
+      "zip": "92604",
+      "cdi": 2.8,
+      "responses": 34,
+      "distance_km": 66,
+      "longitude": -117.7886,
+      "latitude": 33.6881
+    },
+    {
       "zip": "92606",
-      "cdi": 2.7,
-      "responses": 14,
+      "cdi": 3.1,
+      "responses": 145,
       "distance_km": 63,
       "longitude": -117.8169,
       "latitude": 33.6862
     },
     {
       "zip": "92610",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.4,
+      "responses": 26,
       "distance_km": 76,
       "longitude": -117.6655,
       "latitude": 33.7062
     },
     {
       "zip": "92612",
-      "cdi": 3.6,
-      "responses": 2,
+      "cdi": 3.2,
+      "responses": 54,
       "distance_km": 63,
       "longitude": -117.8261,
       "latitude": 33.6604
     },
     {
       "zip": "92614",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 60,
       "distance_km": 62,
       "longitude": -117.8327,
       "latitude": 33.6818
     },
     {
       "zip": "92617",
-      "cdi": 3.4,
-      "responses": 2,
+      "cdi": 3.1,
+      "responses": 51,
       "distance_km": 63,
       "longitude": -117.8425,
       "latitude": 33.642
     },
     {
       "zip": "92618",
-      "cdi": 3,
-      "responses": 8,
+      "cdi": 2.8,
+      "responses": 114,
       "distance_km": 71,
       "longitude": -117.7254,
       "latitude": 33.6827
     },
     {
       "zip": "92620",
-      "cdi": 3.4,
-      "responses": 3,
+      "cdi": 3.1,
+      "responses": 71,
       "distance_km": 68,
       "longitude": -117.7569,
       "latitude": 33.709
     },
     {
       "zip": "92624",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 2.7,
+      "responses": 23,
       "distance_km": 86,
       "longitude": -117.666,
       "latitude": 33.459
     },
     {
       "zip": "92625",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.3,
+      "responses": 21,
       "distance_km": 63,
       "longitude": -117.8656,
       "latitude": 33.6016
@@ -3841,15 +4985,15 @@
     {
       "zip": "92626",
       "cdi": 2.9,
-      "responses": 11,
+      "responses": 125,
       "distance_km": 56,
       "longitude": -117.9086,
       "latitude": 33.6791
     },
     {
       "zip": "92627",
-      "cdi": 2,
-      "responses": 7,
+      "cdi": 2.6,
+      "responses": 71,
       "distance_km": 56,
       "longitude": -117.9203,
       "latitude": 33.6482
@@ -3857,23 +5001,23 @@
     {
       "zip": "92629",
       "cdi": 2.8,
-      "responses": 4,
+      "responses": 95,
       "distance_km": 82,
       "longitude": -117.705,
       "latitude": 33.4772
     },
     {
       "zip": "92630",
-      "cdi": 2.7,
-      "responses": 10,
+      "cdi": 2.8,
+      "responses": 190,
       "distance_km": 76,
       "longitude": -117.6857,
       "latitude": 33.6461
     },
     {
       "zip": "92637",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 55,
       "distance_km": 74,
       "longitude": -117.7299,
       "latitude": 33.6083
@@ -3881,71 +5025,95 @@
     {
       "zip": "92646",
       "cdi": 2.9,
-      "responses": 5,
+      "responses": 126,
       "distance_km": 51,
       "longitude": -117.9682,
       "latitude": 33.665
     },
     {
       "zip": "92647",
-      "cdi": 3.3,
-      "responses": 6,
+      "cdi": 3,
+      "responses": 130,
       "distance_km": 46,
       "longitude": -118.0066,
       "latitude": 33.7236
     },
     {
       "zip": "92648",
-      "cdi": 2.5,
-      "responses": 4,
+      "cdi": 2.9,
+      "responses": 134,
       "distance_km": 47,
       "longitude": -118.0126,
       "latitude": 33.6824
     },
     {
       "zip": "92649",
-      "cdi": 2.9,
-      "responses": 3,
+      "cdi": 2.8,
+      "responses": 74,
       "distance_km": 43,
       "longitude": -118.0445,
       "latitude": 33.7211
     },
     {
       "zip": "92651",
-      "cdi": 3.1,
-      "responses": 3,
+      "cdi": 3,
+      "responses": 98,
       "distance_km": 72,
       "longitude": -117.7723,
       "latitude": 33.5588
     },
     {
       "zip": "92653",
-      "cdi": 3.2,
-      "responses": 5,
+      "cdi": 2.8,
+      "responses": 65,
       "distance_km": 77,
       "longitude": -117.699,
       "latitude": 33.5925
     },
     {
+      "zip": "92655",
+      "cdi": 3.5,
+      "responses": 8,
+      "distance_km": 47,
+      "longitude": -117.985,
+      "latitude": 33.745
+    },
+    {
       "zip": "92656",
-      "cdi": 3.2,
-      "responses": 9,
+      "cdi": 3,
+      "responses": 178,
       "distance_km": 75,
       "longitude": -117.7314,
       "latitude": 33.5749
     },
     {
+      "zip": "92657",
+      "cdi": 2.9,
+      "responses": 9,
+      "distance_km": 66,
+      "longitude": -117.8287,
+      "latitude": 33.5899
+    },
+    {
       "zip": "92660",
-      "cdi": 3.9,
-      "responses": 2,
+      "cdi": 3.2,
+      "responses": 81,
       "distance_km": 60,
       "longitude": -117.8758,
       "latitude": 33.6327
     },
     {
+      "zip": "92661",
+      "cdi": 3.3,
+      "responses": 10,
+      "distance_km": 60,
+      "longitude": -117.9013,
+      "latitude": 33.6016
+    },
+    {
       "zip": "92662",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 3.4,
+      "responses": 5,
       "distance_km": 61,
       "longitude": -117.891,
       "latitude": 33.6038
@@ -3953,319 +5121,367 @@
     {
       "zip": "92663",
       "cdi": 2.9,
-      "responses": 2,
+      "responses": 31,
       "distance_km": 57,
       "longitude": -117.93,
       "latitude": 33.623
     },
     {
       "zip": "92672",
-      "cdi": 2.9,
-      "responses": 4,
+      "cdi": 2.5,
+      "responses": 92,
       "distance_km": 99,
       "longitude": -117.5539,
       "latitude": 33.3967
     },
     {
+      "zip": "92673",
+      "cdi": 2.6,
+      "responses": 31,
+      "distance_km": 90,
+      "longitude": -117.6116,
+      "latitude": 33.4663
+    },
+    {
       "zip": "92675",
-      "cdi": 2.1,
-      "responses": 2,
+      "cdi": 2.7,
+      "responses": 75,
       "distance_km": 91,
       "longitude": -117.5452,
       "latitude": 33.5655
     },
     {
-      "zip": "92677",
+      "zip": "92676",
       "cdi": 2.5,
       "responses": 7,
+      "distance_km": 80,
+      "longitude": -117.6079,
+      "latitude": 33.745
+    },
+    {
+      "zip": "92677",
+      "cdi": 2.9,
+      "responses": 215,
       "distance_km": 80,
       "longitude": -117.7041,
       "latitude": 33.5268
     },
     {
       "zip": "92679",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.5,
+      "responses": 48,
       "distance_km": 87,
       "longitude": -117.5627,
       "latitude": 33.6526
     },
     {
       "zip": "92683",
-      "cdi": 2.7,
-      "responses": 12,
+      "cdi": 3,
+      "responses": 104,
       "distance_km": 46,
       "longitude": -117.994,
       "latitude": 33.7525
     },
     {
       "zip": "92688",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.1,
+      "responses": 47,
       "distance_km": 83,
       "longitude": -117.611,
       "latitude": 33.6297
     },
     {
       "zip": "92691",
-      "cdi": 3.1,
-      "responses": 5,
+      "cdi": 2.9,
+      "responses": 114,
       "distance_km": 79,
       "longitude": -117.6662,
       "latitude": 33.6105
     },
     {
       "zip": "92692",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.8,
+      "responses": 173,
       "distance_km": 81,
       "longitude": -117.6431,
       "latitude": 33.6099
     },
     {
       "zip": "92694",
-      "cdi": 3,
-      "responses": 5,
+      "cdi": 2.8,
+      "responses": 57,
       "distance_km": 84,
       "longitude": -117.6418,
       "latitude": 33.5524
     },
     {
+      "zip": "92697",
+      "cdi": 2.7,
+      "responses": 2,
+      "distance_km": 63,
+      "longitude": -117.8414,
+      "latitude": 33.647
+    },
+    {
       "zip": "92701",
-      "cdi": 3.4,
-      "responses": 5,
+      "cdi": 2.8,
+      "responses": 56,
       "distance_km": 58,
       "longitude": -117.8587,
       "latitude": 33.7484
     },
     {
       "zip": "92703",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.5,
+      "responses": 26,
       "distance_km": 54,
       "longitude": -117.9056,
       "latitude": 33.7486
     },
     {
       "zip": "92704",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.9,
+      "responses": 43,
       "distance_km": 54,
       "longitude": -117.9084,
       "latitude": 33.7208
     },
     {
       "zip": "92705",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.5,
+      "responses": 53,
       "distance_km": 62,
       "longitude": -117.814,
       "latitude": 33.7568
     },
     {
       "zip": "92706",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 2.6,
+      "responses": 27,
       "distance_km": 55,
       "longitude": -117.8813,
       "latitude": 33.766
     },
     {
       "zip": "92707",
-      "cdi": 3.3,
-      "responses": 4,
+      "cdi": 2.8,
+      "responses": 30,
       "distance_km": 58,
       "longitude": -117.871,
       "latitude": 33.7075
     },
     {
       "zip": "92708",
-      "cdi": 2,
-      "responses": 5,
+      "cdi": 2.9,
+      "responses": 112,
       "distance_km": 51,
       "longitude": -117.9514,
       "latitude": 33.7103
     },
     {
       "zip": "92780",
-      "cdi": 3,
-      "responses": 6,
+      "cdi": 2.6,
+      "responses": 79,
       "distance_km": 62,
       "longitude": -117.8192,
       "latitude": 33.7357
     },
     {
       "zip": "92782",
-      "cdi": 2.5,
-      "responses": 4,
+      "cdi": 2.7,
+      "responses": 45,
       "distance_km": 64,
       "longitude": -117.8002,
       "latitude": 33.7261
     },
     {
       "zip": "92801",
-      "cdi": 3.4,
-      "responses": 4,
+      "cdi": 2.8,
+      "responses": 39,
       "distance_km": 48,
       "longitude": -117.9517,
       "latitude": 33.8449
     },
     {
       "zip": "92802",
-      "cdi": 2.4,
-      "responses": 5,
+      "cdi": 2.7,
+      "responses": 68,
       "distance_km": 51,
       "longitude": -117.9234,
       "latitude": 33.8081
     },
     {
       "zip": "92804",
-      "cdi": 2.1,
-      "responses": 3,
+      "cdi": 3.1,
+      "responses": 65,
       "distance_km": 46,
       "longitude": -117.9746,
       "latitude": 33.8187
     },
     {
       "zip": "92805",
-      "cdi": 3.6,
-      "responses": 5,
+      "cdi": 3,
+      "responses": 110,
       "distance_km": 52,
       "longitude": -117.9056,
       "latitude": 33.8298
     },
     {
       "zip": "92806",
-      "cdi": 2.7,
-      "responses": 3,
+      "cdi": 3,
+      "responses": 47,
       "distance_km": 56,
       "longitude": -117.8702,
       "latitude": 33.8384
     },
     {
       "zip": "92807",
-      "cdi": 2.5,
-      "responses": 2,
+      "cdi": 2.3,
+      "responses": 58,
       "distance_km": 63,
       "longitude": -117.7892,
       "latitude": 33.85
     },
     {
       "zip": "92808",
-      "cdi": 2.2,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 25,
       "distance_km": 68,
       "longitude": -117.7365,
       "latitude": 33.854
     },
     {
       "zip": "92821",
-      "cdi": 2.4,
-      "responses": 2,
+      "cdi": 2.9,
+      "responses": 80,
       "distance_km": 55,
       "longitude": -117.8846,
       "latitude": 33.9276
     },
     {
       "zip": "92823",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 5,
       "distance_km": 62,
       "longitude": -117.8068,
       "latitude": 33.9293
     },
     {
       "zip": "92831",
-      "cdi": 3.9,
-      "responses": 2,
+      "cdi": 2.6,
+      "responses": 39,
       "distance_km": 53,
       "longitude": -117.8964,
       "latitude": 33.8793
     },
     {
       "zip": "92832",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 75,
       "distance_km": 50,
       "longitude": -117.9292,
       "latitude": 33.8684
     },
     {
       "zip": "92833",
-      "cdi": 2.8,
-      "responses": 4,
+      "cdi": 2.6,
+      "responses": 65,
       "distance_km": 47,
       "longitude": -117.9611,
       "latitude": 33.88
     },
     {
-      "zip": "92840",
+      "zip": "92835",
       "cdi": 2.9,
-      "responses": 4,
+      "responses": 37,
+      "distance_km": 52,
+      "longitude": -117.9153,
+      "latitude": 33.9021
+    },
+    {
+      "zip": "92840",
+      "cdi": 2.7,
+      "responses": 63,
       "distance_km": 51,
       "longitude": -117.9318,
       "latitude": 33.7859
     },
     {
       "zip": "92841",
-      "cdi": 3.1,
-      "responses": 3,
+      "cdi": 3.3,
+      "responses": 21,
       "distance_km": 46,
       "longitude": -117.9817,
       "latitude": 33.7871
     },
     {
       "zip": "92843",
-      "cdi": 2.9,
-      "responses": 2,
+      "cdi": 3,
+      "responses": 24,
       "distance_km": 51,
       "longitude": -117.9312,
       "latitude": 33.7639
     },
     {
       "zip": "92844",
-      "cdi": 4.3,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 20,
       "distance_km": 48,
       "longitude": -117.9696,
       "latitude": 33.7655
     },
     {
       "zip": "92845",
-      "cdi": 3.3,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 21,
       "distance_km": 42,
       "longitude": -118.0266,
       "latitude": 33.7831
     },
     {
+      "zip": "92860",
+      "cdi": 2.7,
+      "responses": 32,
+      "distance_km": 85,
+      "longitude": -117.5527,
+      "latitude": 33.9247
+    },
+    {
+      "zip": "92861",
+      "cdi": 2,
+      "responses": 6,
+      "distance_km": 61,
+      "longitude": -117.8101,
+      "latitude": 33.8173
+    },
+    {
       "zip": "92865",
-      "cdi": 2.9,
-      "responses": 1,
+      "cdi": 2,
+      "responses": 22,
       "distance_km": 58,
       "longitude": -117.8486,
       "latitude": 33.8291
     },
     {
       "zip": "92866",
-      "cdi": 2.7,
-      "responses": 1,
+      "cdi": 2.1,
+      "responses": 46,
       "distance_km": 58,
       "longitude": -117.8446,
       "latitude": 33.7846
     },
     {
       "zip": "92867",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 2.4,
+      "responses": 46,
       "distance_km": 60,
       "longitude": -117.8239,
       "latitude": 33.8155
     },
     {
       "zip": "92868",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.9,
+      "responses": 35,
       "distance_km": 56,
       "longitude": -117.8764,
       "latitude": 33.7878
@@ -4273,175 +5489,191 @@
     {
       "zip": "92869",
       "cdi": 2.4,
-      "responses": 4,
+      "responses": 45,
       "distance_km": 64,
       "longitude": -117.7858,
       "latitude": 33.7991
     },
     {
       "zip": "92870",
-      "cdi": 3.8,
-      "responses": 3,
+      "cdi": 3,
+      "responses": 84,
       "distance_km": 57,
       "longitude": -117.8553,
       "latitude": 33.8809
     },
     {
+      "zip": "92879",
+      "cdi": 2.5,
+      "responses": 19,
+      "distance_km": 86,
+      "longitude": -117.538,
+      "latitude": 33.8802
+    },
+    {
       "zip": "92880",
       "cdi": 2.7,
-      "responses": 4,
+      "responses": 63,
       "distance_km": 79,
       "longitude": -117.6113,
       "latitude": 33.9213
     },
     {
+      "zip": "92881",
+      "cdi": 2.6,
+      "responses": 16,
+      "distance_km": 90,
+      "longitude": -117.4973,
+      "latitude": 33.8401
+    },
+    {
       "zip": "92882",
-      "cdi": 2,
-      "responses": 3,
+      "cdi": 2.7,
+      "responses": 60,
       "distance_km": 80,
       "longitude": -117.6039,
       "latitude": 33.8417
     },
     {
       "zip": "92883",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.5,
+      "responses": 36,
       "distance_km": 91,
       "longitude": -117.4925,
       "latitude": 33.7641
     },
     {
       "zip": "92886",
-      "cdi": 3.4,
-      "responses": 5,
+      "cdi": 2.6,
+      "responses": 75,
       "distance_km": 63,
       "longitude": -117.7948,
       "latitude": 33.8967
     },
     {
       "zip": "92887",
-      "cdi": 3.2,
-      "responses": 4,
+      "cdi": 2.5,
+      "responses": 24,
       "distance_km": 68,
       "longitude": -117.7318,
       "latitude": 33.8839
     },
     {
       "zip": "93001",
-      "cdi": 2.9,
-      "responses": 10,
+      "cdi": 3.2,
+      "responses": 209,
       "distance_km": 97,
       "longitude": -119.3264,
       "latitude": 34.348
     },
     {
       "zip": "93003",
-      "cdi": 3,
-      "responses": 8,
+      "cdi": 3.1,
+      "responses": 213,
       "distance_km": 85,
       "longitude": -119.2186,
       "latitude": 34.279
     },
     {
       "zip": "93004",
-      "cdi": 3.1,
-      "responses": 6,
+      "cdi": 3,
+      "responses": 88,
       "distance_km": 81,
       "longitude": -119.1639,
       "latitude": 34.2819
     },
     {
       "zip": "93010",
-      "cdi": 3.2,
-      "responses": 13,
+      "cdi": 3.3,
+      "responses": 228,
       "distance_km": 71,
       "longitude": -119.0758,
       "latitude": 34.2291
     },
     {
       "zip": "93012",
-      "cdi": 3.1,
-      "responses": 5,
+      "cdi": 3.4,
+      "responses": 147,
       "distance_km": 63,
       "longitude": -118.9927,
       "latitude": 34.2059
     },
     {
       "zip": "93013",
-      "cdi": 3.5,
-      "responses": 6,
+      "cdi": 3.1,
+      "responses": 62,
       "distance_km": 116,
       "longitude": -119.5154,
       "latitude": 34.4147
     },
     {
       "zip": "93015",
-      "cdi": 4.6,
-      "responses": 1,
+      "cdi": 3.2,
+      "responses": 28,
       "distance_km": 72,
       "longitude": -118.8457,
       "latitude": 34.4167
     },
     {
       "zip": "93021",
-      "cdi": 3.2,
-      "responses": 3,
+      "cdi": 3.1,
+      "responses": 107,
       "distance_km": 63,
       "longitude": -118.8645,
       "latitude": 34.3089
     },
     {
       "zip": "93022",
-      "cdi": 3.4,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 13,
       "distance_km": 99,
       "longitude": -119.2983,
       "latitude": 34.4039
     },
     {
       "zip": "93023",
-      "cdi": 2.8,
-      "responses": 5,
+      "cdi": 2.6,
+      "responses": 67,
       "distance_km": 105,
       "longitude": -119.2715,
       "latitude": 34.5184
     },
     {
       "zip": "93030",
-      "cdi": 1,
-      "responses": 1,
+      "cdi": 3.2,
+      "responses": 104,
       "distance_km": 78,
       "longitude": -119.18,
       "latitude": 34.2074
     },
     {
       "zip": "93033",
-      "cdi": 2.2,
-      "responses": 1,
+      "cdi": 3,
+      "responses": 39,
       "distance_km": 70,
       "longitude": -119.1229,
       "latitude": 34.1531
     },
     {
       "zip": "93035",
-      "cdi": 3.6,
-      "responses": 2,
+      "cdi": 3.3,
+      "responses": 93,
       "distance_km": 80,
       "longitude": -119.2239,
       "latitude": 34.184
     },
     {
       "zip": "93036",
-      "cdi": 3.3,
-      "responses": 3,
+      "cdi": 3.1,
+      "responses": 74,
       "distance_km": 79,
       "longitude": -119.1735,
       "latitude": 34.2377
     },
     {
       "zip": "93041",
-      "cdi": 3.5,
-      "responses": 4,
+      "cdi": 3.3,
+      "responses": 53,
       "distance_km": 78,
       "longitude": -119.2039,
       "latitude": 34.1769
@@ -4455,49 +5687,89 @@
       "latitude": 34.1097
     },
     {
+      "zip": "93043",
+      "cdi": 2.7,
+      "responses": 1,
+      "distance_km": 77,
+      "longitude": -119.2059,
+      "latitude": 34.1606
+    },
+    {
       "zip": "93060",
-      "cdi": 3.3,
-      "responses": 2,
+      "cdi": 2.8,
+      "responses": 38,
       "distance_km": 84,
       "longitude": -119.1042,
       "latitude": 34.3798
     },
     {
       "zip": "93063",
-      "cdi": 2.9,
-      "responses": 9,
+      "cdi": 3.4,
+      "responses": 235,
       "distance_km": 53,
       "longitude": -118.689,
       "latitude": 34.2883
     },
     {
       "zip": "93065",
-      "cdi": 2.2,
-      "responses": 4,
+      "cdi": 3.1,
+      "responses": 156,
       "distance_km": 56,
       "longitude": -118.7693,
       "latitude": 34.2835
     },
     {
+      "zip": "93066",
+      "cdi": 3,
+      "responses": 9,
+      "distance_km": 73,
+      "longitude": -119.0323,
+      "latitude": 34.2976
+    },
+    {
+      "zip": "93067",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 122,
+      "longitude": -119.5968,
+      "latitude": 34.4198
+    },
+    {
       "zip": "93101",
-      "cdi": 2.4,
-      "responses": 8,
+      "cdi": 2.7,
+      "responses": 106,
       "distance_km": 131,
       "longitude": -119.7071,
       "latitude": 34.4191
     },
     {
+      "zip": "93103",
+      "cdi": 2.4,
+      "responses": 31,
+      "distance_km": 130,
+      "longitude": -119.6842,
+      "latitude": 34.4353
+    },
+    {
       "zip": "93105",
-      "cdi": 2.8,
-      "responses": 3,
+      "cdi": 2.6,
+      "responses": 58,
       "distance_km": 145,
       "longitude": -119.7722,
       "latitude": 34.5728
     },
     {
+      "zip": "93108",
+      "cdi": 2.6,
+      "responses": 20,
+      "distance_km": 120,
+      "longitude": -119.5442,
+      "latitude": 34.4539
+    },
+    {
       "zip": "93109",
-      "cdi": 3.1,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 29,
       "distance_km": 132,
       "longitude": -119.7276,
       "latitude": 34.4064
@@ -4505,42 +5777,154 @@
     {
       "zip": "93110",
       "cdi": 2.7,
-      "responses": 7,
+      "responses": 45,
       "distance_km": 137,
       "longitude": -119.7689,
       "latitude": 34.4352
     },
     {
       "zip": "93111",
-      "cdi": 2.6,
-      "responses": 2,
+      "cdi": 2.7,
+      "responses": 73,
       "distance_km": 140,
       "longitude": -119.8027,
       "latitude": 34.4513
     },
     {
       "zip": "93117",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.6,
+      "responses": 133,
       "distance_km": 162,
       "longitude": -120.0461,
       "latitude": 34.4932
     },
     {
-      "zip": "93225",
+      "zip": "93206",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 197,
+      "longitude": -119.4822,
+      "latitude": 35.4216
+    },
+    {
+      "zip": "93224",
       "cdi": 2,
-      "responses": 2,
+      "responses": 1,
+      "distance_km": 183,
+      "longitude": -119.5819,
+      "latitude": 35.2246
+    },
+    {
+      "zip": "93225",
+      "cdi": 2.3,
+      "responses": 21,
       "distance_km": 129,
       "longitude": -119.1204,
       "latitude": 34.8794
     },
     {
-      "zip": "93311",
+      "zip": "93240",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 196,
+      "longitude": -118.4231,
+      "latitude": 35.6235
+    },
+    {
+      "zip": "93243",
+      "cdi": 2.6,
+      "responses": 4,
+      "distance_km": 102,
+      "longitude": -118.8852,
+      "latitude": 34.7066
+    },
+    {
+      "zip": "93249",
+      "cdi": 3.8,
+      "responses": 1,
+      "distance_km": 235,
+      "longitude": -119.8382,
+      "latitude": 35.6424
+    },
+    {
+      "zip": "93252",
+      "cdi": 2.8,
+      "responses": 3,
+      "distance_km": 137,
+      "longitude": -119.3671,
+      "latitude": 34.8309
+    },
+    {
+      "zip": "93268",
+      "cdi": 2,
+      "responses": 3,
+      "distance_km": 171,
+      "longitude": -119.4242,
+      "latitude": 35.1718
+    },
+    {
+      "zip": "93291",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 293,
+      "longitude": -119.3694,
+      "latitude": 36.3901
+    },
+    {
+      "zip": "93301",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 177,
+      "longitude": -119.0207,
+      "latitude": 35.3843
+    },
+    {
+      "zip": "93304",
       "cdi": 2,
       "responses": 1,
+      "distance_km": 172,
+      "longitude": -119.0237,
+      "latitude": 35.3393
+    },
+    {
+      "zip": "93311",
+      "cdi": 2,
+      "responses": 2,
       "distance_km": 162,
       "longitude": -119.1813,
       "latitude": 35.1892
+    },
+    {
+      "zip": "93312",
+      "cdi": 1,
+      "responses": 2,
+      "distance_km": 181,
+      "longitude": -119.1196,
+      "latitude": 35.3917
+    },
+    {
+      "zip": "93314",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 184,
+      "longitude": -119.2302,
+      "latitude": 35.3922
+    },
+    {
+      "zip": "93402",
+      "cdi": 2.7,
+      "responses": 1,
+      "distance_km": 269,
+      "longitude": -120.8282,
+      "latitude": 35.2868
+    },
+    {
+      "zip": "93427",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 186,
+      "longitude": -120.2345,
+      "latitude": 34.6497
     },
     {
       "zip": "93428",
@@ -4552,16 +5936,40 @@
     },
     {
       "zip": "93436",
-      "cdi": 2,
-      "responses": 1,
+      "cdi": 2.8,
+      "responses": 6,
       "distance_km": 196,
       "longitude": -120.3934,
       "latitude": 34.6049
     },
     {
+      "zip": "93463",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 174,
+      "longitude": -120.125,
+      "latitude": 34.5964
+    },
+    {
+      "zip": "93501",
+      "cdi": 2,
+      "responses": 4,
+      "distance_km": 136,
+      "longitude": -118.1431,
+      "latitude": 35.0542
+    },
+    {
+      "zip": "93505",
+      "cdi": 2.7,
+      "responses": 3,
+      "distance_km": 158,
+      "longitude": -117.8249,
+      "latitude": 35.1822
+    },
+    {
       "zip": "93510",
-      "cdi": 3.8,
-      "responses": 1,
+      "cdi": 3.1,
+      "responses": 28,
       "distance_km": 71,
       "longitude": -118.1954,
       "latitude": 34.4556
@@ -4575,49 +5983,113 @@
       "latitude": 35.0195
     },
     {
+      "zip": "93532",
+      "cdi": 3,
+      "responses": 6,
+      "distance_km": 93,
+      "longitude": -118.5663,
+      "latitude": 34.6855
+    },
+    {
       "zip": "93534",
-      "cdi": 3.1,
-      "responses": 2,
+      "cdi": 2.6,
+      "responses": 52,
       "distance_km": 100,
       "longitude": -118.1485,
       "latitude": 34.7202
     },
     {
       "zip": "93535",
-      "cdi": 2.3,
-      "responses": 3,
+      "cdi": 2.6,
+      "responses": 40,
       "distance_km": 111,
       "longitude": -117.8939,
       "latitude": 34.7337
     },
     {
       "zip": "93536",
-      "cdi": 2.5,
-      "responses": 5,
+      "cdi": 2.4,
+      "responses": 71,
       "distance_km": 100,
       "longitude": -118.4136,
       "latitude": 34.7553
     },
     {
-      "zip": "93550",
-      "cdi": 2.4,
+      "zip": "93543",
+      "cdi": 2,
+      "responses": 10,
+      "distance_km": 87,
+      "longitude": -117.9373,
+      "latitude": 34.5075
+    },
+    {
+      "zip": "93544",
+      "cdi": 2.7,
       "responses": 5,
+      "distance_km": 96,
+      "longitude": -117.7467,
+      "latitude": 34.481
+    },
+    {
+      "zip": "93546",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 423,
+      "longitude": -118.8988,
+      "latitude": 37.6583
+    },
+    {
+      "zip": "93550",
+      "cdi": 2.7,
+      "responses": 74,
       "distance_km": 79,
       "longitude": -118.0742,
       "latitude": 34.4863
     },
     {
       "zip": "93551",
-      "cdi": 2,
-      "responses": 2,
+      "cdi": 2.6,
+      "responses": 67,
       "distance_km": 85,
       "longitude": -118.2221,
       "latitude": 34.5951
     },
     {
+      "zip": "93552",
+      "cdi": 2.7,
+      "responses": 14,
+      "distance_km": 90,
+      "longitude": -118.0217,
+      "latitude": 34.5788
+    },
+    {
+      "zip": "93553",
+      "cdi": 2.3,
+      "responses": 3,
+      "distance_km": 85,
+      "longitude": -117.8891,
+      "latitude": 34.4538
+    },
+    {
+      "zip": "93555",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 223,
+      "longitude": -117.4492,
+      "latitude": 35.6917
+    },
+    {
+      "zip": "93560",
+      "cdi": 2.4,
+      "responses": 31,
+      "distance_km": 118,
+      "longitude": -118.4976,
+      "latitude": 34.9188
+    },
+    {
       "zip": "93561",
-      "cdi": 2.2,
-      "responses": 4,
+      "cdi": 2,
+      "responses": 36,
       "distance_km": 144,
       "longitude": -118.5042,
       "latitude": 35.1543
@@ -4625,10 +6097,42 @@
     {
       "zip": "93563",
       "cdi": 2,
-      "responses": 1,
+      "responses": 2,
       "distance_km": 74,
       "longitude": -117.8645,
       "latitude": 34.2971
+    },
+    {
+      "zip": "93591",
+      "cdi": 2.7,
+      "responses": 1,
+      "distance_km": 102,
+      "longitude": -117.8138,
+      "latitude": 34.6033
+    },
+    {
+      "zip": "93901",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 425,
+      "longitude": -121.6539,
+      "latitude": 36.6611
+    },
+    {
+      "zip": "94028",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 517,
+      "longitude": -122.2161,
+      "latitude": 37.3744
+    },
+    {
+      "zip": "94103",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 562,
+      "longitude": -122.4113,
+      "latitude": 37.7731
     },
     {
       "zip": "94501",
@@ -4639,12 +6143,52 @@
       "latitude": 37.7747
     },
     {
+      "zip": "94531",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 545,
+      "longitude": -121.7836,
+      "latitude": 37.956
+    },
+    {
+      "zip": "94534",
+      "cdi": 2,
+      "responses": 1,
+      "distance_km": 587,
+      "longitude": -122.1218,
+      "latitude": 38.2413
+    },
+    {
+      "zip": "95020",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 449,
+      "longitude": -121.5607,
+      "latitude": 37.0188
+    },
+    {
+      "zip": "95124",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 490,
+      "longitude": -121.9229,
+      "latitude": 37.2567
+    },
+    {
       "zip": "95404",
       "cdi": 2.2,
       "responses": 1,
       "distance_km": 627,
       "longitude": -122.6406,
       "latitude": 38.3832
+    },
+    {
+      "zip": "95602",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 617,
+      "longitude": -121.1205,
+      "latitude": 38.9891
     },
     {
       "zip": "95630",
@@ -4655,10 +6199,74 @@
       "latitude": 38.6648
     },
     {
+      "zip": "95677",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 601,
+      "longitude": -121.2332,
+      "latitude": 38.7912
+    },
+    {
+      "zip": "95814",
+      "cdi": 2,
+      "responses": 1,
+      "distance_km": 591,
+      "longitude": -121.4956,
+      "latitude": 38.5813
+    },
+    {
+      "zip": "95818",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 588,
+      "longitude": -121.4967,
+      "latitude": 38.5563
+    },
+    {
+      "zip": "95829",
+      "cdi": 1,
+      "responses": 1,
+      "distance_km": 575,
+      "longitude": -121.335,
+      "latitude": 38.4884
+    },
+    {
+      "zip": "95946",
+      "cdi": 2.2,
+      "responses": 1,
+      "distance_km": 639,
+      "longitude": -121.2147,
+      "latitude": 39.1772
+    },
+    {
+      "zip": "95948",
+      "cdi": 2,
+      "responses": 1,
+      "distance_km": 676,
+      "longitude": -121.7546,
+      "latitude": 39.3435
+    },
+    {
+      "zip": "La Joya, Baja California, Mexico",
+      "cdi": 3.1,
+      "responses": 2,
+      "distance_km": 207,
+      "longitude": null,
+      "latitude": null
+    },
+    {
       "zip": "Rosarito, Baja California, Mexico",
       "cdi": 1,
       "responses": 1,
       "distance_km": 216,
+      "longitude": null,
+      "latitude": null
+    },
+    {
+      "zip": "Tijuana, Baja California, Mexico",
+      "cdi": 2,
+      "responses": 2,
+      "distance_km": 199,
       "longitude": null,
       "latitude": null
     }
