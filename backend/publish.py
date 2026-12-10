@@ -18,25 +18,42 @@ DASHBOARD = ROOT / "frontend" / "chart_data.json"
 BASELINE = ROOT / "data" / "baseline"
 
 
-def newest_folders(runs):
-    """{source: folder} using each source's most recently written results across all runs."""
-    found = sorted(runs.glob("*/sources/*/manifest.json"), key=lambda p: p.stat().st_mtime)
-    return {path.parent.name: path.parent for path in found}
+def source_folders(runs):
+    """{source: [folders]} across all runs, oldest first."""
+    found = {}
+    for path in sorted(runs.glob("*/sources/*/manifest.json"), key=lambda p: p.stat().st_mtime):
+        found.setdefault(path.parent.name, []).append(path.parent)
+    return found
 
 
 def snapshot(runs=RUNS, out=LATEST):
-    """Write one combined folder with the same layout as a run. Returns its manifest."""
-    folders = newest_folders(runs)
+    """Write one combined folder with the same layout as a run. Returns its manifest.
+
+    Each source's records are merged across every run, newest copy winning, because some sources (publisher
+    feeds, Mastodon tags) only return recent items and a later run can hold fewer records than an earlier one.
+    """
+    folders = source_folders(runs)
     if not folders:
         raise SystemExit("No collected data yet. Run python -m backend.collect first.")
     staging = out.with_name(out.name + ".tmp")
     shutil.rmtree(staging, ignore_errors=True)
     records, coverage = [], {}
-    for name, folder in sorted(folders.items()):
-        shutil.copytree(folder, staging / "sources" / name)
-        report = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-        coverage[name] = {**report, "folder": f"sources/{name}", "run": folder.parent.parent.name}
-        records += chart_data.read_rows(folder / "records.jsonl")
+    for name, found in sorted(folders.items()):
+        merged = {}
+        for folder in found:
+            merged.update((r["record_id"], r) for r in chart_data.read_rows(folder / "records.jsonl"))
+        rows = sorted(merged.values(), key=lambda r: (r["created_at_utc"], r["record_id"]))
+        target = staging / "sources" / name
+        target.mkdir(parents=True)
+        collect.write_jsonl(target / "records.jsonl", rows)
+        collect.write_jsonl(target / "responses.jsonl", collect.responses(rows))
+        report = json.loads((found[-1] / "manifest.json").read_text(encoding="utf-8"))
+        report = {**report, "record_count": len(rows), "response_candidates": len(collect.responses(rows)),
+                  "last_post_utc": max((r["created_at_utc"] for r in rows), default=None)}
+        collect.write_manifest(target / "manifest.json", report)
+        coverage[name] = {**report, "folder": f"sources/{name}", "run": found[-1].parent.parent.name,
+                          "runs": [f.parent.parent.name for f in found]}
+        records += rows
     records.sort(key=lambda r: (r["created_at_utc"], r["record_id"]))
     quality.tag_duplicates(records)
     replies = collect.responses(records)

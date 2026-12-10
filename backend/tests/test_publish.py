@@ -20,13 +20,13 @@ def write_source(runs, run, name, ids, stamp):
 
 
 class SnapshotTest(unittest.TestCase):
-    def test_takes_each_source_from_its_newest_run_and_keeps_scores(self):
+    def test_merges_each_source_across_runs_and_keeps_scores(self):
         with tempfile.TemporaryDirectory() as tmp:
             runs, out = Path(tmp) / "runs", Path(tmp) / "latest"
             now = time.time()
             write_source(runs, "old", "gdelt", [1, 2], now - 100)
             write_source(runs, "old", "usgs", [1], now - 100)
-            write_source(runs, "new", "gdelt", [1, 2, 3], now)
+            write_source(runs, "new", "gdelt", [3], now)  # fewer than before: older records must stay
             out.mkdir()
             (out / "sentiment.jsonl").write_text('{"record_id": "x"}\n')
             manifest = publish.snapshot(runs, out)
