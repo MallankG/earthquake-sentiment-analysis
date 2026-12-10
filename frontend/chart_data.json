@@ -1,13 +1,13 @@
 {
   "window": {
     "start_inclusive": "2026-11-28T17:00:00Z",
-    "end_exclusive": "2026-12-04T21:41:33.266956Z"
+    "end_exclusive": "2026-12-05T17:30:00Z"
   },
-  "generated_at": "2026-12-04T21:45:53.052118Z",
+  "generated_at": "2026-12-10T17:23:51.792340Z",
   "coverage": [
     {
       "source": "bluesky",
-      "status": "limited"
+      "status": "ok"
     },
     {
       "source": "gdelt",
@@ -83,13 +83,13 @@
       "day": "2026-11-28",
       "source": "youtube",
       "kind": "post",
-      "responses": 113
+      "responses": 139
     },
     {
       "day": "2026-11-28",
       "source": "youtube",
       "kind": "reply",
-      "responses": 12919
+      "responses": 15535
     },
     {
       "day": "2026-11-29",
@@ -131,13 +131,13 @@
       "day": "2026-11-29",
       "source": "youtube",
       "kind": "post",
-      "responses": 36
+      "responses": 52
     },
     {
       "day": "2026-11-29",
       "source": "youtube",
       "kind": "reply",
-      "responses": 6634
+      "responses": 8376
     },
     {
       "day": "2026-11-30",
@@ -179,13 +179,13 @@
       "day": "2026-11-30",
       "source": "youtube",
       "kind": "post",
-      "responses": 17
+      "responses": 18
     },
     {
       "day": "2026-11-30",
       "source": "youtube",
       "kind": "reply",
-      "responses": 1764
+      "responses": 2388
     },
     {
       "day": "2026-12-01",
@@ -203,7 +203,7 @@
       "day": "2026-12-01",
       "source": "mastodon",
       "kind": "post",
-      "responses": 220
+      "responses": 223
     },
     {
       "day": "2026-12-01",
@@ -233,7 +233,7 @@
       "day": "2026-12-01",
       "source": "youtube",
       "kind": "reply",
-      "responses": 522
+      "responses": 791
     },
     {
       "day": "2026-12-02",
@@ -251,7 +251,7 @@
       "day": "2026-12-02",
       "source": "mastodon",
       "kind": "post",
-      "responses": 233
+      "responses": 237
     },
     {
       "day": "2026-12-02",
@@ -281,13 +281,13 @@
       "day": "2026-12-02",
       "source": "youtube",
       "kind": "reply",
-      "responses": 276
+      "responses": 365
     },
     {
       "day": "2026-12-03",
       "source": "bluesky",
       "kind": "post",
-      "responses": 1282
+      "responses": 1288
     },
     {
       "day": "2026-12-03",
@@ -299,7 +299,7 @@
       "day": "2026-12-03",
       "source": "mastodon",
       "kind": "post",
-      "responses": 251
+      "responses": 252
     },
     {
       "day": "2026-12-03",
@@ -311,7 +311,7 @@
       "day": "2026-12-03",
       "source": "x",
       "kind": "post",
-      "responses": 574
+      "responses": 576
     },
     {
       "day": "2026-12-03",
@@ -323,138 +323,228 @@
       "day": "2026-12-03",
       "source": "youtube",
       "kind": "post",
-      "responses": 22
+      "responses": 28
     },
     {
       "day": "2026-12-03",
       "source": "youtube",
       "kind": "reply",
-      "responses": 1805
+      "responses": 2768
+    },
+    {
+      "day": "2026-12-04",
+      "source": "bluesky",
+      "kind": "post",
+      "responses": 927
+    },
+    {
+      "day": "2026-12-04",
+      "source": "bluesky",
+      "kind": "reply",
+      "responses": 69
+    },
+    {
+      "day": "2026-12-04",
+      "source": "mastodon",
+      "kind": "post",
+      "responses": 197
+    },
+    {
+      "day": "2026-12-04",
+      "source": "mastodon",
+      "kind": "reply",
+      "responses": 25
+    },
+    {
+      "day": "2026-12-04",
+      "source": "x",
+      "kind": "post",
+      "responses": 72
+    },
+    {
+      "day": "2026-12-04",
+      "source": "x",
+      "kind": "reply",
+      "responses": 23
+    },
+    {
+      "day": "2026-12-04",
+      "source": "youtube",
+      "kind": "post",
+      "responses": 4
+    },
+    {
+      "day": "2026-12-04",
+      "source": "youtube",
+      "kind": "reply",
+      "responses": 505
+    },
+    {
+      "day": "2026-12-05",
+      "source": "bluesky",
+      "kind": "post",
+      "responses": 346
+    },
+    {
+      "day": "2026-12-05",
+      "source": "bluesky",
+      "kind": "reply",
+      "responses": 32
+    },
+    {
+      "day": "2026-12-05",
+      "source": "mastodon",
+      "kind": "post",
+      "responses": 77
+    },
+    {
+      "day": "2026-12-05",
+      "source": "mastodon",
+      "kind": "reply",
+      "responses": 8
+    },
+    {
+      "day": "2026-12-05",
+      "source": "x",
+      "kind": "post",
+      "responses": 71
+    },
+    {
+      "day": "2026-12-05",
+      "source": "x",
+      "kind": "reply",
+      "responses": 13
+    },
+    {
+      "day": "2026-12-05",
+      "source": "youtube",
+      "kind": "reply",
+      "responses": 76
     }
   ],
   "hourly": [
     {
       "hour": "2026-11-28T09:00:00-08:00",
-      "responses": 3083
+      "responses": 3092
     },
     {
       "hour": "2026-11-28T10:00:00-08:00",
-      "responses": 3318
+      "responses": 3348
     },
     {
       "hour": "2026-11-28T11:00:00-08:00",
-      "responses": 4169
+      "responses": 4204
     },
     {
       "hour": "2026-11-28T12:00:00-08:00",
-      "responses": 2890
+      "responses": 3181
     },
     {
       "hour": "2026-11-28T13:00:00-08:00",
-      "responses": 2620
+      "responses": 2992
     },
     {
       "hour": "2026-11-28T14:00:00-08:00",
-      "responses": 3019
+      "responses": 3342
     },
     {
       "hour": "2026-11-28T15:00:00-08:00",
-      "responses": 2291
+      "responses": 2607
     },
     {
       "hour": "2026-11-28T16:00:00-08:00",
-      "responses": 1713
+      "responses": 1983
     },
     {
       "hour": "2026-11-28T17:00:00-08:00",
-      "responses": 1459
+      "responses": 1642
     },
     {
       "hour": "2026-11-28T18:00:00-08:00",
-      "responses": 1338
+      "responses": 1530
     },
     {
       "hour": "2026-11-28T19:00:00-08:00",
-      "responses": 936
+      "responses": 1093
     },
     {
       "hour": "2026-11-28T20:00:00-08:00",
-      "responses": 1478
+      "responses": 1604
     },
     {
       "hour": "2026-11-28T21:00:00-08:00",
-      "responses": 535
+      "responses": 595
     }
   ],
   "review": [
     {
       "source": "bluesky",
       "decision": "exclude",
-      "responses": 1250
+      "responses": 1323
     },
     {
       "source": "bluesky",
       "decision": "retain",
-      "responses": 2554
+      "responses": 2644
     },
     {
       "source": "bluesky",
       "decision": "review",
-      "responses": 14170
+      "responses": 15460
     },
     {
       "source": "mastodon",
       "decision": "exclude",
-      "responses": 384
+      "responses": 496
     },
     {
       "source": "mastodon",
       "decision": "retain",
-      "responses": 167
+      "responses": 174
     },
     {
       "source": "mastodon",
       "decision": "review",
-      "responses": 1862
+      "responses": 2170
     },
     {
       "source": "x",
       "decision": "retain",
-      "responses": 12250
+      "responses": 12422
     },
     {
       "source": "x",
       "decision": "review",
-      "responses": 371
+      "responses": 380
     },
     {
       "source": "youtube",
       "decision": "exclude",
-      "responses": 5
+      "responses": 6
     },
     {
       "source": "youtube",
       "decision": "retain",
-      "responses": 542
+      "responses": 696
     },
     {
       "source": "youtube",
       "decision": "review",
-      "responses": 23569
+      "responses": 30352
     }
   ],
   "sentiment": [
     {
       "label": "negative",
-      "responses": 10127
+      "responses": 10259
     },
     {
       "label": "neutral",
-      "responses": 4249
+      "responses": 4376
     },
     {
       "label": "positive",
-      "responses": 423
+      "responses": 429
     }
   ],
   "sentiment_daily": [
@@ -546,43 +636,73 @@
     {
       "day": "2026-12-03",
       "label": "positive",
-      "responses": 7
+      "responses": 8
+    },
+    {
+      "day": "2026-12-04",
+      "label": "negative",
+      "responses": 69
+    },
+    {
+      "day": "2026-12-04",
+      "label": "neutral",
+      "responses": 38
+    },
+    {
+      "day": "2026-12-04",
+      "label": "positive",
+      "responses": 3
+    },
+    {
+      "day": "2026-12-05",
+      "label": "negative",
+      "responses": 63
+    },
+    {
+      "day": "2026-12-05",
+      "label": "neutral",
+      "responses": 89
+    },
+    {
+      "day": "2026-12-05",
+      "label": "positive",
+      "responses": 2
     }
   ],
   "news_sentiment": [
     {
       "label": "negative",
-      "responses": 1016
+      "responses": 1138
     },
     {
       "label": "neutral",
-      "responses": 327
+      "responses": 394
     },
     {
       "label": "positive",
-      "responses": 7
+      "responses": 8
     }
   ],
   "news_sentiment_daily": [
     {
       "day": "2026-11-28",
       "label": "negative",
-      "responses": 486
+      "responses": 479
     },
     {
       "day": "2026-11-28",
       "label": "neutral",
-      "responses": 133
+      "responses": 143
     },
     {
       "day": "2026-11-29",
       "label": "negative",
-      "responses": 245
+      "responses": 312
     },
     {
       "day": "2026-11-29",
       "label": "neutral",
-      "responses": 81
+      "responses": 93
     },
     {
       "day": "2026-11-29",
@@ -592,81 +712,101 @@
     {
       "day": "2026-11-30",
       "label": "negative",
-      "responses": 114
+      "responses": 127
     },
     {
       "day": "2026-11-30",
       "label": "neutral",
-      "responses": 34
+      "responses": 45
     },
     {
       "day": "2026-11-30",
       "label": "positive",
-      "responses": 1
+      "responses": 2
     },
     {
       "day": "2026-12-01",
       "label": "negative",
-      "responses": 36
+      "responses": 39
     },
     {
       "day": "2026-12-01",
       "label": "neutral",
-      "responses": 22
+      "responses": 26
     },
     {
       "day": "2026-12-02",
       "label": "negative",
-      "responses": 17
+      "responses": 16
     },
     {
       "day": "2026-12-02",
       "label": "neutral",
-      "responses": 6
+      "responses": 10
     },
     {
       "day": "2026-12-03",
       "label": "negative",
-      "responses": 118
+      "responses": 140
     },
     {
       "day": "2026-12-03",
       "label": "neutral",
-      "responses": 51
+      "responses": 62
+    },
+    {
+      "day": "2026-12-04",
+      "label": "negative",
+      "responses": 14
+    },
+    {
+      "day": "2026-12-04",
+      "label": "neutral",
+      "responses": 11
+    },
+    {
+      "day": "2026-12-05",
+      "label": "negative",
+      "responses": 11
+    },
+    {
+      "day": "2026-12-05",
+      "label": "neutral",
+      "responses": 4
     }
   ],
   "sentiment_method": "Model: cardiffnlp/twitter-xlm-roberta-base-sentiment",
-  "sentiment_n": 14799,
+  "sentiment_n": 15064,
   "scoring_coverage": [
     {
       "source": "bluesky",
       "status": "Scored",
-      "responses": 2520
+      "responses": 2608
     },
     {
       "source": "bluesky",
       "status": "Unscored",
-      "responses": 14204
+      "responses": 15496
     },
     {
       "source": "mastodon",
       "status": "Scored",
-      "responses": 167
+      "responses": 174
     },
     {
       "source": "mastodon",
       "status": "Unscored",
-      "responses": 1862
+      "responses": 2170
     },
     {
       "source": "x",
       "status": "Scored",
-      "responses": 12112
+      "responses": 12282
     },
     {
       "source": "x",
       "status": "Unscored",
-      "responses": 509
+      "responses": 520
     },
     {
       "source": "youtube",
@@ -676,7 +816,7 @@
     {
       "source": "youtube",
       "status": "Unscored",
-      "responses": 24111
+      "responses": 31048
     }
   ],
   "events": [
@@ -888,6 +1028,20 @@
       "longitude": -118.48483,
       "latitude": 33.859,
       "magnitude": 2.56,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-12-05T07:16:19.790000-08:00",
+      "longitude": -118.49867,
+      "latitude": 33.84,
+      "magnitude": 3.15,
+      "event": "nearby_after_mainshock"
+    },
+    {
+      "time": "2026-12-05T08:50:58.010000-08:00",
+      "longitude": -118.507,
+      "latitude": 33.8385,
+      "magnitude": 2.84,
       "event": "nearby_after_mainshock"
     }
   ],
