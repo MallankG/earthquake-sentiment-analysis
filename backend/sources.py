@@ -32,6 +32,7 @@ QUERIES = ('earthquake', 'earthquake "Manhattan Beach"', 'earthquake "Los Angele
            'sismo "Los Ángeles"', 'temblor "Los Ángeles"', 'terremoto "Los Ángeles"', 'sismo California')
 PACE = {"api.x.com": 4, "api.gdeltproject.org": 10, "news.google.com": 2}
 RETRY_FLOOR = {"api.gdeltproject.org": 30}  # GDELT sends no Retry-After and keeps refusing short retries
+RETRIES = {"api.gdeltproject.org": 10}  # GDELT refuses most requests at random but lets some through
 BLUESKY_THREADS = 100  # reply threads expanded per call (per hour slice when resuming)
 NEXT_REQUEST = {}
 PACE_LOCK = Lock()
@@ -95,7 +96,8 @@ def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=N
                   data=urlencode(form).encode() if form else json.dumps(body).encode() if body is not None else None,
                   headers={"User-Agent": "MuinEarthquakeResearch/0.1",
                            **({"Content-Type": "application/json"} if body is not None else {}), **(headers or {})})
-    for attempt in range(1 if posting else 4):
+    retries = 0 if posting else RETRIES.get(target.hostname, 3)
+    for attempt in range(retries + 1):
         pace(target.hostname)
         if attempt and before_attempt:
             before_attempt()
@@ -106,7 +108,7 @@ def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=N
         except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
             if isinstance(exc, HTTPError):
                 exc.close()
-            if posting or attempt == 3:
+            if attempt == retries:
                 raise
             if isinstance(exc, HTTPError):
                 if exc.code not in (408, 429, 500, 502, 503, 504):
@@ -116,8 +118,8 @@ def fetch(url, params=None, headers=None, form=None, xml=False, before_attempt=N
                     raise
             else:
                 hint = 0
-            wait = max(hint, 2 ** (attempt + 1), RETRY_FLOOR.get(target.hostname, 0) * 2 ** attempt) + random.uniform(0, 0.5)
-            print(f"{target.hostname}: retry {attempt + 1}/3 in at least {wait:.1f}s", file=sys.stderr, flush=True)
+            wait = max(hint, 2 ** (attempt + 1), RETRY_FLOOR.get(target.hostname, 0) * 2 ** min(attempt, 2)) + random.uniform(0, 0.5)
+            print(f"{target.hostname}: retry {attempt + 1}/{retries} in at least {wait:.1f}s", file=sys.stderr, flush=True)
             with PACE_LOCK:
                 NEXT_REQUEST[target.hostname] = max(NEXT_REQUEST.get(target.hostname, 0),
                                                     time.monotonic() + wait)
