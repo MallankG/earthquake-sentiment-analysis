@@ -42,7 +42,7 @@ Each configured source gets its own folder, even when it returns zero records. U
 
 ## Sources and data collected
 
-Final counts for the full 7 days, November 28, 2026 9:00 AM PST (17:00 UTC) to December 5, 2026 9:30 AM PST (17:30 UTC), collected on December 10, 2026. Each source merges every run, so nothing collected earlier is lost. "Replies" are the comments and replies that go to sentiment review. They are already included in "Records".
+Final counts for the full 7 days, November 28, 2026 9:00 AM PST (17:00 UTC) to December 5, 2026 9:30 AM PST (17:30 UTC), collected on December 10–11, 2026. Each source merges every run, so nothing collected earlier is lost. "Replies" are the comments and replies that go to sentiment review. They are already included in "Records".
 
 | Source | What it provides | Records | Replies | Status |
 | --- | --- | ---: | ---: | --- |
@@ -52,11 +52,11 @@ Final counts for the full 7 days, November 28, 2026 9:00 AM PST (17:00 UTC) to D
 | Mastodon | Public posts under nine quake and LA hashtags on five servers | 2,873 | 315 | Complete |
 | Google News | Headlines and links from 15 English and 4 Spanish searches, one day at a time | 2,646 | — | Limited: 100 results per search per day on the busiest days |
 | USGS | Official earthquake catalog (32 events) and "Did You Feel It?" intensity for 653 ZIP codes (28,402 reports) | 685 | — | Complete |
-| GDELT | Worldwide news articles matching quake terms and LA place names | 328 | — | Partial: GDELT refuses our requests, so it stops at November 29, 11:00 UTC |
+| GDELT | Worldwide news articles matching quake terms and LA place names | 507 | — | Complete (collected December 11 with repeated retries) |
 | Publisher feeds | Items from LA Times, KTLA, ABC7, LAist and CBS LA | 153 | — | Complete (feeds hold only recent items) |
 | Selected stories | Hand-picked news articles about the event | 3 | — | Complete |
 | Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Not collected: API access needs approval, and its search only reaches back 7 days |
-| **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **73,403** | **37,640** | |
+| **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **73,582** | **37,640** | |
 
 The dashboard counts 27,227 posts and 37,071 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. X spending was $78.52 of the $99.95 cap.
 
@@ -68,7 +68,7 @@ The dashboard counts 27,227 posts and 37,071 replies: social posts, quote posts,
 | --- | ---: | ---: | ---: | ---: |
 | Social posts and replies, quake week | 15,064 | 68% | 29% | 3% |
 | Social posts, baseline day | 2,844 | 18% | 69% | 12% |
-| News headlines, quake week | 1,540 | 74% | 26% | 0.5% |
+| News headlines, quake week | 1,565 | 74% | 26% | 0.5% |
 | News headlines, baseline day | 451 | 30% | 59% | 11% |
 
 The baseline uses general LA posts and the quake week uses quake posts, so part of the difference comes from the topic, not only from mood.
