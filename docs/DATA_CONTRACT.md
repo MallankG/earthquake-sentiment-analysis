@@ -34,6 +34,8 @@ Storm-only matches are discarded. Other ambiguous messages can remain in the res
 
 In an audit copy, set `human_relevance` to `relevant`, `irrelevant`, or `storm_only`. Keep evidence links for claims reviewed. For the dashboard's reviewed sentiment input, add `human_sentiment` as `positive`, `neutral`, or `negative` for relevant records. The optional `--model` path instead produces automated multilingual sentiment counts.
 
+Posts sorted by the relevance model have `quality.reason` `model_relevant` or `model_irrelevant`, `quality.rules_decision: "review"` and `quality.relevance_score`. Per-record model output is in `data/latest/relevance.jsonl` and `emotion.jsonl` (`record_id`, `result`, `model`). In `chart_data.json`, `analysis` holds `source_stats`, `relevance_sorted`, `emotion`, `emotion_daily`, `topics`, `topic_sentiment` and `sentiment_hours`, and `baseline.emotion` holds the day before's emotions. All are counts.
+
 USGS felt reports are records with `record_type: "felt_report_zip"`, empty text, and `metadata` holding `zip`, `cdi` (community intensity), `responses`, `distance_km`, `population` and `coordinates`. They are aggregate USGS data, not posts. Their time is the USGS product update time.
 
-Keep source records, labels, credentials, and media local. The dashboard uses aggregate counts and official earthquake locations. It shows USGS felt-report intensity by ZIP code, but it does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.
+Keep labels, credentials and media local. Collected records in `data/latest/` and `data/baseline/` are committed to the private repository only. The dashboard uses aggregate counts and official earthquake locations. It shows USGS felt-report intensity by ZIP code, but it does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.

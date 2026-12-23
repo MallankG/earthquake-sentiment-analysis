@@ -12,7 +12,7 @@ python3 -m backend.collect
 
 The default run starts Bluesky, USGS, GDELT, Google News and the curated news index at the same time, plus YouTube, publisher feeds and other sources configured in `.env`. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
 
-After every run the collector combines each source's newest results into `data/latest/` and rebuilds `frontend/chart_data.json`, so the local dashboard always shows the latest data. Add `--publish` to push that file to GitHub so the hosted Streamlit app redeploys. Upload `data/latest/` to the shared Google Drive folder by hand when collection is done:
+After every run the collector combines each source's newest results into `data/latest/` and rebuilds `frontend/chart_data.json`, so the local dashboard always shows the latest data. Add `--publish` to push that file to GitHub so the hosted Streamlit app redeploys. `data/latest/` and `data/baseline/` are also committed to GitHub; upload `data/latest/` to the shared Google Drive folder by hand when collection is done:
 
 ```sh
 python3 -m backend.collect --include-x --max-pages 300 --publish
@@ -23,7 +23,8 @@ Run the same command again whenever you want newer data. Bluesky, GDELT and X re
 ## Where to find the data
 
 ```text
-data/latest/            every source's newest results combined; same layout as a run, plus sentiment.jsonl
+data/latest/            every source's newest results combined; same layout as a run, plus model results
+                        (sentiment.jsonl, relevance.jsonl, emotion.jsonl). Committed to GitHub.
 data/runs/la-quake-…/
   responses.jsonl       replies and comments to review before sentiment scoring
   records.jsonl         all sources together, one record per line
@@ -58,7 +59,7 @@ Final counts for the full 7 days, November 28, 2026 9:00 AM PST (17:00 UTC) to D
 | Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Not collected: API access needs approval, and its search only reaches back 7 days |
 | **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **73,582** | **37,640** | |
 
-The dashboard counts 27,227 posts and 37,071 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. X spending was $78.52 of the $99.95 cap.
+The dashboard counts 16,360 posts and 35,383 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. Of the 18,010 Bluesky, Mastodon and X items the keyword rules could not decide, the relevance model kept 5,455 (Bluesky 5,122, X 194, Mastodon 139) and excluded 12,555, mostly earthquake reports from elsewhere and unrelated posts. YouTube comments stay at review because they are not scored. X spending was $78.52 of the $99.95 cap.
 
 **Baseline day** (November 27, 9:00 AM to November 28, 9:00 AM PST, general Los Angeles searches): 3,657 records. Bluesky 2,622, X 452 (geotagged in LA), Google News 274, GDELT 249, Mastodon 60.
 
@@ -66,10 +67,12 @@ The dashboard counts 27,227 posts and 37,071 replies: social posts, quote posts,
 
 | | Scored | Negative | Neutral | Positive |
 | --- | ---: | ---: | ---: | ---: |
-| Social posts and replies, quake week | 15,064 | 68% | 29% | 3% |
+| Social posts and replies, quake week | 20,484 | 65% | 30% | 5% |
 | Social posts, baseline day | 2,844 | 18% | 69% | 12% |
 | News headlines, quake week | 1,565 | 74% | 26% | 0.5% |
 | News headlines, baseline day | 451 | 30% | 59% | 11% |
+
+**Emotions** (model `MilaNLProc/xlm-emo-t`): the quake week was 81% fear, 12% joy, 3% anger and 3% sadness (20,484 posts). The baseline day was 73% joy, 13% anger, 8% fear and 7% sadness (2,844 posts). Negative sentiment fell from 66% in the first 24 hours to 63% on days 2–3 and 56% after that.
 
 The baseline uses general LA posts and the quake week uses quake posts, so part of the difference comes from the topic, not only from mood.
 
@@ -110,6 +113,18 @@ To compare the earthquake week with a normal day, `python3 -m backend.baseline` 
 - GDELT and Google News: articles naming the same places.
 
 Every baseline record is kept (no quake-relevance filter) and marked `"period": "baseline"`. Results go to `data/baseline/`. Each source is saved once, so a rerun only collects sources not yet saved (name one with `--source` to collect it again). The dashboard scores the baseline with the same model and shows each quake day's sentiment next to the day before, separately for social posts and for news headlines.
+
+## Second-stage analysis
+
+`python3 -m backend.publish` (and every collection run) also runs [analysis.py](backend/analysis.py):
+
+- **Model relevance.** Bluesky, Mastodon and X posts that the keyword rules left at `review` are sorted by a multilingual zero-shot model ([mDeBERTa XNLI](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7)) into "an earthquake in California", "an earthquake in another country" or unrelated. The first becomes `retain` (reason `model_relevant`) and is counted and scored; the rest become `exclude`. The rules' verdict stays in `quality.rules_decision`. Check a sample against hand labels before relying on it: the model can't tell a small Central California quake from this one.
+- **Emotions.** Retained social posts and replies (and the baseline day) get anger, fear, joy or sadness from [xlm-emo-t](https://huggingface.co/MilaNLProc/xlm-emo-t).
+- **Topics.** Keyword topics in English and Spanish (felt shaking, aftershocks, damage, alerts, airport, injuries, utilities, preparedness, magnitude and science, humor), with sentiment per topic.
+- **Change over time.** Sentiment in six-hour blocks after the mainshock.
+- **All stats.** One table per source: collected, duplicates, posts, replies, relevance decisions and sentiment counts.
+
+Model results are cached in `data/latest/relevance.jsonl` and `emotion.jsonl`, so later refreshes only score new records.
 
 ## View the charts
 

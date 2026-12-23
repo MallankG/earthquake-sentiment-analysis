@@ -12,6 +12,8 @@ import streamlit as st
 PACIFIC = ZoneInfo("America/Los_Angeles")
 SENTIMENT = ["negative", "neutral", "positive"]
 SENTIMENT_COLORS = ["#b34334", "#62717f", "#14756b"]
+EMOTIONS = ["fear", "anger", "sadness", "joy"]
+EMOTION_COLORS = ["#6a3d9a", "#b34334", "#215a80", "#d49a1f"]
 BLUE = "#215a80"
 PLATFORMS = {"bluesky": "Bluesky", "youtube": "YouTube", "x": "X", "usgs": "USGS",
              "gdelt": "GDELT", "news_seed": "Curated news", "rss": "News feeds", "mastodon": "Mastodon", "nextdoor": "Nextdoor",
@@ -128,7 +130,8 @@ with st.container(key="report_metrics"):
     scored.metric("Scored", sum(r["responses"] for r in data["sentiment"]), help="Posts and replies with a sentiment label.")
     events.metric("USGS events", len(data["events"]))
 
-activity, sentiment, earthquake = st.tabs(["Responses", "Sentiment", "USGS events"])
+activity, sentiment, deeper, earthquake, stats = st.tabs(
+    ["Responses", "Sentiment", "Emotions and topics", "USGS events", "All stats"])
 
 with activity:
     source_ids = sorted({r["source"] for r in data["review"]} | {r["source"] for r in data["daily"]})
@@ -218,6 +221,68 @@ with sentiment:
              alt.Color("status:N", title="Scoring status", scale=alt.Scale(
                  domain=["Scored", "Unscored"], range=[BLUE, "#80909f"])), height=125)
 
+analysis = data.get("analysis", {})
+
+
+def emotion_color():
+    return alt.Color("label:N", title="Emotion", scale=alt.Scale(domain=EMOTIONS, range=EMOTION_COLORS))
+
+
+with deeper:
+    if not analysis:
+        st.info("Run python -m backend.publish to add emotions, topics and model relevance.")
+    if analysis.get("emotion"):
+        st.subheader("Emotions")
+        st.caption(f"{sum(r['responses'] for r in analysis['emotion']):,} retained posts and replies scored with "
+                   "MilaNLProc/xlm-emo-t (anger, fear, joy, sadness). Like sentiment, these are model scores.")
+        before = [{"period": "Day before", **r} for r in data.get("baseline", {}).get("emotion", [])]
+        after = [{"period": "Quake week", **r} for r in analysis["emotion"]]
+        bars(period_shares(before + after, "period"), alt.X("share:Q", title="Share of scored posts",
+             axis=alt.Axis(format=".0%")), alt.Y("period:N", sort=["Day before", "Quake week"], title=None),
+             ["period:N", "label:N", "responses:Q", alt.Tooltip("share:Q", format=".0%")], emotion_color(), height=110)
+        st.subheader("Emotions by day")
+        bars(period_shares(analysis["emotion_daily"], "day"), day_axis(),
+             alt.Y("share:Q", title="Share of scored posts", axis=alt.Axis(format=".0%")),
+             [alt.Tooltip("day:N", title="Pacific date"), "label:N", "responses:Q",
+              alt.Tooltip("share:Q", format=".0%")], emotion_color(), size=17)
+    if analysis.get("sentiment_hours"):
+        st.subheader("How sentiment changed after the shock")
+        st.caption("Scored posts and replies in six-hour blocks after the mainshock (9:30 AM PST, Nov 28).")
+        rows = period_shares(analysis["sentiment_hours"], "hours")
+        chart = alt.Chart(alt.Data(values=rows)).mark_area().encode(
+            x=alt.X("hours:Q", title="Hours since the mainshock", axis=alt.Axis(tickMinStep=12)),
+            y=alt.Y("share:Q", title="Share of scored posts", axis=alt.Axis(format=".0%"), stack="normalize"),
+            color=sentiment_color(), order=alt.Order("label:N", sort="ascending"),
+            tooltip=["hours:Q", "label:N", "responses:Q", alt.Tooltip("share:Q", format=".0%")])
+        chart_view(chart)
+        totals = Counter()
+        for r in analysis["sentiment_hours"]:
+            totals[r["hours"]] += r["responses"]
+        bars([{"hours": h, "responses": n} for h, n in sorted(totals.items())],
+             alt.X("hours:O", title="Hours since the mainshock (start of each six-hour block)"),
+             alt.Y("responses:Q", title="Scored posts"), ["hours:O", "responses:Q"], height=160)
+    if analysis.get("topics"):
+        st.subheader("Topics")
+        st.caption("Keyword topics in English and Spanish. A post can mention several topics.")
+        bars(analysis["topics"], alt.X("responses:Q", title="Retained posts and replies"),
+             alt.Y("topic:N", sort="-x", title=None), ["topic:N", "responses:Q"], height=40 + 24 * len(analysis["topics"]))
+        st.subheader("Sentiment by topic")
+        rows = period_shares(analysis["topic_sentiment"], "topic")
+        bars(rows, alt.X("share:Q", title="Share of scored posts", axis=alt.Axis(format=".0%")),
+             alt.Y("topic:N", sort=[r["topic"] for r in analysis["topics"]], title=None),
+             ["topic:N", "label:N", "responses:Q", alt.Tooltip("share:Q", format=".0%")], sentiment_color(),
+             height=40 + 24 * len(analysis["topics"]))
+    if analysis.get("relevance_sorted"):
+        st.subheader("Posts sorted by the relevance model")
+        sorted_total = sum(r["responses"] for r in analysis["relevance_sorted"])
+        st.caption(f"{sorted_total:,} posts the keyword rules could not decide were sorted by a zero-shot model "
+                   "(mDeBERTa XNLI): about the California earthquake, another earthquake, or unrelated. "
+                   "Relevant posts are now counted and scored.")
+        bars(series(analysis["relevance_sorted"]), alt.X("responses:Q", title="Posts and replies"),
+             alt.Y("platform:N", title=None), ["platform:N", "verdict:N", "responses:Q"],
+             alt.Color("verdict:N", title="Model verdict", scale=alt.Scale(
+                 domain=["relevant", "not relevant"], range=[BLUE, "#80909f"])), height=125)
+
 with earthquake:
     st.subheader("Earthquake locations")
     if data["events"]:
@@ -271,3 +336,26 @@ with earthquake:
             st.dataframe(shown, hide_index=True)
     else:
         st.info("No USGS felt-report ZIP data is in this snapshot.")
+
+with stats:
+    st.subheader("Every source")
+    st.caption("Collected is every record saved. Retain, review and exclude are relevance decisions after duplicates "
+               "are removed. Sentiment columns count scored items.")
+    if analysis.get("source_stats"):
+        table = [{"Source": platform(r["source"]), "Collected": r["collected"], "Duplicates": r["duplicates"],
+                  "Posts": r["posts"], "Replies": r["replies"], "Other": r["other"], "Retained": r["retain"],
+                  "Review": r["review"], "Excluded": r["exclude"], "Scored": r["scored"],
+                  "Negative": r["negative"], "Neutral": r["neutral"], "Positive": r["positive"],
+                  "Negative %": f"{r['negative'] / r['scored']:.0%}" if r["scored"] else ""}
+                 for r in analysis["source_stats"]]
+        total = {k: sum(row[k] for row in table) for k in table[0] if k not in ("Source", "Negative %")}
+        total |= {"Source": "Total", "Negative %": f"{total['Negative'] / total['Scored']:.0%}" if total["Scored"] else ""}
+        st.dataframe(table + [total], hide_index=True)
+    base = data.get("baseline", {})
+    if base:
+        st.subheader("Day before (baseline)")
+        st.dataframe([{"Group": r["group"], "Records": r["records"]} for r in base.get("counts", [])], hide_index=True)
+        st.dataframe([{"Group": r["group"], "Sentiment": r["label"], "Scored": r["responses"]}
+                      for r in base.get("sentiment", [])], hide_index=True)
+    st.subheader("Collection status")
+    st.dataframe([{"Source": platform(r["source"]), "Status": r["status"]} for r in data["coverage"]], hide_index=True)

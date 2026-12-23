@@ -9,7 +9,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import chart_data, collect, quality, sources
+from . import analysis, chart_data, collect, quality, sources
 
 ROOT = collect.ROOT
 RUNS = ROOT / "data" / "runs"
@@ -65,8 +65,9 @@ def snapshot(runs=RUNS, out=LATEST):
                 "sources": coverage, "record_count": len(records), "response_candidates": len(replies),
                 "created_at_utc": sources.now()}
     collect.write_manifest(staging / "manifest.json", manifest)
-    if (out / "sentiment.jsonl").exists():  # keep earlier scores so only new replies are scored
-        shutil.copy(out / "sentiment.jsonl", staging / "sentiment.jsonl")
+    for cache in ("sentiment.jsonl", "relevance.jsonl", "emotion.jsonl"):  # keep model results; only new records are scored
+        if (out / cache).exists():
+            shutil.copy(out / cache, staging / cache)
     shutil.rmtree(out, ignore_errors=True)
     staging.rename(out)
     return manifest
@@ -76,7 +77,15 @@ def refresh(out=LATEST, dashboard=DASHBOARD, sentiment=True):
     """Rebuild the dashboard snapshot, scoring sentiment with the model when it is installed."""
     records = chart_data.read_rows(out / "records.jsonl")
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    labels, method = {}, "Reviewed labels"
+    labels, method, sorted_counts, feelings = {}, "Reviewed labels", {}, {}
+    if sentiment:
+        try:
+            sorted_counts = analysis.relevance(out, records)
+            if sorted_counts:  # keep the shared records in step with what the dashboard counts
+                with (out / "records.jsonl").open("w", encoding="utf-8") as handle:
+                    handle.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
+        except ImportError:
+            pass
     if sentiment:
         try:
             labels = chart_data.model_labels(out, records, chart_data.MODEL)
@@ -84,6 +93,12 @@ def refresh(out=LATEST, dashboard=DASHBOARD, sentiment=True):
         except ImportError:
             print("Sentiment skipped: install backend/requirements-sentiment.txt to score replies.", flush=True)
     data = chart_data.summarize(records, manifest, labels, method)
+    if sentiment:
+        try:
+            feelings = analysis.emotions(out, records)
+        except ImportError:
+            pass
+    data["analysis"] = analysis.summarize(records, labels, feelings, sorted_counts)
     if (BASELINE / "records.jsonl").exists():
         rows = chart_data.read_rows(BASELINE / "records.jsonl")
         try:
@@ -91,6 +106,11 @@ def refresh(out=LATEST, dashboard=DASHBOARD, sentiment=True):
         except ImportError:
             known = {}
         data["baseline"] = chart_data.baseline(rows, json.loads((BASELINE / "manifest.json").read_text()), known)
+        try:
+            data["baseline"]["emotion"] = analysis.baseline_emotions(rows, analysis.emotions(BASELINE, rows)
+                                                                     if sentiment else {})
+        except ImportError:
+            pass
         shutil.copytree(BASELINE, out / "baseline", dirs_exist_ok=True)  # one folder holds everything to share
     dashboard.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"Dashboard refreshed: {len(records)} records, {data['sentiment_n']} scored → {dashboard.relative_to(ROOT)}",

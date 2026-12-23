@@ -3,7 +3,7 @@
     "start_inclusive": "2026-11-28T17:00:00Z",
     "end_exclusive": "2026-12-05T17:30:00Z"
   },
-  "generated_at": "2026-12-14T02:27:52.413245Z",
+  "generated_at": "2026-12-23T17:18:00.758081Z",
   "coverage": [
     {
       "source": "bluesky",
@@ -47,37 +47,37 @@
       "day": "2026-11-28",
       "source": "bluesky",
       "kind": "post",
-      "responses": 5156
+      "responses": 3435
     },
     {
       "day": "2026-11-28",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 2582
+      "responses": 1935
     },
     {
       "day": "2026-11-28",
       "source": "mastodon",
       "kind": "post",
-      "responses": 329
+      "responses": 159
     },
     {
       "day": "2026-11-28",
       "source": "mastodon",
       "kind": "reply",
-      "responses": 85
+      "responses": 43
     },
     {
       "day": "2026-11-28",
       "source": "x",
       "kind": "post",
-      "responses": 7779
+      "responses": 7736
     },
     {
       "day": "2026-11-28",
       "source": "x",
       "kind": "reply",
-      "responses": 1429
+      "responses": 1394
     },
     {
       "day": "2026-11-28",
@@ -95,37 +95,37 @@
       "day": "2026-11-29",
       "source": "bluesky",
       "kind": "post",
-      "responses": 2287
+      "responses": 608
     },
     {
       "day": "2026-11-29",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 497
+      "responses": 294
     },
     {
       "day": "2026-11-29",
       "source": "mastodon",
       "kind": "post",
-      "responses": 371
-    },
-    {
-      "day": "2026-11-29",
-      "source": "mastodon",
-      "kind": "reply",
       "responses": 36
     },
     {
       "day": "2026-11-29",
+      "source": "mastodon",
+      "kind": "reply",
+      "responses": 6
+    },
+    {
+      "day": "2026-11-29",
       "source": "x",
       "kind": "post",
-      "responses": 1437
+      "responses": 1418
     },
     {
       "day": "2026-11-29",
       "source": "x",
       "kind": "reply",
-      "responses": 284
+      "responses": 276
     },
     {
       "day": "2026-11-29",
@@ -143,37 +143,31 @@
       "day": "2026-11-30",
       "source": "bluesky",
       "kind": "post",
-      "responses": 2010
+      "responses": 318
     },
     {
       "day": "2026-11-30",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 333
+      "responses": 136
     },
     {
       "day": "2026-11-30",
       "source": "mastodon",
       "kind": "post",
-      "responses": 358
-    },
-    {
-      "day": "2026-11-30",
-      "source": "mastodon",
-      "kind": "reply",
-      "responses": 31
+      "responses": 8
     },
     {
       "day": "2026-11-30",
       "source": "x",
       "kind": "post",
-      "responses": 587
+      "responses": 544
     },
     {
       "day": "2026-11-30",
       "source": "x",
       "kind": "reply",
-      "responses": 151
+      "responses": 143
     },
     {
       "day": "2026-11-30",
@@ -191,37 +185,37 @@
       "day": "2026-12-01",
       "source": "bluesky",
       "kind": "post",
-      "responses": 1133
+      "responses": 201
     },
     {
       "day": "2026-12-01",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 133
+      "responses": 36
     },
     {
       "day": "2026-12-01",
       "source": "mastodon",
       "kind": "post",
-      "responses": 223
+      "responses": 11
     },
     {
       "day": "2026-12-01",
       "source": "mastodon",
       "kind": "reply",
-      "responses": 30
+      "responses": 1
     },
     {
       "day": "2026-12-01",
       "source": "x",
       "kind": "post",
-      "responses": 167
+      "responses": 159
     },
     {
       "day": "2026-12-01",
       "source": "x",
       "kind": "reply",
-      "responses": 50
+      "responses": 47
     },
     {
       "day": "2026-12-01",
@@ -239,37 +233,31 @@
       "day": "2026-12-02",
       "source": "bluesky",
       "kind": "post",
-      "responses": 1044
+      "responses": 110
     },
     {
       "day": "2026-12-02",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 101
+      "responses": 36
     },
     {
       "day": "2026-12-02",
       "source": "mastodon",
       "kind": "post",
-      "responses": 237
-    },
-    {
-      "day": "2026-12-02",
-      "source": "mastodon",
-      "kind": "reply",
-      "responses": 31
+      "responses": 6
     },
     {
       "day": "2026-12-02",
       "source": "x",
       "kind": "post",
-      "responses": 59
+      "responses": 53
     },
     {
       "day": "2026-12-02",
       "source": "x",
       "kind": "reply",
-      "responses": 20
+      "responses": 18
     },
     {
       "day": "2026-12-02",
@@ -287,37 +275,37 @@
       "day": "2026-12-03",
       "source": "bluesky",
       "kind": "post",
-      "responses": 1288
+      "responses": 342
     },
     {
       "day": "2026-12-03",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 166
+      "responses": 66
     },
     {
       "day": "2026-12-03",
       "source": "mastodon",
       "kind": "post",
-      "responses": 252
+      "responses": 21
     },
     {
       "day": "2026-12-03",
       "source": "mastodon",
       "kind": "reply",
-      "responses": 54
+      "responses": 4
     },
     {
       "day": "2026-12-03",
       "source": "x",
       "kind": "post",
-      "responses": 576
+      "responses": 572
     },
     {
       "day": "2026-12-03",
       "source": "x",
       "kind": "reply",
-      "responses": 84
+      "responses": 82
     },
     {
       "day": "2026-12-03",
@@ -335,37 +323,31 @@
       "day": "2026-12-04",
       "source": "bluesky",
       "kind": "post",
-      "responses": 927
+      "responses": 134
     },
     {
       "day": "2026-12-04",
       "source": "bluesky",
       "kind": "reply",
+      "responses": 16
+    },
+    {
+      "day": "2026-12-04",
+      "source": "mastodon",
+      "kind": "post",
+      "responses": 9
+    },
+    {
+      "day": "2026-12-04",
+      "source": "x",
+      "kind": "post",
       "responses": 69
     },
     {
       "day": "2026-12-04",
-      "source": "mastodon",
-      "kind": "post",
-      "responses": 197
-    },
-    {
-      "day": "2026-12-04",
-      "source": "mastodon",
-      "kind": "reply",
-      "responses": 25
-    },
-    {
-      "day": "2026-12-04",
-      "source": "x",
-      "kind": "post",
-      "responses": 72
-    },
-    {
-      "day": "2026-12-04",
       "source": "x",
       "kind": "reply",
-      "responses": 23
+      "responses": 22
     },
     {
       "day": "2026-12-04",
@@ -383,31 +365,31 @@
       "day": "2026-12-05",
       "source": "bluesky",
       "kind": "post",
-      "responses": 346
+      "responses": 90
     },
     {
       "day": "2026-12-05",
       "source": "bluesky",
       "kind": "reply",
-      "responses": 32
+      "responses": 9
     },
     {
       "day": "2026-12-05",
       "source": "mastodon",
       "kind": "post",
-      "responses": 77
+      "responses": 7
     },
     {
       "day": "2026-12-05",
       "source": "mastodon",
       "kind": "reply",
-      "responses": 8
+      "responses": 2
     },
     {
       "day": "2026-12-05",
       "source": "x",
       "kind": "post",
-      "responses": 71
+      "responses": 70
     },
     {
       "day": "2026-12-05",
@@ -425,97 +407,87 @@
   "hourly": [
     {
       "hour": "2026-11-28T09:00:00-08:00",
-      "responses": 3092
+      "responses": 2581
     },
     {
       "hour": "2026-11-28T10:00:00-08:00",
-      "responses": 3348
+      "responses": 3033
     },
     {
       "hour": "2026-11-28T11:00:00-08:00",
-      "responses": 4204
+      "responses": 3791
     },
     {
       "hour": "2026-11-28T12:00:00-08:00",
-      "responses": 3181
+      "responses": 2979
     },
     {
       "hour": "2026-11-28T13:00:00-08:00",
-      "responses": 2992
+      "responses": 2823
     },
     {
       "hour": "2026-11-28T14:00:00-08:00",
-      "responses": 3342
+      "responses": 3185
     },
     {
       "hour": "2026-11-28T15:00:00-08:00",
-      "responses": 2607
+      "responses": 2493
     },
     {
       "hour": "2026-11-28T16:00:00-08:00",
-      "responses": 1983
+      "responses": 1877
     },
     {
       "hour": "2026-11-28T17:00:00-08:00",
-      "responses": 1642
+      "responses": 1517
     },
     {
       "hour": "2026-11-28T18:00:00-08:00",
-      "responses": 1530
+      "responses": 1444
     },
     {
       "hour": "2026-11-28T19:00:00-08:00",
-      "responses": 1093
+      "responses": 1044
     },
     {
       "hour": "2026-11-28T20:00:00-08:00",
-      "responses": 1604
+      "responses": 1383
     },
     {
       "hour": "2026-11-28T21:00:00-08:00",
-      "responses": 595
+      "responses": 517
     }
   ],
   "review": [
     {
       "source": "bluesky",
       "decision": "exclude",
-      "responses": 1323
+      "responses": 11661
     },
     {
       "source": "bluesky",
       "decision": "retain",
-      "responses": 2644
-    },
-    {
-      "source": "bluesky",
-      "decision": "review",
-      "responses": 15460
+      "responses": 7766
     },
     {
       "source": "mastodon",
       "decision": "exclude",
-      "responses": 496
+      "responses": 2527
     },
     {
       "source": "mastodon",
       "decision": "retain",
-      "responses": 174
+      "responses": 313
     },
     {
-      "source": "mastodon",
-      "decision": "review",
-      "responses": 2170
+      "source": "x",
+      "decision": "exclude",
+      "responses": 186
     },
     {
       "source": "x",
       "decision": "retain",
-      "responses": 12422
-    },
-    {
-      "source": "x",
-      "decision": "review",
-      "responses": 380
+      "responses": 12616
     },
     {
       "source": "youtube",
@@ -536,137 +508,137 @@
   "sentiment": [
     {
       "label": "negative",
-      "responses": 10259
+      "responses": 13236
     },
     {
       "label": "neutral",
-      "responses": 4376
+      "responses": 6113
     },
     {
       "label": "positive",
-      "responses": 429
+      "responses": 1135
     }
   ],
   "sentiment_daily": [
     {
       "day": "2026-11-28",
       "label": "negative",
-      "responses": 7322
+      "responses": 9542
     },
     {
       "day": "2026-11-28",
       "label": "neutral",
-      "responses": 3048
+      "responses": 4107
     },
     {
       "day": "2026-11-28",
       "label": "positive",
-      "responses": 329
+      "responses": 908
     },
     {
       "day": "2026-11-29",
       "label": "negative",
-      "responses": 1450
+      "responses": 1728
     },
     {
       "day": "2026-11-29",
       "label": "neutral",
-      "responses": 576
+      "responses": 756
     },
     {
       "day": "2026-11-29",
       "label": "positive",
-      "responses": 52
+      "responses": 121
     },
     {
       "day": "2026-11-30",
       "label": "negative",
-      "responses": 575
+      "responses": 734
     },
     {
       "day": "2026-11-30",
       "label": "neutral",
-      "responses": 265
+      "responses": 361
     },
     {
       "day": "2026-11-30",
       "label": "positive",
-      "responses": 20
+      "responses": 43
     },
     {
       "day": "2026-12-01",
       "label": "negative",
-      "responses": 192
+      "responses": 271
     },
     {
       "day": "2026-12-01",
       "label": "neutral",
-      "responses": 67
+      "responses": 157
     },
     {
       "day": "2026-12-01",
+      "label": "positive",
+      "responses": 22
+    },
+    {
+      "day": "2026-12-02",
+      "label": "negative",
+      "responses": 114
+    },
+    {
+      "day": "2026-12-02",
+      "label": "neutral",
+      "responses": 96
+    },
+    {
+      "day": "2026-12-02",
       "label": "positive",
       "responses": 11
     },
     {
-      "day": "2026-12-02",
+      "day": "2026-12-03",
       "label": "negative",
-      "responses": 61
+      "responses": 671
     },
     {
-      "day": "2026-12-02",
+      "day": "2026-12-03",
       "label": "neutral",
-      "responses": 41
+      "responses": 390
     },
     {
-      "day": "2026-12-02",
+      "day": "2026-12-03",
+      "label": "positive",
+      "responses": 17
+    },
+    {
+      "day": "2026-12-04",
+      "label": "negative",
+      "responses": 102
+    },
+    {
+      "day": "2026-12-04",
+      "label": "neutral",
+      "responses": 138
+    },
+    {
+      "day": "2026-12-04",
+      "label": "positive",
+      "responses": 9
+    },
+    {
+      "day": "2026-12-05",
+      "label": "negative",
+      "responses": 74
+    },
+    {
+      "day": "2026-12-05",
+      "label": "neutral",
+      "responses": 108
+    },
+    {
+      "day": "2026-12-05",
       "label": "positive",
       "responses": 4
-    },
-    {
-      "day": "2026-12-03",
-      "label": "negative",
-      "responses": 527
-    },
-    {
-      "day": "2026-12-03",
-      "label": "neutral",
-      "responses": 252
-    },
-    {
-      "day": "2026-12-03",
-      "label": "positive",
-      "responses": 8
-    },
-    {
-      "day": "2026-12-04",
-      "label": "negative",
-      "responses": 69
-    },
-    {
-      "day": "2026-12-04",
-      "label": "neutral",
-      "responses": 38
-    },
-    {
-      "day": "2026-12-04",
-      "label": "positive",
-      "responses": 3
-    },
-    {
-      "day": "2026-12-05",
-      "label": "negative",
-      "responses": 63
-    },
-    {
-      "day": "2026-12-05",
-      "label": "neutral",
-      "responses": 89
-    },
-    {
-      "day": "2026-12-05",
-      "label": "positive",
-      "responses": 2
     }
   ],
   "news_sentiment": [
@@ -776,37 +748,37 @@
     }
   ],
   "sentiment_method": "Model: cardiffnlp/twitter-xlm-roberta-base-sentiment",
-  "sentiment_n": 15064,
+  "sentiment_n": 20484,
   "scoring_coverage": [
     {
       "source": "bluesky",
       "status": "Scored",
-      "responses": 2608
+      "responses": 7703
     },
     {
       "source": "bluesky",
       "status": "Unscored",
-      "responses": 15496
+      "responses": 63
     },
     {
       "source": "mastodon",
       "status": "Scored",
-      "responses": 174
+      "responses": 311
     },
     {
       "source": "mastodon",
       "status": "Unscored",
-      "responses": 2170
+      "responses": 2
     },
     {
       "source": "x",
       "status": "Scored",
-      "responses": 12282
+      "responses": 12470
     },
     {
       "source": "x",
       "status": "Unscored",
-      "responses": 520
+      "responses": 146
     },
     {
       "source": "youtube",
@@ -6271,6 +6243,958 @@
       "latitude": null
     }
   ],
+  "analysis": {
+    "source_stats": [
+      {
+        "source": "bluesky",
+        "collected": 20722,
+        "duplicates": 986,
+        "posts": 15535,
+        "replies": 4201,
+        "other": 0,
+        "retain": 7766,
+        "review": 47,
+        "exclude": 11923,
+        "scored": 7703,
+        "negative": 4250,
+        "neutral": 2679,
+        "positive": 774
+      },
+      {
+        "source": "gdelt",
+        "collected": 507,
+        "duplicates": 168,
+        "posts": 0,
+        "replies": 0,
+        "other": 339,
+        "retain": 133,
+        "review": 72,
+        "exclude": 134,
+        "scored": 132,
+        "negative": 112,
+        "neutral": 20,
+        "positive": 0
+      },
+      {
+        "source": "google_news",
+        "collected": 2646,
+        "duplicates": 56,
+        "posts": 0,
+        "replies": 0,
+        "other": 2590,
+        "retain": 1423,
+        "review": 787,
+        "exclude": 380,
+        "scored": 1420,
+        "negative": 1032,
+        "neutral": 380,
+        "positive": 8
+      },
+      {
+        "source": "mastodon",
+        "collected": 2873,
+        "duplicates": 33,
+        "posts": 2537,
+        "replies": 303,
+        "other": 0,
+        "retain": 313,
+        "review": 0,
+        "exclude": 2527,
+        "scored": 311,
+        "negative": 131,
+        "neutral": 177,
+        "positive": 3
+      },
+      {
+        "source": "news_seed",
+        "collected": 3,
+        "duplicates": 0,
+        "posts": 0,
+        "replies": 0,
+        "other": 3,
+        "retain": 3,
+        "review": 0,
+        "exclude": 0,
+        "scored": 3,
+        "negative": 3,
+        "neutral": 0,
+        "positive": 0
+      },
+      {
+        "source": "rss",
+        "collected": 153,
+        "duplicates": 0,
+        "posts": 0,
+        "replies": 0,
+        "other": 153,
+        "retain": 10,
+        "review": 1,
+        "exclude": 142,
+        "scored": 10,
+        "negative": 9,
+        "neutral": 1,
+        "positive": 0
+      },
+      {
+        "source": "usgs",
+        "collected": 685,
+        "duplicates": 0,
+        "posts": 0,
+        "replies": 0,
+        "other": 685,
+        "retain": 685,
+        "review": 0,
+        "exclude": 0,
+        "scored": 0,
+        "negative": 0,
+        "neutral": 0,
+        "positive": 0
+      },
+      {
+        "source": "x",
+        "collected": 14614,
+        "duplicates": 1812,
+        "posts": 10748,
+        "replies": 2054,
+        "other": 0,
+        "retain": 12616,
+        "review": 0,
+        "exclude": 186,
+        "scored": 12470,
+        "negative": 8855,
+        "neutral": 3257,
+        "positive": 358
+      },
+      {
+        "source": "youtube",
+        "collected": 31379,
+        "duplicates": 303,
+        "posts": 250,
+        "replies": 30826,
+        "other": 0,
+        "retain": 696,
+        "review": 30374,
+        "exclude": 6,
+        "scored": 0,
+        "negative": 0,
+        "neutral": 0,
+        "positive": 0
+      }
+    ],
+    "relevance_sorted": [
+      {
+        "source": "bluesky",
+        "verdict": "not relevant",
+        "responses": 10338
+      },
+      {
+        "source": "bluesky",
+        "verdict": "relevant",
+        "responses": 5122
+      },
+      {
+        "source": "mastodon",
+        "verdict": "not relevant",
+        "responses": 2031
+      },
+      {
+        "source": "mastodon",
+        "verdict": "relevant",
+        "responses": 139
+      },
+      {
+        "source": "x",
+        "verdict": "not relevant",
+        "responses": 186
+      },
+      {
+        "source": "x",
+        "verdict": "relevant",
+        "responses": 194
+      }
+    ],
+    "emotion": [
+      {
+        "label": "anger",
+        "responses": 676
+      },
+      {
+        "label": "fear",
+        "responses": 16646
+      },
+      {
+        "label": "joy",
+        "responses": 2463
+      },
+      {
+        "label": "sadness",
+        "responses": 699
+      }
+    ],
+    "emotion_daily": [
+      {
+        "day": "2026-11-28",
+        "label": "anger",
+        "responses": 499
+      },
+      {
+        "day": "2026-11-28",
+        "label": "fear",
+        "responses": 11712
+      },
+      {
+        "day": "2026-11-28",
+        "label": "joy",
+        "responses": 1845
+      },
+      {
+        "day": "2026-11-28",
+        "label": "sadness",
+        "responses": 501
+      },
+      {
+        "day": "2026-11-29",
+        "label": "anger",
+        "responses": 89
+      },
+      {
+        "day": "2026-11-29",
+        "label": "fear",
+        "responses": 2157
+      },
+      {
+        "day": "2026-11-29",
+        "label": "joy",
+        "responses": 273
+      },
+      {
+        "day": "2026-11-29",
+        "label": "sadness",
+        "responses": 86
+      },
+      {
+        "day": "2026-11-30",
+        "label": "anger",
+        "responses": 39
+      },
+      {
+        "day": "2026-11-30",
+        "label": "fear",
+        "responses": 913
+      },
+      {
+        "day": "2026-11-30",
+        "label": "joy",
+        "responses": 148
+      },
+      {
+        "day": "2026-11-30",
+        "label": "sadness",
+        "responses": 38
+      },
+      {
+        "day": "2026-12-01",
+        "label": "anger",
+        "responses": 10
+      },
+      {
+        "day": "2026-12-01",
+        "label": "fear",
+        "responses": 365
+      },
+      {
+        "day": "2026-12-01",
+        "label": "joy",
+        "responses": 59
+      },
+      {
+        "day": "2026-12-01",
+        "label": "sadness",
+        "responses": 16
+      },
+      {
+        "day": "2026-12-02",
+        "label": "anger",
+        "responses": 9
+      },
+      {
+        "day": "2026-12-02",
+        "label": "fear",
+        "responses": 172
+      },
+      {
+        "day": "2026-12-02",
+        "label": "joy",
+        "responses": 24
+      },
+      {
+        "day": "2026-12-02",
+        "label": "sadness",
+        "responses": 16
+      },
+      {
+        "day": "2026-12-03",
+        "label": "anger",
+        "responses": 25
+      },
+      {
+        "day": "2026-12-03",
+        "label": "fear",
+        "responses": 957
+      },
+      {
+        "day": "2026-12-03",
+        "label": "joy",
+        "responses": 66
+      },
+      {
+        "day": "2026-12-03",
+        "label": "sadness",
+        "responses": 30
+      },
+      {
+        "day": "2026-12-04",
+        "label": "anger",
+        "responses": 4
+      },
+      {
+        "day": "2026-12-04",
+        "label": "fear",
+        "responses": 199
+      },
+      {
+        "day": "2026-12-04",
+        "label": "joy",
+        "responses": 36
+      },
+      {
+        "day": "2026-12-04",
+        "label": "sadness",
+        "responses": 10
+      },
+      {
+        "day": "2026-12-05",
+        "label": "anger",
+        "responses": 1
+      },
+      {
+        "day": "2026-12-05",
+        "label": "fear",
+        "responses": 171
+      },
+      {
+        "day": "2026-12-05",
+        "label": "joy",
+        "responses": 12
+      },
+      {
+        "day": "2026-12-05",
+        "label": "sadness",
+        "responses": 2
+      }
+    ],
+    "topics": [
+      {
+        "topic": "Magnitude and science",
+        "responses": 9275
+      },
+      {
+        "topic": "Felt shaking",
+        "responses": 5905
+      },
+      {
+        "topic": "Airport and travel",
+        "responses": 3801
+      },
+      {
+        "topic": "Aftershocks",
+        "responses": 3698
+      },
+      {
+        "topic": "Damage",
+        "responses": 2383
+      },
+      {
+        "topic": "Injuries and safety",
+        "responses": 1657
+      },
+      {
+        "topic": "Alerts and ShakeAlert",
+        "responses": 846
+      },
+      {
+        "topic": "Preparedness",
+        "responses": 349
+      },
+      {
+        "topic": "Humor",
+        "responses": 246
+      },
+      {
+        "topic": "Utilities",
+        "responses": 22
+      }
+    ],
+    "topic_sentiment": [
+      {
+        "topic": "Aftershocks",
+        "label": "negative",
+        "responses": 3019
+      },
+      {
+        "topic": "Aftershocks",
+        "label": "neutral",
+        "responses": 577
+      },
+      {
+        "topic": "Aftershocks",
+        "label": "positive",
+        "responses": 85
+      },
+      {
+        "topic": "Airport and travel",
+        "label": "negative",
+        "responses": 3000
+      },
+      {
+        "topic": "Airport and travel",
+        "label": "neutral",
+        "responses": 652
+      },
+      {
+        "topic": "Airport and travel",
+        "label": "positive",
+        "responses": 106
+      },
+      {
+        "topic": "Alerts and ShakeAlert",
+        "label": "negative",
+        "responses": 490
+      },
+      {
+        "topic": "Alerts and ShakeAlert",
+        "label": "neutral",
+        "responses": 273
+      },
+      {
+        "topic": "Alerts and ShakeAlert",
+        "label": "positive",
+        "responses": 57
+      },
+      {
+        "topic": "Damage",
+        "label": "negative",
+        "responses": 2188
+      },
+      {
+        "topic": "Damage",
+        "label": "neutral",
+        "responses": 164
+      },
+      {
+        "topic": "Damage",
+        "label": "positive",
+        "responses": 26
+      },
+      {
+        "topic": "Felt shaking",
+        "label": "negative",
+        "responses": 4568
+      },
+      {
+        "topic": "Felt shaking",
+        "label": "neutral",
+        "responses": 1103
+      },
+      {
+        "topic": "Felt shaking",
+        "label": "positive",
+        "responses": 216
+      },
+      {
+        "topic": "Humor",
+        "label": "negative",
+        "responses": 131
+      },
+      {
+        "topic": "Humor",
+        "label": "neutral",
+        "responses": 59
+      },
+      {
+        "topic": "Humor",
+        "label": "positive",
+        "responses": 56
+      },
+      {
+        "topic": "Injuries and safety",
+        "label": "negative",
+        "responses": 1358
+      },
+      {
+        "topic": "Injuries and safety",
+        "label": "neutral",
+        "responses": 189
+      },
+      {
+        "topic": "Injuries and safety",
+        "label": "positive",
+        "responses": 105
+      },
+      {
+        "topic": "Magnitude and science",
+        "label": "negative",
+        "responses": 6001
+      },
+      {
+        "topic": "Magnitude and science",
+        "label": "neutral",
+        "responses": 3122
+      },
+      {
+        "topic": "Magnitude and science",
+        "label": "positive",
+        "responses": 99
+      },
+      {
+        "topic": "Preparedness",
+        "label": "negative",
+        "responses": 229
+      },
+      {
+        "topic": "Preparedness",
+        "label": "neutral",
+        "responses": 103
+      },
+      {
+        "topic": "Preparedness",
+        "label": "positive",
+        "responses": 15
+      },
+      {
+        "topic": "Utilities",
+        "label": "negative",
+        "responses": 19
+      },
+      {
+        "topic": "Utilities",
+        "label": "neutral",
+        "responses": 1
+      },
+      {
+        "topic": "Utilities",
+        "label": "positive",
+        "responses": 1
+      }
+    ],
+    "sentiment_hours": [
+      {
+        "hours": 0,
+        "label": "negative",
+        "responses": 7255
+      },
+      {
+        "hours": 0,
+        "label": "neutral",
+        "responses": 3194
+      },
+      {
+        "hours": 0,
+        "label": "positive",
+        "responses": 756
+      },
+      {
+        "hours": 6,
+        "label": "negative",
+        "responses": 1846
+      },
+      {
+        "hours": 6,
+        "label": "neutral",
+        "responses": 748
+      },
+      {
+        "hours": 6,
+        "label": "positive",
+        "responses": 135
+      },
+      {
+        "hours": 12,
+        "label": "negative",
+        "responses": 776
+      },
+      {
+        "hours": 12,
+        "label": "neutral",
+        "responses": 294
+      },
+      {
+        "hours": 12,
+        "label": "positive",
+        "responses": 37
+      },
+      {
+        "hours": 18,
+        "label": "negative",
+        "responses": 603
+      },
+      {
+        "hours": 18,
+        "label": "neutral",
+        "responses": 224
+      },
+      {
+        "hours": 18,
+        "label": "positive",
+        "responses": 32
+      },
+      {
+        "hours": 24,
+        "label": "negative",
+        "responses": 367
+      },
+      {
+        "hours": 24,
+        "label": "neutral",
+        "responses": 165
+      },
+      {
+        "hours": 24,
+        "label": "positive",
+        "responses": 43
+      },
+      {
+        "hours": 30,
+        "label": "negative",
+        "responses": 345
+      },
+      {
+        "hours": 30,
+        "label": "neutral",
+        "responses": 193
+      },
+      {
+        "hours": 30,
+        "label": "positive",
+        "responses": 24
+      },
+      {
+        "hours": 36,
+        "label": "negative",
+        "responses": 156
+      },
+      {
+        "hours": 36,
+        "label": "neutral",
+        "responses": 93
+      },
+      {
+        "hours": 36,
+        "label": "positive",
+        "responses": 6
+      },
+      {
+        "hours": 42,
+        "label": "negative",
+        "responses": 247
+      },
+      {
+        "hours": 42,
+        "label": "neutral",
+        "responses": 138
+      },
+      {
+        "hours": 42,
+        "label": "positive",
+        "responses": 11
+      },
+      {
+        "hours": 48,
+        "label": "negative",
+        "responses": 221
+      },
+      {
+        "hours": 48,
+        "label": "neutral",
+        "responses": 108
+      },
+      {
+        "hours": 48,
+        "label": "positive",
+        "responses": 7
+      },
+      {
+        "hours": 54,
+        "label": "negative",
+        "responses": 146
+      },
+      {
+        "hours": 54,
+        "label": "neutral",
+        "responses": 51
+      },
+      {
+        "hours": 54,
+        "label": "positive",
+        "responses": 17
+      },
+      {
+        "hours": 60,
+        "label": "negative",
+        "responses": 76
+      },
+      {
+        "hours": 60,
+        "label": "neutral",
+        "responses": 43
+      },
+      {
+        "hours": 60,
+        "label": "positive",
+        "responses": 5
+      },
+      {
+        "hours": 66,
+        "label": "negative",
+        "responses": 70
+      },
+      {
+        "hours": 66,
+        "label": "neutral",
+        "responses": 30
+      },
+      {
+        "hours": 66,
+        "label": "positive",
+        "responses": 4
+      },
+      {
+        "hours": 72,
+        "label": "negative",
+        "responses": 82
+      },
+      {
+        "hours": 72,
+        "label": "neutral",
+        "responses": 50
+      },
+      {
+        "hours": 72,
+        "label": "positive",
+        "responses": 9
+      },
+      {
+        "hours": 78,
+        "label": "negative",
+        "responses": 69
+      },
+      {
+        "hours": 78,
+        "label": "neutral",
+        "responses": 41
+      },
+      {
+        "hours": 78,
+        "label": "positive",
+        "responses": 6
+      },
+      {
+        "hours": 84,
+        "label": "negative",
+        "responses": 31
+      },
+      {
+        "hours": 84,
+        "label": "neutral",
+        "responses": 20
+      },
+      {
+        "hours": 84,
+        "label": "positive",
+        "responses": 3
+      },
+      {
+        "hours": 90,
+        "label": "negative",
+        "responses": 31
+      },
+      {
+        "hours": 90,
+        "label": "neutral",
+        "responses": 37
+      },
+      {
+        "hours": 90,
+        "label": "positive",
+        "responses": 3
+      },
+      {
+        "hours": 96,
+        "label": "negative",
+        "responses": 27
+      },
+      {
+        "hours": 96,
+        "label": "neutral",
+        "responses": 27
+      },
+      {
+        "hours": 96,
+        "label": "positive",
+        "responses": 4
+      },
+      {
+        "hours": 102,
+        "label": "negative",
+        "responses": 31
+      },
+      {
+        "hours": 102,
+        "label": "neutral",
+        "responses": 15
+      },
+      {
+        "hours": 102,
+        "label": "positive",
+        "responses": 2
+      },
+      {
+        "hours": 108,
+        "label": "negative",
+        "responses": 10
+      },
+      {
+        "hours": 108,
+        "label": "neutral",
+        "responses": 7
+      },
+      {
+        "hours": 108,
+        "label": "positive",
+        "responses": 1
+      },
+      {
+        "hours": 114,
+        "label": "negative",
+        "responses": 18
+      },
+      {
+        "hours": 114,
+        "label": "neutral",
+        "responses": 31
+      },
+      {
+        "hours": 120,
+        "label": "negative",
+        "responses": 508
+      },
+      {
+        "hours": 120,
+        "label": "neutral",
+        "responses": 273
+      },
+      {
+        "hours": 120,
+        "label": "positive",
+        "responses": 13
+      },
+      {
+        "hours": 126,
+        "label": "negative",
+        "responses": 130
+      },
+      {
+        "hours": 126,
+        "label": "neutral",
+        "responses": 70
+      },
+      {
+        "hours": 126,
+        "label": "positive",
+        "responses": 3
+      },
+      {
+        "hours": 132,
+        "label": "negative",
+        "responses": 31
+      },
+      {
+        "hours": 132,
+        "label": "neutral",
+        "responses": 22
+      },
+      {
+        "hours": 132,
+        "label": "positive",
+        "responses": 1
+      },
+      {
+        "hours": 138,
+        "label": "negative",
+        "responses": 39
+      },
+      {
+        "hours": 138,
+        "label": "neutral",
+        "responses": 52
+      },
+      {
+        "hours": 144,
+        "label": "negative",
+        "responses": 26
+      },
+      {
+        "hours": 144,
+        "label": "neutral",
+        "responses": 50
+      },
+      {
+        "hours": 144,
+        "label": "positive",
+        "responses": 3
+      },
+      {
+        "hours": 150,
+        "label": "negative",
+        "responses": 16
+      },
+      {
+        "hours": 150,
+        "label": "neutral",
+        "responses": 23
+      },
+      {
+        "hours": 150,
+        "label": "positive",
+        "responses": 6
+      },
+      {
+        "hours": 156,
+        "label": "negative",
+        "responses": 17
+      },
+      {
+        "hours": 156,
+        "label": "neutral",
+        "responses": 11
+      },
+      {
+        "hours": 162,
+        "label": "negative",
+        "responses": 61
+      },
+      {
+        "hours": 162,
+        "label": "neutral",
+        "responses": 102
+      },
+      {
+        "hours": 162,
+        "label": "positive",
+        "responses": 4
+      }
+    ]
+  },
   "baseline": {
     "window": {
       "start_inclusive": "2026-11-27T17:00:00Z",
@@ -6316,6 +7240,24 @@
         "group": "social",
         "label": "positive",
         "responses": 353
+      }
+    ],
+    "emotion": [
+      {
+        "label": "anger",
+        "responses": 359
+      },
+      {
+        "label": "fear",
+        "responses": 217
+      },
+      {
+        "label": "joy",
+        "responses": 2069
+      },
+      {
+        "label": "sadness",
+        "responses": 199
       }
     ]
   }

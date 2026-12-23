@@ -7,7 +7,7 @@ python3 -m pip install -r frontend/requirements.txt
 python3 -m streamlit run frontend/streamlit_app.py
 ```
 
-The dashboard has nine chart views when the selected snapshot has data for them:
+The dashboard has fourteen views when the selected snapshot has data for them:
 
 1. Daily posts and replies by source.
 2. Hourly post and reply counts around the mainshock.
@@ -18,12 +18,17 @@ The dashboard has nine chart views when the selected snapshot has data for them:
 7. USGS magnitude by time, with the mainshock and nearby events grouped separately.
 8. Scored versus unscored posts and replies by platform.
 9. USGS “Did You Feel It?” intensity and report counts by ZIP code, on a map and by distance.
+10. Emotions (fear, anger, sadness, joy), quake week against the day before and by day.
+11. Sentiment in six-hour blocks after the mainshock.
+12. Keyword topics and sentiment per topic.
+13. Posts the relevance model sorted, by platform.
+14. An "All stats" table with every source's counts, the baseline and collection status.
 
 The coverage table and scored sample size accompany the charts. The map shows cataloged earthquakes. Response locations, ShakeMap and vulnerability correlations require additional data and are outside this dashboard.
 
 Use the platform selector to filter daily response counts and relevance review. The hourly chart covers all included platforms and marks the 9:30 AM PST mainshock with a dashed line. Switch sentiment between counts and percentages. Percentages use the scored total for the corresponding day or overall chart. The magnitude filter updates both the map and timeline.
 
-Every collection run refreshes `frontend/chart_data.json` from `data/latest/`, the newest results of every source, so a local `streamlit run` picks up new data on reload. The page shows when the snapshot was built. Run `python3 -m backend.publish` to refresh without collecting, or add `--publish` to the collect command to push the file to GitHub so the hosted app updates too. To build from a single run instead, run `python3 -m backend.chart_data data/runs/<run>`. Add `--labels path/to/reviewed.jsonl` to include entries with `record_id`, `human_relevance: "relevant"` and `human_sentiment` of `positive`, `neutral` or `negative`. The published snapshot contains aggregates and public USGS event information. Keep individual labels and responses local.
+Every collection run refreshes `frontend/chart_data.json` from `data/latest/`, the newest results of every source, so a local `streamlit run` picks up new data on reload. The page shows when the snapshot was built. Run `python3 -m backend.publish` to refresh without collecting, or add `--publish` to the collect command to push the file to GitHub so the hosted app updates too. To build from a single run instead, run `python3 -m backend.chart_data data/runs/<run>`. Add `--labels path/to/reviewed.jsonl` to include entries with `record_id`, `human_relevance: "relevant"` and `human_sentiment` of `positive`, `neutral` or `negative`. The published snapshot contains aggregates and public USGS event information. Hand labels stay local. The collected records in `data/latest/` are in the private repository only; keep the repository private.
 
 For preliminary sentiment on a new run:
 

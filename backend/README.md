@@ -73,7 +73,9 @@ When a run finishes, [publish.py](publish.py) takes each source's most recently 
 
 - `--publish` commits only `frontend/chart_data.json` and pushes it to `main`. Streamlit Cloud redeploys within a minute or two.
 - Upload `data/latest/` to the shared Google Drive folder by hand once collection is done.
-- `--no-sentiment` skips model scoring.
+- `--no-sentiment` skips model scoring, relevance sorting and emotions.
+
+Before sentiment, [analysis.py](analysis.py) sorts posts the keyword rules left at `review` with a zero-shot relevance model and rewrites `data/latest/records.jsonl` with the result. After it, it adds emotions, topics, sentiment by hours since the mainshock and a per-source stats table. See the root README's "Second-stage analysis".
 
 ## Outputs and validation
 
