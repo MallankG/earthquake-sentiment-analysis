@@ -26,7 +26,7 @@ def local_time(stamp):
 
 MODEL = "cardiffnlp/twitter-xlm-roberta-base-sentiment"
 MODEL_LANGUAGES = {"ar", "de", "en", "es", "fr", "hi", "it", "pt"}  # languages the model was trained on
-SCORED_SOURCES = {"bluesky", "mastodon", "nextdoor", "x"}  # YouTube stays out under its API policies
+SCORED_SOURCES = {"bluesky", "mastodon", "nextdoor", "x", "youtube"}
 NEWS = {"gdelt", "google_news", "rss", "news_seed", "firecrawl"}  # headlines are scored separately from posts
 
 

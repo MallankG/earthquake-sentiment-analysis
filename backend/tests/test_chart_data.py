@@ -12,14 +12,14 @@ class ChartDataTests(unittest.TestCase):
                "quality": {"decision": "retain"}, "language": "es"}
         skipped = [{**row, "record_id": "zh", "language": "zh"}, {**row, "record_id": "none", "language": None},
                    {**row, "record_id": "rev", "quality": {"decision": "review"}},
-                   {**row, "record_id": "yt", "source": "youtube"},
-                   {**row, "record_id": "video", "source": "youtube", "record_type": "video"},
                    {**row, "record_id": "dup", "duplicate_of": "a"}]
+        comment = {**row, "record_id": "yt", "source": "youtube", "record_type": "comment", "text": "Qué miedo."}
         post = {**row, "record_id": "post", "record_type": "post", "text": "Temblor fuerte."}
         news = {**row, "record_id": "news", "source": "gdelt", "record_type": "article", "text": "Sismo en LA."}
         scored = {"label": "negative", "confidence": 0.9123}
-        self.assertEqual(score([row, post, news, *skipped], model), {"a": scored, "post": scored, "news": scored})
-        model.assert_called_once_with(["Me asustó.", "Temblor fuerte.", "Sismo en LA."])
+        self.assertEqual(score([row, post, news, comment, *skipped], model),
+                         {"a": scored, "post": scored, "news": scored, "yt": scored})
+        model.assert_called_once_with(["Me asustó.", "Temblor fuerte.", "Sismo en LA.", "Qué miedo."])
 
     def test_felt_zip_rows_export_without_entering_event_list(self):
         felt = {"source": "usgs", "record_type": "felt_report_zip", "record_id": "usgs:dyfi-zip:90266",

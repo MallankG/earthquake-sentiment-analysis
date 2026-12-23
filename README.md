@@ -59,20 +59,21 @@ Final counts for the full 7 days, November 28, 2026 9:00 AM PST (17:00 UTC) to D
 | Nextdoor | Public neighborhood posts and comments near the epicenter | 0 | 0 | Not collected: API access needs approval, and its search only reaches back 7 days |
 | **Total** | Cross-source duplicates are tagged in `records.jsonl`, not removed | **73,582** | **37,640** | |
 
-The dashboard counts 16,360 posts and 35,383 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. Of the 18,010 Bluesky, Mastodon and X items the keyword rules could not decide, the relevance model kept 5,455 (Bluesky 5,122, X 194, Mastodon 139) and excluded 12,555, mostly earthquake reports from elsewhere and unrelated posts. YouTube comments stay at review because they are not scored. X spending was $78.52 of the $99.95 cap.
+The dashboard counts 16,359 posts and 34,599 replies: social posts, quote posts, YouTube videos, replies and comments, without duplicates or items judged off-topic. Of the 48,362 items the keyword rules could not decide, the relevance model kept 35,022 (YouTube 29,567, Bluesky 5,122, X 194, Mastodon 139) and excluded 13,340, mostly earthquake reports from elsewhere and unrelated posts. YouTube comments are judged with their video's title, so almost all comments on LA quake videos are kept. X spending was $78.52 of the $99.95 cap.
 
 **Baseline day** (November 27, 9:00 AM to November 28, 9:00 AM PST, general Los Angeles searches): 3,657 records. Bluesky 2,622, X 452 (geotagged in LA), Google News 274, GDELT 249, Mastodon 60.
 
-**Sentiment** (model `cardiffnlp/twitter-xlm-roberta-base-sentiment`, retained items in supported languages; YouTube is not scored):
+**Sentiment** (model `cardiffnlp/twitter-xlm-roberta-base-sentiment`, retained items in supported languages):
 
 | | Scored | Negative | Neutral | Positive |
 | --- | ---: | ---: | ---: | ---: |
-| Social posts and replies, quake week | 20,484 | 65% | 30% | 5% |
+| Social posts and replies, quake week | 49,404 | 56% | 30% | 14% |
+| of which YouTube comments | 28,920 | 50% | 30% | 20% |
 | Social posts, baseline day | 2,844 | 18% | 69% | 12% |
 | News headlines, quake week | 1,565 | 74% | 26% | 0.5% |
 | News headlines, baseline day | 451 | 30% | 59% | 11% |
 
-**Emotions** (model `MilaNLProc/xlm-emo-t`): the quake week was 81% fear, 12% joy, 3% anger and 3% sadness (20,484 posts). The baseline day was 73% joy, 13% anger, 8% fear and 7% sadness (2,844 posts). Negative sentiment fell from 66% in the first 24 hours to 63% on days 2–3 and 56% after that.
+**Emotions** (model `MilaNLProc/xlm-emo-t`): the quake week was 50% fear, 30% joy, 14% anger and 7% sadness (49,404 posts and comments; without YouTube, 81% fear and 12% joy). The baseline day was 73% joy, 13% anger, 8% fear and 7% sadness (2,844 posts). Negative sentiment fell from 58% in the first 24 hours to 53% on days 2–3 and 52% after that.
 
 The baseline uses general LA posts and the quake week uses quake posts, so part of the difference comes from the topic, not only from mood.
 
@@ -118,7 +119,7 @@ Every baseline record is kept (no quake-relevance filter) and marked `"period": 
 
 `python3 -m backend.publish` (and every collection run) also runs [analysis.py](backend/analysis.py):
 
-- **Model relevance.** Bluesky, Mastodon and X posts that the keyword rules left at `review` are sorted by a multilingual zero-shot model ([mDeBERTa XNLI](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7)) into "an earthquake in California", "an earthquake in another country" or unrelated. The first becomes `retain` (reason `model_relevant`) and is counted and scored; the rest become `exclude`. The rules' verdict stays in `quality.rules_decision`. Check a sample against hand labels before relying on it: the model can't tell a small Central California quake from this one.
+- **Model relevance.** Bluesky, Mastodon, X and YouTube posts and comments that the keyword rules left at `review` are sorted (YouTube comments with their video title as context) by a multilingual zero-shot model ([mDeBERTa XNLI](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7)) into "an earthquake in California", "an earthquake in another country" or unrelated. The first becomes `retain` (reason `model_relevant`) and is counted and scored; the rest become `exclude`. The rules' verdict stays in `quality.rules_decision`. Check a sample against hand labels before relying on it: the model can't tell a small Central California quake from this one.
 - **Emotions.** Retained social posts and replies (and the baseline day) get anger, fear, joy or sadness from [xlm-emo-t](https://huggingface.co/MilaNLProc/xlm-emo-t).
 - **Topics.** Keyword topics in English and Spanish (felt shaking, aftershocks, damage, alerts, airport, injuries, utilities, preparedness, magnitude and science, humor), with sentiment per topic.
 - **Change over time.** Sentiment in six-hour blocks after the mainshock.

@@ -3,7 +3,7 @@
     "start_inclusive": "2026-11-28T17:00:00Z",
     "end_exclusive": "2026-12-05T17:30:00Z"
   },
-  "generated_at": "2026-12-23T17:18:00.758081Z",
+  "generated_at": "2026-12-23T17:48:37.806711Z",
   "coverage": [
     {
       "source": "bluesky",
@@ -83,13 +83,13 @@
       "day": "2026-11-28",
       "source": "youtube",
       "kind": "post",
-      "responses": 139
+      "responses": 138
     },
     {
       "day": "2026-11-28",
       "source": "youtube",
       "kind": "reply",
-      "responses": 15535
+      "responses": 15200
     },
     {
       "day": "2026-11-29",
@@ -137,7 +137,7 @@
       "day": "2026-11-29",
       "source": "youtube",
       "kind": "reply",
-      "responses": 8376
+      "responses": 8194
     },
     {
       "day": "2026-11-30",
@@ -179,7 +179,7 @@
       "day": "2026-11-30",
       "source": "youtube",
       "kind": "reply",
-      "responses": 2388
+      "responses": 2293
     },
     {
       "day": "2026-12-01",
@@ -227,7 +227,7 @@
       "day": "2026-12-01",
       "source": "youtube",
       "kind": "reply",
-      "responses": 791
+      "responses": 712
     },
     {
       "day": "2026-12-02",
@@ -269,7 +269,7 @@
       "day": "2026-12-02",
       "source": "youtube",
       "kind": "reply",
-      "responses": 365
+      "responses": 342
     },
     {
       "day": "2026-12-03",
@@ -317,7 +317,7 @@
       "day": "2026-12-03",
       "source": "youtube",
       "kind": "reply",
-      "responses": 2768
+      "responses": 2717
     },
     {
       "day": "2026-12-04",
@@ -359,7 +359,7 @@
       "day": "2026-12-04",
       "source": "youtube",
       "kind": "reply",
-      "responses": 505
+      "responses": 488
     },
     {
       "day": "2026-12-05",
@@ -401,7 +401,7 @@
       "day": "2026-12-05",
       "source": "youtube",
       "kind": "reply",
-      "responses": 76
+      "responses": 74
     }
   ],
   "hourly": [
@@ -411,51 +411,51 @@
     },
     {
       "hour": "2026-11-28T10:00:00-08:00",
-      "responses": 3033
+      "responses": 3025
     },
     {
       "hour": "2026-11-28T11:00:00-08:00",
-      "responses": 3791
+      "responses": 3773
     },
     {
       "hour": "2026-11-28T12:00:00-08:00",
-      "responses": 2979
+      "responses": 2959
     },
     {
       "hour": "2026-11-28T13:00:00-08:00",
-      "responses": 2823
+      "responses": 2755
     },
     {
       "hour": "2026-11-28T14:00:00-08:00",
-      "responses": 3185
+      "responses": 3139
     },
     {
       "hour": "2026-11-28T15:00:00-08:00",
-      "responses": 2493
+      "responses": 2449
     },
     {
       "hour": "2026-11-28T16:00:00-08:00",
-      "responses": 1877
+      "responses": 1847
     },
     {
       "hour": "2026-11-28T17:00:00-08:00",
-      "responses": 1517
+      "responses": 1500
     },
     {
       "hour": "2026-11-28T18:00:00-08:00",
-      "responses": 1444
+      "responses": 1420
     },
     {
       "hour": "2026-11-28T19:00:00-08:00",
-      "responses": 1044
+      "responses": 1029
     },
     {
       "hour": "2026-11-28T20:00:00-08:00",
-      "responses": 1383
+      "responses": 1364
     },
     {
       "hour": "2026-11-28T21:00:00-08:00",
-      "responses": 517
+      "responses": 513
     }
   ],
   "review": [
@@ -492,153 +492,148 @@
     {
       "source": "youtube",
       "decision": "exclude",
-      "responses": 6
+      "responses": 791
     },
     {
       "source": "youtube",
       "decision": "retain",
-      "responses": 696
-    },
-    {
-      "source": "youtube",
-      "decision": "review",
-      "responses": 30352
+      "responses": 30263
     }
   ],
   "sentiment": [
     {
       "label": "negative",
-      "responses": 13236
+      "responses": 27700
     },
     {
       "label": "neutral",
-      "responses": 6113
+      "responses": 14728
     },
     {
       "label": "positive",
-      "responses": 1135
+      "responses": 6976
     }
   ],
   "sentiment_daily": [
     {
       "day": "2026-11-28",
       "label": "negative",
-      "responses": 9542
+      "responses": 16847
     },
     {
       "day": "2026-11-28",
       "label": "neutral",
-      "responses": 4107
+      "responses": 8512
     },
     {
       "day": "2026-11-28",
       "label": "positive",
-      "responses": 908
+      "responses": 3854
     },
     {
       "day": "2026-11-29",
       "label": "negative",
-      "responses": 1728
+      "responses": 5776
     },
     {
       "day": "2026-11-29",
       "label": "neutral",
-      "responses": 756
+      "responses": 3018
     },
     {
       "day": "2026-11-29",
+      "label": "positive",
+      "responses": 1707
+    },
+    {
+      "day": "2026-11-30",
+      "label": "negative",
+      "responses": 1770
+    },
+    {
+      "day": "2026-11-30",
+      "label": "neutral",
+      "responses": 1009
+    },
+    {
+      "day": "2026-11-30",
+      "label": "positive",
+      "responses": 529
+    },
+    {
+      "day": "2026-12-01",
+      "label": "negative",
+      "responses": 597
+    },
+    {
+      "day": "2026-12-01",
+      "label": "neutral",
+      "responses": 344
+    },
+    {
+      "day": "2026-12-01",
+      "label": "positive",
+      "responses": 188
+    },
+    {
+      "day": "2026-12-02",
+      "label": "negative",
+      "responses": 270
+    },
+    {
+      "day": "2026-12-02",
+      "label": "neutral",
+      "responses": 189
+    },
+    {
+      "day": "2026-12-02",
+      "label": "positive",
+      "responses": 93
+    },
+    {
+      "day": "2026-12-03",
+      "label": "negative",
+      "responses": 2016
+    },
+    {
+      "day": "2026-12-03",
+      "label": "neutral",
+      "responses": 1238
+    },
+    {
+      "day": "2026-12-03",
+      "label": "positive",
+      "responses": 461
+    },
+    {
+      "day": "2026-12-04",
+      "label": "negative",
+      "responses": 316
+    },
+    {
+      "day": "2026-12-04",
+      "label": "neutral",
+      "responses": 290
+    },
+    {
+      "day": "2026-12-04",
       "label": "positive",
       "responses": 121
     },
     {
-      "day": "2026-11-30",
-      "label": "negative",
-      "responses": 734
-    },
-    {
-      "day": "2026-11-30",
-      "label": "neutral",
-      "responses": 361
-    },
-    {
-      "day": "2026-11-30",
-      "label": "positive",
-      "responses": 43
-    },
-    {
-      "day": "2026-12-01",
-      "label": "negative",
-      "responses": 271
-    },
-    {
-      "day": "2026-12-01",
-      "label": "neutral",
-      "responses": 157
-    },
-    {
-      "day": "2026-12-01",
-      "label": "positive",
-      "responses": 22
-    },
-    {
-      "day": "2026-12-02",
-      "label": "negative",
-      "responses": 114
-    },
-    {
-      "day": "2026-12-02",
-      "label": "neutral",
-      "responses": 96
-    },
-    {
-      "day": "2026-12-02",
-      "label": "positive",
-      "responses": 11
-    },
-    {
-      "day": "2026-12-03",
-      "label": "negative",
-      "responses": 671
-    },
-    {
-      "day": "2026-12-03",
-      "label": "neutral",
-      "responses": 390
-    },
-    {
-      "day": "2026-12-03",
-      "label": "positive",
-      "responses": 17
-    },
-    {
-      "day": "2026-12-04",
-      "label": "negative",
-      "responses": 102
-    },
-    {
-      "day": "2026-12-04",
-      "label": "neutral",
-      "responses": 138
-    },
-    {
-      "day": "2026-12-04",
-      "label": "positive",
-      "responses": 9
-    },
-    {
       "day": "2026-12-05",
       "label": "negative",
-      "responses": 74
-    },
-    {
-      "day": "2026-12-05",
-      "label": "neutral",
       "responses": 108
     },
     {
       "day": "2026-12-05",
+      "label": "neutral",
+      "responses": 128
+    },
+    {
+      "day": "2026-12-05",
       "label": "positive",
-      "responses": 4
+      "responses": 23
     }
   ],
   "news_sentiment": [
@@ -748,7 +743,7 @@
     }
   ],
   "sentiment_method": "Model: cardiffnlp/twitter-xlm-roberta-base-sentiment",
-  "sentiment_n": 20484,
+  "sentiment_n": 49404,
   "scoring_coverage": [
     {
       "source": "bluesky",
@@ -783,12 +778,12 @@
     {
       "source": "youtube",
       "status": "Scored",
-      "responses": 0
+      "responses": 28920
     },
     {
       "source": "youtube",
       "status": "Unscored",
-      "responses": 31048
+      "responses": 1343
     }
   ],
   "events": [
@@ -6372,13 +6367,13 @@
         "posts": 250,
         "replies": 30826,
         "other": 0,
-        "retain": 696,
-        "review": 30374,
-        "exclude": 6,
-        "scored": 0,
-        "negative": 0,
-        "neutral": 0,
-        "positive": 0
+        "retain": 30263,
+        "review": 22,
+        "exclude": 791,
+        "scored": 28920,
+        "negative": 14464,
+        "neutral": 8615,
+        "positive": 5841
       }
     ],
     "relevance_sorted": [
@@ -6411,787 +6406,812 @@
         "source": "x",
         "verdict": "relevant",
         "responses": 194
+      },
+      {
+        "source": "youtube",
+        "verdict": "not relevant",
+        "responses": 785
+      },
+      {
+        "source": "youtube",
+        "verdict": "relevant",
+        "responses": 29567
       }
     ],
     "emotion": [
       {
         "label": "anger",
-        "responses": 676
+        "responses": 6670
       },
       {
         "label": "fear",
-        "responses": 16646
+        "responses": 24538
       },
       {
         "label": "joy",
-        "responses": 2463
+        "responses": 14575
       },
       {
         "label": "sadness",
-        "responses": 699
+        "responses": 3621
       }
     ],
     "emotion_daily": [
       {
         "day": "2026-11-28",
         "label": "anger",
+        "responses": 3430
+      },
+      {
+        "day": "2026-11-28",
+        "label": "fear",
+        "responses": 15913
+      },
+      {
+        "day": "2026-11-28",
+        "label": "joy",
+        "responses": 7879
+      },
+      {
+        "day": "2026-11-28",
+        "label": "sadness",
+        "responses": 1991
+      },
+      {
+        "day": "2026-11-29",
+        "label": "anger",
+        "responses": 1752
+      },
+      {
+        "day": "2026-11-29",
+        "label": "fear",
+        "responses": 4295
+      },
+      {
+        "day": "2026-11-29",
+        "label": "joy",
+        "responses": 3567
+      },
+      {
+        "day": "2026-11-29",
+        "label": "sadness",
+        "responses": 887
+      },
+      {
+        "day": "2026-11-30",
+        "label": "anger",
         "responses": 499
       },
       {
-        "day": "2026-11-28",
-        "label": "fear",
-        "responses": 11712
-      },
-      {
-        "day": "2026-11-28",
-        "label": "joy",
-        "responses": 1845
-      },
-      {
-        "day": "2026-11-28",
-        "label": "sadness",
-        "responses": 501
-      },
-      {
-        "day": "2026-11-29",
-        "label": "anger",
-        "responses": 89
-      },
-      {
-        "day": "2026-11-29",
-        "label": "fear",
-        "responses": 2157
-      },
-      {
-        "day": "2026-11-29",
-        "label": "joy",
-        "responses": 273
-      },
-      {
-        "day": "2026-11-29",
-        "label": "sadness",
-        "responses": 86
-      },
-      {
-        "day": "2026-11-30",
-        "label": "anger",
-        "responses": 39
-      },
-      {
         "day": "2026-11-30",
         "label": "fear",
-        "responses": 913
+        "responses": 1425
       },
       {
         "day": "2026-11-30",
         "label": "joy",
-        "responses": 148
+        "responses": 1132
       },
       {
         "day": "2026-11-30",
         "label": "sadness",
-        "responses": 38
+        "responses": 252
       },
       {
         "day": "2026-12-01",
         "label": "anger",
-        "responses": 10
+        "responses": 136
       },
       {
         "day": "2026-12-01",
         "label": "fear",
-        "responses": 365
+        "responses": 546
       },
       {
         "day": "2026-12-01",
         "label": "joy",
-        "responses": 59
+        "responses": 356
       },
       {
         "day": "2026-12-01",
         "label": "sadness",
-        "responses": 16
+        "responses": 91
       },
       {
         "day": "2026-12-02",
         "label": "anger",
-        "responses": 9
+        "responses": 68
       },
       {
         "day": "2026-12-02",
         "label": "fear",
-        "responses": 172
+        "responses": 265
       },
       {
         "day": "2026-12-02",
         "label": "joy",
-        "responses": 24
+        "responses": 178
       },
       {
         "day": "2026-12-02",
         "label": "sadness",
-        "responses": 16
+        "responses": 41
       },
       {
         "day": "2026-12-03",
         "label": "anger",
-        "responses": 25
+        "responses": 667
       },
       {
         "day": "2026-12-03",
         "label": "fear",
-        "responses": 957
+        "responses": 1593
       },
       {
         "day": "2026-12-03",
         "label": "joy",
-        "responses": 66
+        "responses": 1158
       },
       {
         "day": "2026-12-03",
         "label": "sadness",
-        "responses": 30
+        "responses": 297
       },
       {
         "day": "2026-12-04",
         "label": "anger",
-        "responses": 4
+        "responses": 107
       },
       {
         "day": "2026-12-04",
         "label": "fear",
-        "responses": 199
+        "responses": 306
       },
       {
         "day": "2026-12-04",
         "label": "joy",
-        "responses": 36
+        "responses": 262
       },
       {
         "day": "2026-12-04",
+        "label": "sadness",
+        "responses": 52
+      },
+      {
+        "day": "2026-12-05",
+        "label": "anger",
+        "responses": 11
+      },
+      {
+        "day": "2026-12-05",
+        "label": "fear",
+        "responses": 195
+      },
+      {
+        "day": "2026-12-05",
+        "label": "joy",
+        "responses": 43
+      },
+      {
+        "day": "2026-12-05",
         "label": "sadness",
         "responses": 10
-      },
-      {
-        "day": "2026-12-05",
-        "label": "anger",
-        "responses": 1
-      },
-      {
-        "day": "2026-12-05",
-        "label": "fear",
-        "responses": 171
-      },
-      {
-        "day": "2026-12-05",
-        "label": "joy",
-        "responses": 12
-      },
-      {
-        "day": "2026-12-05",
-        "label": "sadness",
-        "responses": 2
       }
     ],
     "topics": [
       {
         "topic": "Magnitude and science",
-        "responses": 9275
+        "responses": 10910
       },
       {
         "topic": "Felt shaking",
-        "responses": 5905
-      },
-      {
-        "topic": "Airport and travel",
-        "responses": 3801
+        "responses": 8937
       },
       {
         "topic": "Aftershocks",
-        "responses": 3698
+        "responses": 4415
+      },
+      {
+        "topic": "Airport and travel",
+        "responses": 4377
       },
       {
         "topic": "Damage",
-        "responses": 2383
-      },
-      {
-        "topic": "Injuries and safety",
-        "responses": 1657
-      },
-      {
-        "topic": "Alerts and ShakeAlert",
-        "responses": 846
-      },
-      {
-        "topic": "Preparedness",
-        "responses": 349
+        "responses": 3160
       },
       {
         "topic": "Humor",
-        "responses": 246
+        "responses": 2577
+      },
+      {
+        "topic": "Injuries and safety",
+        "responses": 2392
+      },
+      {
+        "topic": "Alerts and ShakeAlert",
+        "responses": 1116
+      },
+      {
+        "topic": "Preparedness",
+        "responses": 661
       },
       {
         "topic": "Utilities",
-        "responses": 22
+        "responses": 43
       }
     ],
     "topic_sentiment": [
       {
         "topic": "Aftershocks",
         "label": "negative",
-        "responses": 3019
+        "responses": 3595
       },
       {
         "topic": "Aftershocks",
         "label": "neutral",
-        "responses": 577
+        "responses": 665
       },
       {
         "topic": "Aftershocks",
         "label": "positive",
-        "responses": 85
+        "responses": 136
       },
       {
         "topic": "Airport and travel",
         "label": "negative",
-        "responses": 3000
+        "responses": 3354
       },
       {
         "topic": "Airport and travel",
         "label": "neutral",
-        "responses": 652
+        "responses": 790
       },
       {
         "topic": "Airport and travel",
         "label": "positive",
-        "responses": 106
+        "responses": 183
       },
       {
         "topic": "Alerts and ShakeAlert",
         "label": "negative",
-        "responses": 490
+        "responses": 637
       },
       {
         "topic": "Alerts and ShakeAlert",
         "label": "neutral",
-        "responses": 273
+        "responses": 365
       },
       {
         "topic": "Alerts and ShakeAlert",
         "label": "positive",
-        "responses": 57
+        "responses": 87
       },
       {
         "topic": "Damage",
         "label": "negative",
-        "responses": 2188
+        "responses": 2860
       },
       {
         "topic": "Damage",
         "label": "neutral",
-        "responses": 164
+        "responses": 226
       },
       {
         "topic": "Damage",
         "label": "positive",
-        "responses": 26
+        "responses": 66
       },
       {
         "topic": "Felt shaking",
         "label": "negative",
-        "responses": 4568
+        "responses": 6462
       },
       {
         "topic": "Felt shaking",
         "label": "neutral",
-        "responses": 1103
+        "responses": 1873
       },
       {
         "topic": "Felt shaking",
         "label": "positive",
-        "responses": 216
+        "responses": 567
       },
       {
         "topic": "Humor",
         "label": "negative",
-        "responses": 131
+        "responses": 953
       },
       {
         "topic": "Humor",
         "label": "neutral",
-        "responses": 59
+        "responses": 929
       },
       {
         "topic": "Humor",
         "label": "positive",
-        "responses": 56
+        "responses": 431
       },
       {
         "topic": "Injuries and safety",
         "label": "negative",
-        "responses": 1358
+        "responses": 1736
       },
       {
         "topic": "Injuries and safety",
         "label": "neutral",
-        "responses": 189
+        "responses": 282
       },
       {
         "topic": "Injuries and safety",
         "label": "positive",
-        "responses": 105
+        "responses": 349
       },
       {
         "topic": "Magnitude and science",
         "label": "negative",
-        "responses": 6001
+        "responses": 7121
       },
       {
         "topic": "Magnitude and science",
         "label": "neutral",
-        "responses": 3122
+        "responses": 3516
       },
       {
         "topic": "Magnitude and science",
         "label": "positive",
-        "responses": 99
+        "responses": 206
       },
       {
         "topic": "Preparedness",
         "label": "negative",
-        "responses": 229
+        "responses": 384
       },
       {
         "topic": "Preparedness",
         "label": "neutral",
-        "responses": 103
+        "responses": 204
       },
       {
         "topic": "Preparedness",
         "label": "positive",
-        "responses": 15
+        "responses": 67
       },
       {
         "topic": "Utilities",
         "label": "negative",
-        "responses": 19
+        "responses": 33
       },
       {
         "topic": "Utilities",
         "label": "neutral",
-        "responses": 1
+        "responses": 6
       },
       {
         "topic": "Utilities",
         "label": "positive",
-        "responses": 1
+        "responses": 3
       }
     ],
     "sentiment_hours": [
       {
         "hours": 0,
         "label": "negative",
-        "responses": 7255
+        "responses": 11139
       },
       {
         "hours": 0,
         "label": "neutral",
-        "responses": 3194
+        "responses": 5556
       },
       {
         "hours": 0,
         "label": "positive",
-        "responses": 756
+        "responses": 2335
       },
       {
         "hours": 6,
         "label": "negative",
-        "responses": 1846
+        "responses": 4786
       },
       {
         "hours": 6,
         "label": "neutral",
-        "responses": 748
+        "responses": 2477
       },
       {
         "hours": 6,
+        "label": "positive",
+        "responses": 1306
+      },
+      {
+        "hours": 12,
+        "label": "negative",
+        "responses": 1834
+      },
+      {
+        "hours": 12,
+        "label": "neutral",
+        "responses": 929
+      },
+      {
+        "hours": 12,
+        "label": "positive",
+        "responses": 456
+      },
+      {
+        "hours": 18,
+        "label": "negative",
+        "responses": 1814
+      },
+      {
+        "hours": 18,
+        "label": "neutral",
+        "responses": 858
+      },
+      {
+        "hours": 18,
+        "label": "positive",
+        "responses": 495
+      },
+      {
+        "hours": 24,
+        "label": "negative",
+        "responses": 1564
+      },
+      {
+        "hours": 24,
+        "label": "neutral",
+        "responses": 824
+      },
+      {
+        "hours": 24,
+        "label": "positive",
+        "responses": 559
+      },
+      {
+        "hours": 30,
+        "label": "negative",
+        "responses": 1189
+      },
+      {
+        "hours": 30,
+        "label": "neutral",
+        "responses": 717
+      },
+      {
+        "hours": 30,
+        "label": "positive",
+        "responses": 332
+      },
+      {
+        "hours": 36,
+        "label": "negative",
+        "responses": 495
+      },
+      {
+        "hours": 36,
+        "label": "neutral",
+        "responses": 306
+      },
+      {
+        "hours": 36,
+        "label": "positive",
+        "responses": 128
+      },
+      {
+        "hours": 42,
+        "label": "negative",
+        "responses": 488
+      },
+      {
+        "hours": 42,
+        "label": "neutral",
+        "responses": 300
+      },
+      {
+        "hours": 42,
+        "label": "positive",
+        "responses": 127
+      },
+      {
+        "hours": 48,
+        "label": "negative",
+        "responses": 484
+      },
+      {
+        "hours": 48,
+        "label": "neutral",
+        "responses": 283
+      },
+      {
+        "hours": 48,
+        "label": "positive",
+        "responses": 185
+      },
+      {
+        "hours": 54,
+        "label": "negative",
+        "responses": 516
+      },
+      {
+        "hours": 54,
+        "label": "neutral",
+        "responses": 245
+      },
+      {
+        "hours": 54,
         "label": "positive",
         "responses": 135
       },
       {
-        "hours": 12,
+        "hours": 60,
         "label": "negative",
-        "responses": 776
+        "responses": 167
       },
       {
-        "hours": 12,
+        "hours": 60,
         "label": "neutral",
-        "responses": 294
+        "responses": 90
       },
       {
-        "hours": 12,
+        "hours": 60,
         "label": "positive",
-        "responses": 37
+        "responses": 59
       },
       {
-        "hours": 18,
-        "label": "negative",
-        "responses": 603
-      },
-      {
-        "hours": 18,
-        "label": "neutral",
-        "responses": 224
-      },
-      {
-        "hours": 18,
-        "label": "positive",
-        "responses": 32
-      },
-      {
-        "hours": 24,
-        "label": "negative",
-        "responses": 367
-      },
-      {
-        "hours": 24,
-        "label": "neutral",
-        "responses": 165
-      },
-      {
-        "hours": 24,
-        "label": "positive",
-        "responses": 43
-      },
-      {
-        "hours": 30,
-        "label": "negative",
-        "responses": 345
-      },
-      {
-        "hours": 30,
-        "label": "neutral",
-        "responses": 193
-      },
-      {
-        "hours": 30,
-        "label": "positive",
-        "responses": 24
-      },
-      {
-        "hours": 36,
+        "hours": 66,
         "label": "negative",
         "responses": 156
       },
       {
-        "hours": 36,
+        "hours": 66,
         "label": "neutral",
-        "responses": 93
+        "responses": 81
       },
       {
-        "hours": 36,
+        "hours": 66,
         "label": "positive",
-        "responses": 6
-      },
-      {
-        "hours": 42,
-        "label": "negative",
-        "responses": 247
-      },
-      {
-        "hours": 42,
-        "label": "neutral",
-        "responses": 138
-      },
-      {
-        "hours": 42,
-        "label": "positive",
-        "responses": 11
-      },
-      {
-        "hours": 48,
-        "label": "negative",
-        "responses": 221
-      },
-      {
-        "hours": 48,
-        "label": "neutral",
-        "responses": 108
-      },
-      {
-        "hours": 48,
-        "label": "positive",
-        "responses": 7
-      },
-      {
-        "hours": 54,
-        "label": "negative",
-        "responses": 146
-      },
-      {
-        "hours": 54,
-        "label": "neutral",
         "responses": 51
       },
       {
-        "hours": 54,
-        "label": "positive",
-        "responses": 17
-      },
-      {
-        "hours": 60,
-        "label": "negative",
-        "responses": 76
-      },
-      {
-        "hours": 60,
-        "label": "neutral",
-        "responses": 43
-      },
-      {
-        "hours": 60,
-        "label": "positive",
-        "responses": 5
-      },
-      {
-        "hours": 66,
-        "label": "negative",
-        "responses": 70
-      },
-      {
-        "hours": 66,
-        "label": "neutral",
-        "responses": 30
-      },
-      {
-        "hours": 66,
-        "label": "positive",
-        "responses": 4
-      },
-      {
         "hours": 72,
         "label": "negative",
-        "responses": 82
+        "responses": 190
       },
       {
         "hours": 72,
         "label": "neutral",
-        "responses": 50
+        "responses": 112
       },
       {
         "hours": 72,
         "label": "positive",
-        "responses": 9
+        "responses": 66
       },
       {
         "hours": 78,
         "label": "negative",
-        "responses": 69
+        "responses": 136
       },
       {
         "hours": 78,
         "label": "neutral",
-        "responses": 41
+        "responses": 87
       },
       {
         "hours": 78,
         "label": "positive",
-        "responses": 6
+        "responses": 34
       },
       {
         "hours": 84,
         "label": "negative",
-        "responses": 31
+        "responses": 60
       },
       {
         "hours": 84,
         "label": "neutral",
+        "responses": 44
+      },
+      {
+        "hours": 84,
+        "label": "positive",
         "responses": 20
       },
       {
-        "hours": 84,
-        "label": "positive",
-        "responses": 3
-      },
-      {
         "hours": 90,
-        "label": "negative",
-        "responses": 31
-      },
-      {
-        "hours": 90,
-        "label": "neutral",
-        "responses": 37
-      },
-      {
-        "hours": 90,
-        "label": "positive",
-        "responses": 3
-      },
-      {
-        "hours": 96,
-        "label": "negative",
-        "responses": 27
-      },
-      {
-        "hours": 96,
-        "label": "neutral",
-        "responses": 27
-      },
-      {
-        "hours": 96,
-        "label": "positive",
-        "responses": 4
-      },
-      {
-        "hours": 102,
-        "label": "negative",
-        "responses": 31
-      },
-      {
-        "hours": 102,
-        "label": "neutral",
-        "responses": 15
-      },
-      {
-        "hours": 102,
-        "label": "positive",
-        "responses": 2
-      },
-      {
-        "hours": 108,
-        "label": "negative",
-        "responses": 10
-      },
-      {
-        "hours": 108,
-        "label": "neutral",
-        "responses": 7
-      },
-      {
-        "hours": 108,
-        "label": "positive",
-        "responses": 1
-      },
-      {
-        "hours": 114,
-        "label": "negative",
-        "responses": 18
-      },
-      {
-        "hours": 114,
-        "label": "neutral",
-        "responses": 31
-      },
-      {
-        "hours": 120,
-        "label": "negative",
-        "responses": 508
-      },
-      {
-        "hours": 120,
-        "label": "neutral",
-        "responses": 273
-      },
-      {
-        "hours": 120,
-        "label": "positive",
-        "responses": 13
-      },
-      {
-        "hours": 126,
-        "label": "negative",
-        "responses": 130
-      },
-      {
-        "hours": 126,
-        "label": "neutral",
-        "responses": 70
-      },
-      {
-        "hours": 126,
-        "label": "positive",
-        "responses": 3
-      },
-      {
-        "hours": 132,
-        "label": "negative",
-        "responses": 31
-      },
-      {
-        "hours": 132,
-        "label": "neutral",
-        "responses": 22
-      },
-      {
-        "hours": 132,
-        "label": "positive",
-        "responses": 1
-      },
-      {
-        "hours": 138,
-        "label": "negative",
-        "responses": 39
-      },
-      {
-        "hours": 138,
-        "label": "neutral",
-        "responses": 52
-      },
-      {
-        "hours": 144,
-        "label": "negative",
-        "responses": 26
-      },
-      {
-        "hours": 144,
-        "label": "neutral",
-        "responses": 50
-      },
-      {
-        "hours": 144,
-        "label": "positive",
-        "responses": 3
-      },
-      {
-        "hours": 150,
-        "label": "negative",
-        "responses": 16
-      },
-      {
-        "hours": 150,
-        "label": "neutral",
-        "responses": 23
-      },
-      {
-        "hours": 150,
-        "label": "positive",
-        "responses": 6
-      },
-      {
-        "hours": 156,
-        "label": "negative",
-        "responses": 17
-      },
-      {
-        "hours": 156,
-        "label": "neutral",
-        "responses": 11
-      },
-      {
-        "hours": 162,
         "label": "negative",
         "responses": 61
       },
       {
+        "hours": 90,
+        "label": "neutral",
+        "responses": 55
+      },
+      {
+        "hours": 90,
+        "label": "positive",
+        "responses": 13
+      },
+      {
+        "hours": 96,
+        "label": "negative",
+        "responses": 81
+      },
+      {
+        "hours": 96,
+        "label": "neutral",
+        "responses": 57
+      },
+      {
+        "hours": 96,
+        "label": "positive",
+        "responses": 40
+      },
+      {
+        "hours": 102,
+        "label": "negative",
+        "responses": 73
+      },
+      {
+        "hours": 102,
+        "label": "neutral",
+        "responses": 37
+      },
+      {
+        "hours": 102,
+        "label": "positive",
+        "responses": 25
+      },
+      {
+        "hours": 108,
+        "label": "negative",
+        "responses": 33
+      },
+      {
+        "hours": 108,
+        "label": "neutral",
+        "responses": 17
+      },
+      {
+        "hours": 108,
+        "label": "positive",
+        "responses": 8
+      },
+      {
+        "hours": 114,
+        "label": "negative",
+        "responses": 31
+      },
+      {
+        "hours": 114,
+        "label": "neutral",
+        "responses": 40
+      },
+      {
+        "hours": 114,
+        "label": "positive",
+        "responses": 6
+      },
+      {
+        "hours": 120,
+        "label": "negative",
+        "responses": 1423
+      },
+      {
+        "hours": 120,
+        "label": "neutral",
+        "responses": 846
+      },
+      {
+        "hours": 120,
+        "label": "positive",
+        "responses": 316
+      },
+      {
+        "hours": 126,
+        "label": "negative",
+        "responses": 505
+      },
+      {
+        "hours": 126,
+        "label": "neutral",
+        "responses": 307
+      },
+      {
+        "hours": 126,
+        "label": "positive",
+        "responses": 122
+      },
+      {
+        "hours": 132,
+        "label": "negative",
+        "responses": 81
+      },
+      {
+        "hours": 132,
+        "label": "neutral",
+        "responses": 60
+      },
+      {
+        "hours": 132,
+        "label": "positive",
+        "responses": 22
+      },
+      {
+        "hours": 138,
+        "label": "negative",
+        "responses": 101
+      },
+      {
+        "hours": 138,
+        "label": "neutral",
+        "responses": 92
+      },
+      {
+        "hours": 138,
+        "label": "positive",
+        "responses": 31
+      },
+      {
+        "hours": 144,
+        "label": "negative",
+        "responses": 86
+      },
+      {
+        "hours": 144,
+        "label": "neutral",
+        "responses": 94
+      },
+      {
+        "hours": 144,
+        "label": "positive",
+        "responses": 24
+      },
+      {
+        "hours": 150,
+        "label": "negative",
+        "responses": 82
+      },
+      {
+        "hours": 150,
+        "label": "neutral",
+        "responses": 72
+      },
+      {
+        "hours": 150,
+        "label": "positive",
+        "responses": 55
+      },
+      {
+        "hours": 156,
+        "label": "negative",
+        "responses": 39
+      },
+      {
+        "hours": 156,
+        "label": "neutral",
+        "responses": 23
+      },
+      {
+        "hours": 156,
+        "label": "positive",
+        "responses": 5
+      },
+      {
+        "hours": 162,
+        "label": "negative",
+        "responses": 85
+      },
+      {
         "hours": 162,
         "label": "neutral",
-        "responses": 102
+        "responses": 118
       },
       {
         "hours": 162,
         "label": "positive",
-        "responses": 4
+        "responses": 21
       }
     ]
   },

@@ -56,7 +56,7 @@ def cached(folder, name, model, records, run, batch=16):
 
 
 def relevance(folder, records):
-    """Sort Bluesky, Mastodon and X posts the keyword rules left at 'review'. Updates record quality in place
+    """Sort Bluesky, Mastodon, X and YouTube items the keyword rules left at 'review'. Updates record quality in place
     (the rules' verdict stays in quality.rules_decision) and returns the counts."""
     queue = [r for r in records if social(r) and r["quality"]["decision"] == "review"]
     if queue:
