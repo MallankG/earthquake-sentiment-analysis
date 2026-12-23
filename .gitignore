@@ -10,7 +10,7 @@ node_modules/
 dist/
 coverage/
 
-data/
+data/*
 outputs/
 tmp/
 *.log
@@ -18,3 +18,9 @@ tmp/
 *.jsonl
 *.sqlite
 *.db
+
+# Collected data is shared in the private repo; raw run folders and checkpoints stay local
+!data/latest/
+!data/latest/**
+!data/baseline/
+!data/baseline/**
