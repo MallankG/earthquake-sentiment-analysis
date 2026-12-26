@@ -2,6 +2,10 @@
 
 This project collects and audits public reactions to the November 28, 2026 Los Angeles-area earthquake sequence.
 
+It pulls posts, replies and news from Bluesky, X, YouTube, Mastodon, news searches and the USGS earthquake catalog, filters them for the quake, scores sentiment (whether a post sounds negative, neutral or positive) and emotions with multilingual models, and shows the results in a Streamlit dashboard.
+
+**Stack:** Python 3.10+ (standard library collectors), Hugging Face Transformers and PyTorch for the models, Streamlit for the dashboard, `unittest` with GitHub Actions for tests.
+
 ## Quick start
 
 Open a terminal in this project folder. With Python 3.10 or newer, run:
@@ -12,7 +16,7 @@ python3 -m backend.collect
 
 The default run starts Bluesky, USGS, GDELT, Google News and the curated news index at the same time, plus YouTube, publisher feeds and other sources configured in `.env`. Each source reports when it finishes, how many items it saved and whether coverage was limited. The final line shows where to find the run.
 
-After every run the collector combines each source's newest results into `data/latest/` and rebuilds `frontend/chart_data.json`, so the local dashboard always shows the latest data. Add `--publish` to push that file to GitHub so the hosted Streamlit app redeploys. `data/latest/` and `data/baseline/` are also committed to GitHub; upload `data/latest/` to the shared Google Drive folder by hand when collection is done:
+After every run the collector combines each source's newest results into `data/latest/` and rebuilds `frontend/chart_data.json`, so the local dashboard always shows the latest data. Add `--publish` to push that file to GitHub so the hosted Streamlit app redeploys. `data/` is git-ignored, so collected records stay on your machine; upload `data/latest/` to the shared Google Drive folder by hand when collection is done:
 
 ```sh
 python3 -m backend.collect --include-x --max-pages 300 --publish
@@ -24,7 +28,7 @@ Run the same command again whenever you want newer data. Bluesky, GDELT and X re
 
 ```text
 data/latest/            every source's newest results combined; same layout as a run, plus model results
-                        (sentiment.jsonl, relevance.jsonl, emotion.jsonl). Committed to GitHub.
+                        (sentiment.jsonl, relevance.jsonl, emotion.jsonl). Local only (git-ignored).
 data/runs/la-quake-…/
   responses.jsonl       replies and comments to review before sentiment scoring
   records.jsonl         all sources together, one record per line
@@ -129,11 +133,35 @@ Model results are cached in `data/latest/relevance.jsonl` and `emotion.jsonl`, s
 
 ## View the charts
 
-The [Streamlit guide](frontend/README.md) shows how to open the dashboard locally, publish it and refresh the charts after a collection. The dashboard uses the attached Casey et al. paper as a reference for collection and chart ideas and displays this project's Los Angeles event data.
+The [Streamlit guide](frontend/README.md) shows how to open the dashboard locally, publish it and refresh the charts after a collection. The dashboard uses the Casey et al. (2026) paper on the 2019 Ridgecrest earthquakes as a reference for collection and chart ideas and displays this project's Los Angeles event data.
 
-The dashboard has eight views with data in each. Filter by platform or magnitude, switch sentiment between counts and percentages, and check the cutoff and scored sample size before presenting.
+The dashboard has five tabs (Responses, Sentiment, Emotions and topics, USGS events, All stats) holding the fourteen charts listed in the Streamlit guide. Filter by platform or magnitude, switch sentiment between counts and percentages, and check the cutoff and scored sample size before presenting.
 
 - [Collector commands and troubleshooting](backend/README.md)
 - [Sources, access, and costs](docs/DATA_SOURCES_AND_COSTS.md)
 - [Output files and fields](docs/DATA_CONTRACT.md)
 - [Comparison with Casey et al.](docs/DATA_SOURCES_AND_COSTS.md#comparison-with-casey-et-al)
+
+## Tests
+
+```sh
+python3 -m unittest discover -s backend/tests -v
+```
+
+The same command runs on every push through GitHub Actions (`.github/workflows/tests.yml`). The tests are offline and need no API keys.
+
+## Why
+
+When an earthquake hits, people react online within minutes, but those reactions are spread across many platforms and mixed with unrelated posts. I wanted one careful, repeatable dataset of how people responded to this quake, with clear limits on what was and was not collected, so the sentiment numbers can be trusted and compared with a normal day.
+
+## What I learned
+
+- Making long API collections resumable with hour-by-hour checkpoints in SQLite, so a crash or a rate limit never loses data.
+- Respecting rate limits and budgets: per-host pacing, retries with growing delays, honoring Retry-After headers, and a hard spending cap for the paid X API.
+- Cleaning social data before scoring it: removing duplicates across platforms, filtering out storm-only posts, and using a zero-shot model (a model that sorts text into labels it was never trained on) for posts the keyword rules could not decide.
+- Running multilingual sentiment and emotion models from Hugging Face and caching their results so later runs only score new records.
+- Comparing against a baseline day, and stating where the comparison is weak (general LA posts versus quake posts).
+
+## License
+
+MIT License with Claude Restriction. See [LICENSE](LICENSE).
