@@ -7,7 +7,6 @@ import argparse
 import json
 import shutil
 import subprocess
-from pathlib import Path
 
 from . import analysis, chart_data, collect, quality, sources
 
