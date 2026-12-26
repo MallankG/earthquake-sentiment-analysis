@@ -38,4 +38,4 @@ Posts sorted by the relevance model have `quality.reason` `model_relevant` or `m
 
 USGS felt reports are records with `record_type: "felt_report_zip"`, empty text, and `metadata` holding `zip`, `cdi` (community intensity), `responses`, `distance_km`, `population` and `coordinates`. They are aggregate USGS data, not posts. Their time is the USGS product update time.
 
-Keep labels, credentials and media local. Collected records in `data/latest/` and `data/baseline/` are committed to the private repository only. The dashboard uses aggregate counts and official earthquake locations. It shows USGS felt-report intensity by ZIP code, but it does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.
+Keep labels, credentials and media local. Collected records in `data/latest/` and `data/baseline/` stay local (`data/` is git-ignored). The dashboard uses aggregate counts and official earthquake locations. It shows USGS felt-report intensity by ZIP code, but it does not have post coordinates or ZIP-level sentiment. See the [dashboard guide](../frontend/README.md) to generate a snapshot.
