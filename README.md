@@ -4,6 +4,8 @@ This project collects and audits public reactions to the November 28, 2026 Los A
 
 It pulls posts, replies and news from Bluesky, X, YouTube, Mastodon, news searches and the USGS earthquake catalog, filters them for the quake, scores sentiment (whether a post sounds negative, neutral or positive) and emotions with multilingual models, and shows the results in a Streamlit dashboard.
 
+![Two charts: responses per hour on November 28, peaking at 3,773 in the 11 AM hour, and sentiment of 49,404 posts and replies: 56% negative, 30% neutral, 14% positive](docs/images/reaction-overview.png)
+
 **Stack:** Python 3.10+ (standard library collectors), Hugging Face Transformers and PyTorch for the models, Streamlit for the dashboard, `unittest` with GitHub Actions for tests.
 
 ## Quick start
