@@ -1,7 +1,8 @@
 """Second-stage analysis: model relevance for the review queue, emotions, topics and sentiment over time.
 
 Model results are cached per record in the data folder (relevance.jsonl, emotion.jsonl) so later refreshes only
-score new records. Models need backend/requirements-sentiment.txt; without it the steps raise ImportError.
+score new records. Models need backend/requirements-sentiment.txt; without it, scoring new records raises
+ImportError.
 """
 
 import json
@@ -66,11 +67,11 @@ def relevance(folder, records):
 
 
 def sort(folder, queue):
-    from transformers import pipeline
     classify = None
 
-    def run(chunk):
+    def run(chunk):  # imported here, so results that are all cached don't need the model packages
         nonlocal classify
+        from transformers import pipeline
         classify = classify or pipeline("zero-shot-classification", model=RELEVANCE_MODEL)
         texts = [(f"{r['context'][:300]}\n\n" if r.get("context") else "") + r["text"][:600] for r in chunk]
         out = classify(texts, list(RELEVANCE_LABELS), hypothesis_template="This text is about {}.", batch_size=16)
@@ -91,11 +92,11 @@ def emotions(folder, records):
             and r.get("language") in chart_data.MODEL_LANGUAGES]
     if not rows:
         return {}
-    from transformers import pipeline
     classify = None
 
     def run(chunk):
         nonlocal classify
+        from transformers import pipeline
         classify = classify or pipeline("text-classification", model=EMOTION_MODEL, truncation=True, max_length=512)
         return [o["label"].lower() for o in classify([r["text"] for r in chunk])]
 
